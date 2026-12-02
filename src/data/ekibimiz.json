@@ -104,7 +104,7 @@
       "photo": "/media/ekip/nusret-bircan-keser.jpg"
     },
     {
-      "name": "Rümeysa Akarsu",
+      "name": "Rumeysa Akarsu",
       "group": "Organizasyon Ekibi",
       "role": "Ekip Üyesi",
       "order": 4,
@@ -153,32 +153,18 @@
       "photo": "/media/ekip/yusuf-sarsici.jpg"
     },
     {
-      "name": "Elif Naz Köksoy",
-      "group": "Sponsorluk Ekibi",
-      "role": "Ekip Üyesi",
-      "order": 3,
-      "photo": "/media/ekip/elif-naz-koksoy.jpg"
-    },
-    {
       "name": "Berat Eren Karakaş",
       "group": "Sponsorluk Ekibi",
       "role": "Ekip Üyesi",
-      "order": 4,
+      "order": 3,
       "photo": "/media/ekip/berat-eren-karakas.jpg"
     },
     {
       "name": "Muhammed Efe Coşkunpınar",
       "group": "Sponsorluk Ekibi",
       "role": "Ekip Üyesi",
-      "order": 5,
+      "order": 4,
       "photo": "/media/ekip/muhammed-efe-coskunpinar.jpg"
-    },
-    {
-      "name": "Ela Ural",
-      "group": "Sponsorluk Ekibi",
-      "role": "Ekip Üyesi",
-      "order": 6,
-      "photo": "/media/ekip/ela-ural.jpg"
     },
     {
       "name": "Feyza Karabıçak",

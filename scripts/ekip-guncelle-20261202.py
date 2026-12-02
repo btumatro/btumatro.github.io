@@ -6,8 +6,7 @@ YOL = Path(__file__).resolve().parent.parent / "src/data/ekibimiz.json"
 CIKAN = {"Ela Ural", "Elif Naz Köksoy"}
 
 veri = json.loads(YOL.read_text(encoding="utf-8"))
-liste_anahtari = next(k for k, v in veri.items() if isinstance(v, list)) if isinstance(veri, dict) else None
-kisiler = veri[liste_anahtari] if liste_anahtari else veri
+kisiler = veri["people"]
 
 once = len(kisiler)
 kisiler[:] = [k for k in kisiler if k["name"] not in CIKAN]
