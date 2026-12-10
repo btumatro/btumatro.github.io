@@ -32,15 +32,47 @@ altTakimlar:
     yillar: "2026"
     aciklama: "Gövdesinden otonom kontrol sistemine kadar aracını kendi atölyesinde üreten ekip; Mavi Vatan finallerinde yarıştı."
     basarilar:
-      - "TEKNOFEST 2026 ASELSAN İnsansız Deniz Aracı — Türkiye Finalisti"
+      - "TEKNOFEST 2026 ASELSAN İnsansız Deniz Aracı - Türkiye Finalisti"
 focus:
   - Deniz üstü otonomi
   - Rotalandırma ve seyir algoritmaları
   - Keşif ve gözetleme sistemleri
 achievements:
-  - "TEKNOFEST 2026 ASELSAN İnsansız Deniz Aracı — Türkiye Finalisti (LODOS)"
-  - "TEKNOFEST 2025 ASELSAN İnsansız Deniz Aracı — Türkiye Finalisti"
+  - "TEKNOFEST 2026 ASELSAN İnsansız Deniz Aracı - Türkiye Finalisti (LODOS)"
+  - "TEKNOFEST 2025 ASELSAN İnsansız Deniz Aracı - Türkiye Finalisti"
 summary: "LODOS ekibiyle 2025 ve 2026 TEKNOFEST İnsansız Deniz Aracı yarışmalarında finale kalan; gövdesinden otonom kontrol sistemine kadar aracını kendi atölyesinde üreten deniz aracı takımımız."
+en:
+  title: "Unmanned Surface Vehicle"
+  subtitle: "LODOS"
+  badge: "2026 Finalist"
+  summary: "Our unmanned surface vehicle team that reached the TEKNOFEST finals in both 2025 and 2026 with LODOS, manufacturing its composite hull and autonomous navigation stack in-house."
+  focus:
+    - "Surface marine autonomy and obstacle avoidance"
+    - "Waypoint routing and wave-stabilized navigation algorithms"
+    - "Reconnaissance and surveillance systems"
+  achievements:
+    - "TEKNOFEST 2026 ASELSAN Unmanned Surface Vehicle - National Finalist (LODOS)"
+    - "TEKNOFEST 2025 ASELSAN Unmanned Surface Vehicle - National Finalist"
+  altTakimlar:
+    - ad: "LODOS"
+      aciklama: "Team that designs and manufactures its unmanned surface vehicle from composite hull to autonomous control hardware in-house, competing in the Blue Homeland finals."
+      basarilar:
+        - "TEKNOFEST 2026 ASELSAN Unmanned Surface Vehicle - National Finalist"
+  body: |
+    Our Unmanned Surface Vehicle team develops autonomous navigation and mission execution capabilities for surface marine platforms. After qualifying as a National Finalist at the **TEKNOFEST 2025 ASELSAN Unmanned Surface Vehicle Competition**, our **LODOS** crew returned to the Blue Homeland (Mavi Vatan) finals in 2026 with a new raised-cabin gray composite vessel.
+
+    ## The Journey of LODOS
+
+    - **Workshop & Composite Manufacturing:** The hull was modeled in CAD and fabricated by hand in our workshop through mold construction, sanding, epoxy layup, and waterproofing.
+    - **Internal Electronics & Integration:** Motor drivers, battery management systems, and custom autonomous control boards were integrated into the waterproof hull.
+    - **Pool & Open-Water Trials:** Navigation algorithms, sensor calibration, and propulsion systems were validated in pool and coastal tests.
+    - **TEKNOFEST Finals:** Final mechanical and hardware inspections were completed in the competition paddock before presenting the autonomous platform to the jury and defense industry representatives.
+
+    ## Technical Focus
+
+    - Surface autonomy and dynamic obstacle avoidance
+    - Route planning, waypoint navigation, and stability in wave conditions
+    - Hydrodynamic hull design and composite fabrication
 ---
 
 İnsansız Deniz Aracı takımı, su üstü platformlarında otonom seyir ve görev kabiliyeti geliştirir. Takım, **TEKNOFEST 2025 ASELSAN İnsansız Deniz Aracı Yarışması**'nda Türkiye finalisti oldu. 2026 sezonunda **LODOS** ekibi aynı kategoride yeniden Türkiye finalisti olarak Mavi Vatan finallerinde yarıştı.

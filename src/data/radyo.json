@@ -1,87 +1,116 @@
 {
   "baslik": "MATRO Radyo",
+  "baslik_en": "MATRO Radio",
   "parcalar": [
     {
       "baslik": "MATRO Radyo",
+      "baslik_en": "MATRO Radio",
       "tur": "Jingle",
+      "tur_en": "Jingle",
       "dosya": "/media/ses/jingle-acilis.mp3",
       "kapak": "/media/ses/radyo-arasi-kapak.jpg"
     },
     {
       "baslik": "MATRO Hikâyesi: MATRO nedir?",
+      "baslik_en": "The MATRO Story: What is MATRO?",
       "tur": "Podcast · 1. bölüm",
+      "tur_en": "Podcast · Episode 1",
       "dosya": "/media/ses/blok-01-hikaye-1.mp3",
       "kapak": "/media/ses/podcast-kapak.jpg"
     },
     {
       "baslik": "Atölyede Başlar",
+      "baslik_en": "Starts in the Workshop",
       "tur": "DJ + topluluk şarkısı",
+      "tur_en": "DJ + community song",
       "dosya": "/media/ses/blok-02-atolyede-baslar.mp3",
       "kapak": "/media/ses/01-atolyede-baslar.jpg"
     },
     {
       "baslik": "Gece Yarısı Mesaisi",
+      "baslik_en": "Midnight Shift",
       "tur": "Bunu biliyor muydunuz? + rap",
+      "tur_en": "Did you know? + rap",
       "dosya": "/media/ses/blok-03-gece-yarisi-mesaisi.mp3",
       "kapak": "/media/ses/04-gece-yarisi-mesaisi.jpg"
     },
     {
       "baslik": "MATRO Hikâyesi: Takımlar ve TEKNOFEST",
+      "baslik_en": "The MATRO Story: Teams and TEKNOFEST",
       "tur": "Podcast · 2. bölüm",
+      "tur_en": "Podcast · Episode 2",
       "dosya": "/media/ses/blok-04-hikaye-2.mp3",
       "kapak": "/media/ses/podcast-kapak.jpg"
     },
     {
       "baslik": "MATRO Radyo",
+      "baslik_en": "MATRO Radio",
       "tur": "Jingle",
+      "tur_en": "Jingle",
       "dosya": "/media/ses/jingle-kapanis.mp3",
       "kapak": "/media/ses/radyo-arasi-kapak.jpg"
     },
     {
       "baslik": "MATRO bülteni",
+      "baslik_en": "MATRO Bulletin",
       "tur": "Bülten",
+      "tur_en": "Bulletin",
       "dosya": "/media/ses/blok-05-bulten.mp3",
       "kapak": "/media/ses/radyo-arasi-kapak.jpg"
     },
     {
       "baslik": "Atölyeden Göklere",
+      "baslik_en": "From Workshop to the Skies",
       "tur": "Gökyüzündeki takımlar + şarkı",
+      "tur_en": "Aerial teams + song",
       "dosya": "/media/ses/blok-06-atolyeden-goklere.mp3",
       "kapak": "/media/ses/03-atolyeden-goklere.jpg"
     },
     {
       "baslik": "Sürü",
+      "baslik_en": "Swarm",
       "tur": "MATRİS için enstrümantal",
+      "tur_en": "Instrumental for MATRİS",
       "dosya": "/media/ses/blok-07-suru.mp3",
       "kapak": "/media/ses/06-suru.jpg"
     },
     {
       "baslik": "Derinden Göklere",
+      "baslik_en": "From the Deep to the Skies",
       "tur": "Radyo sözlüğü + şarkı",
+      "tur_en": "Radio glossary + song",
       "dosya": "/media/ses/blok-08-derinden-goklere.mp3",
       "kapak": "/media/ses/05-derinden-goklere.jpg"
     },
     {
       "baslik": "Atölyede Başlar (2. sürüm)",
+      "baslik_en": "Starts in the Workshop (Version 2)",
       "tur": "Takım spotu + şarkı",
+      "tur_en": "Team spotlight + song",
       "dosya": "/media/ses/blok-09-atolyede-baslar-2.mp3",
       "kapak": "/media/ses/02-atolyede-baslar-v2.jpg"
     },
     {
       "baslik": "The Bursa Shift",
+      "baslik_en": "The Bursa Shift",
       "tur": "Atölyede gece + lo-fi",
+      "tur_en": "Night at the workshop + lo-fi",
       "dosya": "/media/ses/blok-10-the-bursa-shift.mp3",
       "kapak": "/media/ses/07-the-bursa-shift.jpg"
     },
     {
       "baslik": "MATRO Hikâyesi: Eğitim ve katılım",
+      "baslik_en": "The MATRO Story: Training and Joining",
       "tur": "Podcast · 3. bölüm",
+      "tur_en": "Podcast · Episode 3",
       "dosya": "/media/ses/blok-11-hikaye-3.mp3",
       "kapak": "/media/ses/podcast-kapak.jpg"
     },
     {
       "baslik": "MATRO Radyo: atölyeden sahaya",
+      "baslik_en": "MATRO Radio: from workshop to field",
       "tur": "Jingle",
+      "tur_en": "Jingle",
       "dosya": "/media/ses/jingle-kapanis.mp3",
       "kapak": "/media/ses/radyo-arasi-kapak.jpg"
     }

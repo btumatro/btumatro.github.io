@@ -13,6 +13,10 @@ linkLabel: "Instagram gönderisi"
 teams:
   - "su-alti-roket-sistemleri"
 summary: "ROKETSAN tarafından bu yıl ikinci kez düzenlenen Su Altı Roket kategorisinde ilk kez yarışan ZEMHERİ takımımız finalist oldu ve hakem heyetinin takdirini topladı."
+en:
+  title: "Our ZEMHERİ team reached the Underwater Rocket finals in its debut entry"
+  summary: "Competing for the first time in the second edition of the ROKETSAN Underwater Rocket category, our ZEMHERİ team qualified as a finalist and earned recognition from the jury."
+  linkLabel: "Instagram post"
 ---
 
 TEKNOFEST bünyesinde ROKETSAN tarafından bu yıl ikinci kez düzenlenen **Su Altı Roket** kategorisinde, topluluğumuz bünyesinde kurulan **ZEMHERİ** takımımız üniversitemizi temsil etti.

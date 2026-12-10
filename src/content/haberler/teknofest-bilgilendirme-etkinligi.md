@@ -12,6 +12,10 @@ link: "https://www.instagram.com/reel/DSPDmuqDIe4/"
 linkLabel: "Instagram gönderisi"
 teams: []
 summary: "T3 Vakfı Yönetim Kurulu Başkanı Dr. Elvan Kuzucu Hıdır'ın jüri başkanlığında gerçekleşen etkinlikte TEKNOFEST'in başvurudan finallere uzanan tüm aşamaları ele alındı."
+en:
+  title: "TEKNOFEST process covered end-to-end at our campus orientation event"
+  summary: "With T3 Foundation Chair Dr. Elvan Kuzucu Hıdır presiding over the panel, the event covered every stage of TEKNOFEST from application to finals."
+  linkLabel: "Instagram post"
 ---
 
 Üniversitemizde düzenlenen etkinlikte TEKNOFEST yarışma sürecinin başvurudan finallere uzanan tüm aşamalarını dinleme fırsatı bulduk.

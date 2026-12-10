@@ -15,6 +15,13 @@ links:
     url: "https://www.instagram.com/p/DeNLL1mNPeM/"
 teams: []
 summary: "21 Ekim'de ASELSAN Gölbaşı Teknoloji Üssü'nde savunma elektroniği üretimini, Ar-Ge ve kalite süreçlerini yerinde gördük."
+en:
+  title: "Technical visit to ASELSAN Gölbaşı Technology Base"
+  summary: "On October 21, we observed defense electronics manufacturing, R&D workflows, and quality assurance processes firsthand at the ASELSAN Gölbaşı Technology Base."
+  linkLabel: "Video from the visit"
+  links:
+    - label: "Visit announcement"
+      url: "https://www.instagram.com/p/DeNLL1mNPeM/"
 ---
 
 Dönemin ilk teknik gezisini 21 Ekim 2026 Çarşamba günü ASELSAN Gölbaşı Teknoloji Üssü'ne (Ankara) yaptık.

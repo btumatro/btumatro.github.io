@@ -14,6 +14,9 @@ link: ""
 linkLabel: ""
 teams: []
 summary: "Yeni üyelerimizle tanıştığımız etkinlikte topluluğun vizyonunu ve projelerini paylaştık, TEKNOFEST hazırlıklarının yürütüldüğü atölyemizi gezdik."
+en:
+  title: "Gathered with our members at the new term welcome event"
+  summary: "At our welcome event for new members, we shared our society’s vision and project lineup and toured the workshop where our TEKNOFEST preparations take place."
 ---
 
 Yeni dönemin başlangıcında üyelerimizle tanışma etkinliğinde bir araya geldik.

@@ -12,6 +12,10 @@ link: "https://www.instagram.com/reel/DVyy02_DStE/"
 linkLabel: "Instagram gönderisi"
 teams: []
 summary: "Eğitim programımızın ikinci etabını tamamladık; ilk etapta atılan temel üzerine yeni konular eklendi."
+en:
+  title: "Completed the second stage of our training program"
+  summary: "We completed the second stage of our engineering training program, building advanced project skills on top of the foundation established in the first bootcamp."
+  linkLabel: "Instagram post"
 ---
 
 Eğitim programımızın ikinci etabını başarıyla tamamladık.

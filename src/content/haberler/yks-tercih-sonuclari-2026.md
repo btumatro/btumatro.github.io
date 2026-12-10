@@ -10,6 +10,10 @@ link: "https://www.instagram.com/p/DcOWJr4Nw8K/"
 linkLabel: "Instagram gönderisi"
 teams: []
 summary: "YKS tercih sonuçları açıklandı. Bursa Teknik Üniversitesi'ne yerleşen tüm arkadaşlarımızı tebrik ediyor, onları MATRO'da aramızda görmeyi bekliyoruz."
+en:
+  title: "Congratulations to all students admitted to our university"
+  summary: "University placement results have been announced. We congratulate all new Bursa Technical University students and look forward to welcoming them to MATRO."
+  linkLabel: "Instagram post"
 ---
 
 YKS tercih sonuçları açıklandı. Üniversitemize yerleşen tüm arkadaşlarımızı gönülden tebrik ederiz.

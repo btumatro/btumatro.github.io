@@ -24,7 +24,7 @@
     },
     {
       "name": "Altın",
-      "range": "81.000 TL – 150.000 TL",
+      "range": "81.000 TL - 150.000 TL",
       "highlight": false,
       "benefits": [
         "Sosyal medyada altın temalı teşekkür paylaşımı",
@@ -39,7 +39,7 @@
     },
     {
       "name": "Gümüş",
-      "range": "41.000 TL – 80.000 TL",
+      "range": "41.000 TL - 80.000 TL",
       "highlight": false,
       "benefits": [
         "Sosyal medyada gümüş temalı teşekkür paylaşımı",
@@ -53,7 +53,7 @@
     },
     {
       "name": "Bronz",
-      "range": "20.000 TL – 40.000 TL",
+      "range": "20.000 TL - 40.000 TL",
       "highlight": false,
       "benefits": [
         "Sosyal medyada bronz temalı teşekkür paylaşımı",
@@ -110,5 +110,119 @@
       }
     ],
     "note": "Nakit destekler üniversitemizin şartlı bağış hesabı üzerinden kayda alınır ve doğrudan topluluğumuzun harcamalarında kullanılır. Hesap bilgilerini ve resmî formu iletişim kurduğunuzda paylaşıyoruz."
+  },
+  "en": {
+    "hero": {
+      "eyebrow": "Sponsorship",
+      "title": "Support production.\nInvest in the future.",
+      "description": "Your contribution directly powers our teams' hardware, workshop, and engineering training. Stand alongside young engineers turning bold concepts into working autonomous systems."
+    },
+    "packages": [
+      {
+        "name": "Platinum",
+        "range": "151,000 TL and above",
+        "highlight": true,
+        "benefits": [
+          "Platinum-themed appreciation post on social media",
+          "1 feed post and 3 story features per year",
+          "Dedicated company highlight section on Instagram",
+          "Company tagging in relevant posts and website link in Linktree",
+          "Extra-large logo, company flag, and brochures at exhibition booths",
+          "Co-branded promotional video feature",
+          "2 campus seminars or career talks per year with company engineers",
+          "Extra-large logo on our website, team jerseys, and competition vehicles",
+          "Extra-large logo and company flag in TV, documentary, and media shoots",
+          "Logo placement 4 times a year in 'Workshop Diaries' posts"
+        ]
+      },
+      {
+        "name": "Gold",
+        "range": "81,000 TL - 150,000 TL",
+        "highlight": false,
+        "benefits": [
+          "Gold-themed appreciation post on social media",
+          "2 promotional story features per year",
+          "Inclusion in the shared sponsor highlight section on Instagram",
+          "Company tagging in relevant posts and website link in Linktree",
+          "Large logo on the main banner at booths and media shoots",
+          "1 campus seminar or career talk per year with company engineers",
+          "Large logo on our website, team jerseys, and competition vehicles",
+          "Logo placement twice a year in 'Workshop Diaries' posts"
+        ]
+      },
+      {
+        "name": "Silver",
+        "range": "41,000 TL - 80,000 TL",
+        "highlight": false,
+        "benefits": [
+          "Silver-themed appreciation post on social media",
+          "Inclusion in the shared sponsor highlight section on Instagram",
+          "Company tagging in relevant social media posts",
+          "Medium logo on the main banner at booths and media shoots",
+          "1 campus seminar or career talk per year with company engineers",
+          "Medium logo on our website, team jerseys, and competition vehicles",
+          "Logo placement once a year in 'Workshop Diaries' posts"
+        ]
+      },
+      {
+        "name": "Bronze",
+        "range": "20,000 TL - 40,000 TL",
+        "highlight": false,
+        "benefits": [
+          "Bronze-themed appreciation post on social media",
+          "Inclusion in the shared sponsor highlight section on Instagram",
+          "Company tagging in relevant social media posts",
+          "Small logo on the main banner at booths and media shoots",
+          "Small logo on our website, team jerseys, and competition vehicles"
+        ]
+      }
+    ],
+    "packagesNote": "Sponsorship benefits are defined according to the MATRO 2026-2027 sponsorship dossier. All sponsorships are officially registered through Bursa Technical University's institutional sponsorship process. Direct sales are not permitted at campus promotion booths.",
+    "officialForm": {
+      "title": "How does the sponsorship process work?",
+      "description": "Sponsorships are officially registered via an institutional form submitted to the Rectorate of Bursa Technical University. Following our initial meeting, we provide the official form, required documentation, and conditional donation account details.",
+      "steps": [
+        {
+          "title": "Contact our team",
+          "description": "Reach out to our sponsorship unit so we can align your brand goals with the project teams and technical domains you wish to support."
+        },
+        {
+          "title": "Select a sponsorship tier",
+          "description": "Together we determine the appropriate tier (Platinum, Gold, Silver, or Bronze) based on your cash or in-kind contribution."
+        },
+        {
+          "title": "Complete the official form",
+          "description": "We share the university's official sponsorship form and account details and guide you through every step of the paperwork."
+        },
+        {
+          "title": "Share your brand assets",
+          "description": "Send your vector logo so we can feature your brand across our vehicles, competition booths, jerseys, and digital channels."
+        }
+      ],
+      "note": "Cash contributions are recorded through the university's conditional donation account and allocated directly to our society's engineering expenses. We share the official form and account details once you contact us."
+    },
+    "supportTypes": [
+      {
+        "title": "Cash Support",
+        "description": "Used directly for hardware components, manufacturing, and competition participation expenses."
+      },
+      {
+        "title": "Material Support",
+        "description": "Provision of electronic components, raw materials, composites, and mechanical parts."
+      },
+      {
+        "title": "Service Support",
+        "description": "Laser cutting, CNC machining, molding, surface coating, logistics, and accommodation support."
+      },
+      {
+        "title": "Product / License Support",
+        "description": "Engineering software licenses, test instruments, or workshop equipment allocation."
+      }
+    ],
+    "cta": {
+      "title": "Would you like to become a sponsor?",
+      "description": "Let us share our sponsorship dossier and presentation detailing our project goals for this season.",
+      "buttonLabel": "Contact us for sponsorship"
+    }
   }
 }

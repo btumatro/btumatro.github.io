@@ -12,6 +12,10 @@ link: "https://www.instagram.com/reel/DV38J5gDYAs/"
 linkLabel: "Instagram gönderisi"
 teams: []
 summary: "Endüstriyel otomasyon ve ileri mühendislik uygulamalarını yerinde görmek için Hidropar Hareket Kontrol Teknolojileri Merkezi'ni ziyaret ettik."
+en:
+  title: "From theory to the field: HKTM technical visit"
+  summary: "We visited Hidropar Motion Control Technologies Center (HKTM) to observe industrial automation and advanced motion control applications firsthand."
+  linkLabel: "Instagram post"
 ---
 
 Endüstriyel otomasyon ve ileri mühendislik uygulamalarını yerinde gözlemlemek amacıyla **Hidropar Hareket Kontrol Teknolojileri Merkezi (HKTM)**'ne teknik gezi gerçekleştirdik.

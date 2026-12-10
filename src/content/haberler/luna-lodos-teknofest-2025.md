@@ -12,6 +12,9 @@ teams:
   - "insansiz-kara-araci"
   - "insansiz-deniz-araci"
 summary: "Aylar süren hazırlık sürecinin ardından LUNA ve LODOS ekiplerimiz TEKNOFEST 2025 yarışmaları için yarışma alanına hareket etti."
+en:
+  title: "Our LUNA and LODOS teams departed for TEKNOFEST 2025"
+  summary: "Following months of engineering preparation, our LUNA and LODOS teams departed for the TEKNOFEST 2025 competition arenas."
 ---
 
 Aylar süren tasarım, üretim ve test sürecinin ardından **LUNA** ve **LODOS** ekiplerimiz TEKNOFEST 2025 yarışmaları için yola çıktı.

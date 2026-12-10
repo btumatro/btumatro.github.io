@@ -18,6 +18,10 @@ teams:
   - "insansiz-kara-araci"
   - "suru-insansiz-hava-araci"
 summary: "Aynı çatı, farklı şehirler, tek hedef: ASHİNA, PUSULA, LUNA İKA ve MATRİS takımlarımız TEKNOFEST 2026 finallerinde Türkiye'nin dört ayrı şehrinde üniversitemizi temsil ediyor."
+en:
+  title: "Competing on the field across four categories in the TEKNOFEST 2026 finals"
+  summary: "One society, four cities, one goal: our ASHİNA, PUSULA, LUNA İKA, and MATRİS teams represent our university across four cities in the TEKNOFEST 2026 finals."
+  linkLabel: "Instagram post"
 ---
 
 Aylar süren yoğun emek, uykusuz geceler ve saatler süren çalışmaların ardından takımlarımız, Türkiye'nin dört bir yanındaki TEKNOFEST 2026 finallerinde yerlerini aldı. "Aynı çatı, farklı şehirler, tek hedef" diyerek çıktığımız bu yolda dört farklı kategoride daha finaldeyiz.

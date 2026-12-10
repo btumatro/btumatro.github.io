@@ -7,7 +7,10 @@
       "category": "Uluslararası İnsansız Hava Araçları",
       "degree": "Türkiye Finalisti",
       "team": "ASHİNA",
-      "featured": true
+      "featured": true,
+      "competition_en": "TEKNOFEST - TÜBİTAK",
+      "category_en": "International Unmanned Aerial Vehicles",
+      "degree_en": "National Finalist"
     },
     {
       "year": 2026,
@@ -15,7 +18,10 @@
       "category": "İnsansız Kara Aracı",
       "degree": "Türkiye 9.su",
       "team": "LUNA İKA",
-      "featured": false
+      "featured": false,
+      "competition_en": "TEKNOFEST - ASELSAN",
+      "category_en": "Unmanned Ground Vehicle",
+      "degree_en": "9th in Turkiye"
     },
     {
       "year": 2026,
@@ -23,7 +29,10 @@
       "category": "İnsansız Deniz Aracı",
       "degree": "Türkiye Finalisti",
       "team": "LODOS",
-      "featured": false
+      "featured": false,
+      "competition_en": "TEKNOFEST - ASELSAN",
+      "category_en": "Unmanned Surface Vehicle",
+      "degree_en": "National Finalist"
     },
     {
       "year": 2026,
@@ -31,7 +40,10 @@
       "category": "İnsansız Sualtı Aracı",
       "degree": "Türkiye Finalisti",
       "team": "PRUSA",
-      "featured": false
+      "featured": false,
+      "competition_en": "TEKNOFEST - ASELSAN",
+      "category_en": "Unmanned Underwater Vehicle",
+      "degree_en": "National Finalist"
     },
     {
       "year": 2026,
@@ -39,7 +51,10 @@
       "category": "Su Altı Roket Yarışması",
       "degree": "Türkiye 9.su — KTR 4.sü",
       "team": "ZEMHERİ",
-      "featured": true
+      "featured": true,
+      "competition_en": "TEKNOFEST - ROKETSAN",
+      "category_en": "Underwater Rocket Competition",
+      "degree_en": "9th in Turkiye - CDR 4th Place"
     },
     {
       "year": 2026,
@@ -47,7 +62,10 @@
       "category": "Sürü İnsansız Hava Aracı",
       "degree": "Türkiye Finalisti",
       "team": "MATRİS",
-      "featured": false
+      "featured": false,
+      "competition_en": "TEKNOFEST - HAVELSAN",
+      "category_en": "Swarm Unmanned Aerial Vehicle",
+      "degree_en": "National Finalist"
     },
     {
       "year": 2026,
@@ -55,7 +73,10 @@
       "category": "Sanayide Robotik Uygulamalar",
       "degree": "Türkiye Finalisti",
       "team": "PUSULA",
-      "featured": false
+      "featured": false,
+      "competition_en": "TEKNOFEST - KOSGEB",
+      "category_en": "Robotic Applications in Industry",
+      "degree_en": "National Finalist"
     },
     {
       "year": 2026,
@@ -63,7 +84,10 @@
       "category": "Akıllı Fabrika Sistemleri Programlama",
       "degree": "Türkiye Finalisti",
       "team": "ANDROMEDA",
-      "featured": false
+      "featured": false,
+      "competition_en": "TEKNOFEST - Vocational Skills Competition",
+      "category_en": "Smart Factory Systems Programming",
+      "degree_en": "National Finalist"
     },
     {
       "year": 2026,
@@ -71,7 +95,10 @@
       "category": "Girişimcilik",
       "degree": "Türkiye 1.si",
       "team": "GİRİŞİMCİLİK",
-      "featured": true
+      "featured": true,
+      "competition_en": "Young MÜSİAD - Young Trade Ambassadors",
+      "category_en": "Entrepreneurship",
+      "degree_en": "1st in Turkiye"
     },
     {
       "year": 2026,
@@ -79,7 +106,10 @@
       "category": "Uzay Teknolojileri",
       "degree": "Bölge 5.si",
       "team": "SCENDERS",
-      "featured": false
+      "featured": false,
+      "competition_en": "Turkish Space Agency - Astro Hackathon",
+      "category_en": "Space Technologies",
+      "degree_en": "Regional 5th Place"
     },
     {
       "year": 2026,
@@ -87,14 +117,20 @@
       "category": "Girişimcilik",
       "degree": "Türkiye 3.sü",
       "team": "SYNTAX",
-      "featured": false
+      "featured": false,
+      "competition_en": "Advance-Up Hackathon",
+      "category_en": "Entrepreneurship",
+      "degree_en": "3rd in Turkiye"
     },
     {
       "year": 2026,
       "competition": "TEKNOFEST",
       "category": "Nükleer Enerji Teknolojileri Tasarım Yarışması — Enerji Çevrimi Tasarımı",
       "degree": "Ön Değerlendirme Raporu Türkiye 2.si",
-      "team": "ALHAZEN"
+      "team": "ALHAZEN",
+      "competition_en": "TEKNOFEST",
+      "category_en": "Nuclear Energy Technologies Design Competition - Energy Cycle Design",
+      "degree_en": "Preliminary Assessment Report 2nd in Turkiye"
     },
     {
       "year": 2025,
@@ -102,7 +138,10 @@
       "category": "Hava Savunma Sistemleri",
       "degree": "Rapor 3.sü",
       "team": "GÖKSAV",
-      "featured": false
+      "featured": false,
+      "competition_en": "TEKNOFEST - ASELSAN",
+      "category_en": "Air Defense Systems",
+      "degree_en": "Report Stage 3rd in Turkiye"
     },
     {
       "year": 2025,
@@ -110,7 +149,10 @@
       "category": "İnsansız Deniz Aracı",
       "degree": "Türkiye Finalisti",
       "team": "İDA",
-      "featured": false
+      "featured": false,
+      "competition_en": "TEKNOFEST - ASELSAN",
+      "category_en": "Unmanned Surface Vehicle",
+      "degree_en": "National Finalist"
     },
     {
       "year": 2025,
@@ -118,7 +160,10 @@
       "category": "İnsansız Kara Aracı",
       "degree": "Türkiye 3.sü",
       "team": "MATROVER",
-      "featured": true
+      "featured": true,
+      "competition_en": "TEKNOFEST - ASELSAN",
+      "category_en": "Unmanned Ground Vehicle",
+      "degree_en": "3rd in Turkiye"
     },
     {
       "year": 2025,
@@ -126,7 +171,10 @@
       "category": "İnsansız Kara Aracı",
       "degree": "Türkiye Finalisti",
       "team": "LUNA",
-      "featured": false
+      "featured": false,
+      "competition_en": "TEKNOFEST - ASELSAN",
+      "category_en": "Unmanned Ground Vehicle",
+      "degree_en": "National Finalist"
     },
     {
       "year": 2025,
@@ -134,7 +182,10 @@
       "category": "İnsansız Sualtı Aracı",
       "degree": "Türkiye Finalisti",
       "team": "LUNA İSS",
-      "featured": false
+      "featured": false,
+      "competition_en": "TEKNOFEST - ASELSAN",
+      "category_en": "Unmanned Underwater Vehicle",
+      "degree_en": "National Finalist"
     },
     {
       "year": 2025,
@@ -142,7 +193,10 @@
       "category": "Sanayide Dijital Teknolojiler",
       "degree": "Türkiye 8.si",
       "team": "PUSULA",
-      "featured": false
+      "featured": false,
+      "competition_en": "TEKNOFEST",
+      "category_en": "Digital Technologies in Industry",
+      "degree_en": "8th in Turkiye"
     },
     {
       "year": 2025,
@@ -150,7 +204,10 @@
       "category": "Çevre ve Enerji Teknolojileri",
       "degree": "Türkiye 7.si",
       "team": "ALHAZEN",
-      "featured": false
+      "featured": false,
+      "competition_en": "TEKNOFEST - ENERJİSA",
+      "category_en": "Environment and Energy Technologies",
+      "degree_en": "7th in Turkiye"
     },
     {
       "year": 2024,
@@ -158,7 +215,10 @@
       "category": "Yapay Zekâ Hackathonu",
       "degree": "Türkiye 1.si",
       "team": "GİRİŞİMCİLİK",
-      "featured": true
+      "featured": true,
+      "competition_en": "Google Developers Group",
+      "category_en": "Artificial Intelligence Hackathon",
+      "degree_en": "1st in Turkiye"
     },
     {
       "year": 2024,
@@ -166,7 +226,10 @@
       "category": "Uzay Sorunları Hackathonu",
       "degree": "Bölge 1.si",
       "team": "GİRİŞİMCİLİK",
-      "featured": true
+      "featured": true,
+      "competition_en": "NASA Space Apps Challenge",
+      "category_en": "Space Challenges Hackathon",
+      "degree_en": "Regional 1st Place"
     },
     {
       "year": 2024,
@@ -174,7 +237,10 @@
       "category": "Sanayide Dijital Teknolojiler",
       "degree": "Türkiye Finalisti",
       "team": "PUSULA",
-      "featured": false
+      "featured": false,
+      "competition_en": "TEKNOFEST",
+      "category_en": "Digital Technologies in Industry",
+      "degree_en": "National Finalist"
     },
     {
       "year": 2024,
@@ -182,7 +248,10 @@
       "category": "İnsansız Sualtı Aracı",
       "degree": "Türkiye Finalisti",
       "team": "İSS",
-      "featured": false
+      "featured": false,
+      "competition_en": "TEKNOFEST - ASELSAN",
+      "category_en": "Unmanned Underwater Vehicle",
+      "degree_en": "National Finalist"
     },
     {
       "year": 2024,
@@ -190,7 +259,10 @@
       "category": "Uçan Araba Simülasyonu",
       "degree": "Türkiye Finalisti — En İyi Takım Ruhu Ödülü",
       "team": "BÜRKÜT",
-      "featured": true
+      "featured": true,
+      "competition_en": "TEKNOFEST - BAYKAR",
+      "category_en": "Flying Car Simulation",
+      "degree_en": "National Finalist - Best Team Spirit Award"
     },
     {
       "year": 2024,
@@ -198,7 +270,10 @@
       "category": "Tarımsal İnsansız Kara Aracı",
       "degree": "Türkiye 5.si",
       "team": "MATROBOT",
-      "featured": false
+      "featured": false,
+      "competition_en": "TEKNOFEST - Bilişim Vadisi",
+      "category_en": "Agricultural Unmanned Ground Vehicle",
+      "degree_en": "5th in Turkiye"
     },
     {
       "year": 2024,
@@ -206,7 +281,10 @@
       "category": "Sürü İnsansız Hava Aracı",
       "degree": "Türkiye 9.su",
       "team": "SÜRÜ İHA",
-      "featured": false
+      "featured": false,
+      "competition_en": "TEKNOFEST - HAVELSAN",
+      "category_en": "Swarm Unmanned Aerial Vehicle",
+      "degree_en": "9th in Turkiye"
     },
     {
       "year": 2024,
@@ -214,7 +292,10 @@
       "category": "Uluslararası Serbest Görev İHA",
       "degree": "Türkiye 19.su",
       "team": "ASHİNA",
-      "featured": false
+      "featured": false,
+      "competition_en": "TEKNOFEST - TÜBİTAK",
+      "category_en": "International Free-Mission UAV",
+      "degree_en": "19th in Turkiye"
     },
     {
       "year": 2024,
@@ -222,7 +303,10 @@
       "category": "Kablosuz Haberleşme",
       "degree": "Türkiye 6.sı",
       "team": "ÇAĞRI",
-      "featured": false
+      "featured": false,
+      "competition_en": "TEKNOFEST - ULAK",
+      "category_en": "Wireless Communications",
+      "degree_en": "6th in Turkiye"
     },
     {
       "year": 2023,
@@ -230,7 +314,10 @@
       "category": "Tarımsal İnsansız Kara Aracı",
       "degree": "Türkiye Finalisti",
       "team": "YAKLI",
-      "featured": false
+      "featured": false,
+      "competition_en": "TEKNOFEST - Bilişim Vadisi",
+      "category_en": "Agricultural Unmanned Ground Vehicle",
+      "degree_en": "National Finalist"
     },
     {
       "year": 2023,
@@ -238,7 +325,10 @@
       "category": "Girişimcilik Yarışması",
       "degree": "Türkiye 1.si (75.000 TL)",
       "team": "INNOSENS",
-      "featured": true
+      "featured": true,
+      "competition_en": "TEKNOFEST - T3 Startup",
+      "category_en": "Entrepreneurship Competition",
+      "degree_en": "1st in Turkiye (75,000 TL)"
     },
     {
       "year": 2023,
@@ -246,7 +336,10 @@
       "category": "İnsansız Hava Araçları",
       "degree": "En İyi Performans Ödülü",
       "team": "ASHİNA",
-      "featured": false
+      "featured": false,
+      "competition_en": "TEKNOFEST - TÜBİTAK",
+      "category_en": "Unmanned Aerial Vehicles",
+      "degree_en": "Best Performance Award"
     },
     {
       "year": 2022,
@@ -254,7 +347,10 @@
       "category": "Autonomous Underwater Vehicle",
       "degree": "Dünya Finalisti",
       "team": "İSS",
-      "featured": true
+      "featured": true,
+      "competition_en": "Singapore SAUVC",
+      "category_en": "Autonomous Underwater Vehicle",
+      "degree_en": "World Finalist"
     },
     {
       "year": 2022,
@@ -262,7 +358,10 @@
       "category": "İcat Çıkart Yarışması",
       "degree": "Türkiye 3.sü",
       "team": "GİRİŞİMCİLİK",
-      "featured": false
+      "featured": false,
+      "competition_en": "TEB",
+      "category_en": "Invention Challenge",
+      "degree_en": "3rd in Turkiye"
     },
     {
       "year": 2022,
@@ -270,7 +369,10 @@
       "category": "Uçan Araba",
       "degree": "En İyi Performans Ödülü",
       "team": "BÜRKÜT",
-      "featured": false
+      "featured": false,
+      "competition_en": "TEKNOFEST - Cezeri",
+      "category_en": "Flying Car",
+      "degree_en": "Best Performance Award"
     },
     {
       "year": 2022,
@@ -278,7 +380,10 @@
       "category": "Uçan Araba",
       "degree": "Türkiye 4.sü",
       "team": "BÜRKÜT",
-      "featured": false
+      "featured": false,
+      "competition_en": "TEKNOFEST - Cezeri",
+      "category_en": "Flying Car",
+      "degree_en": "4th in Turkiye"
     },
     {
       "year": 2022,
@@ -286,7 +391,10 @@
       "category": "Tarımsal İnsansız Kara Aracı",
       "degree": "Türkiye 5.si",
       "team": "ROVER TEAM",
-      "featured": false
+      "featured": false,
+      "competition_en": "TEKNOFEST - TARNET",
+      "category_en": "Agricultural Unmanned Ground Vehicle",
+      "degree_en": "5th in Turkiye"
     },
     {
       "year": 2022,
@@ -294,7 +402,10 @@
       "category": "İnsansız Hava Araçları",
       "degree": "Türkiye 4.sü",
       "team": "ASHİNA",
-      "featured": false
+      "featured": false,
+      "competition_en": "TEKNOFEST - TÜBİTAK",
+      "category_en": "Unmanned Aerial Vehicles",
+      "degree_en": "4th in Turkiye"
     },
     {
       "year": 2022,
@@ -302,7 +413,10 @@
       "category": "Akıllı Ulaşım",
       "degree": "En İyi Sunum Ödülü",
       "team": "",
-      "featured": false
+      "featured": false,
+      "competition_en": "TEKNOFEST - İGA",
+      "category_en": "Smart Transportation",
+      "degree_en": "Best Presentation Award"
     },
     {
       "year": 2021,
@@ -310,14 +424,20 @@
       "category": "Genç Zihinler",
       "degree": "Türkiye 1.si",
       "team": "GİRİŞİMCİLİK",
-      "featured": false
+      "featured": false,
+      "competition_en": "Bursa Metropolitan Municipality",
+      "category_en": "Young Minds",
+      "degree_en": "1st in Turkiye"
     },
     {
       "year": 2021,
       "competition": "France — Renault Twizy Contest",
       "category": "Mobility Challenge",
       "degree": "Dünya 4.sü",
-      "featured": true
+      "featured": true,
+      "competition_en": "France - Renault Twizy Contest",
+      "category_en": "Mobility Challenge",
+      "degree_en": "4th Worldwide"
     },
     {
       "year": 2021,
@@ -325,7 +445,10 @@
       "category": "Mobility Challenge",
       "degree": "Türkiye 1.si — En İyi Takım Ödülü",
       "team": "EMİZY",
-      "featured": true
+      "featured": true,
+      "competition_en": "Renault Twizy Contest",
+      "category_en": "Mobility Challenge",
+      "degree_en": "1st in Turkiye - Best Team Award"
     },
     {
       "year": 2021,
@@ -333,7 +456,10 @@
       "category": "Mobility Challenge",
       "degree": "Türkiye 2.si — En İyi İletişim Ödülü",
       "team": "MATROBOT",
-      "featured": false
+      "featured": false,
+      "competition_en": "Renault Twizy Contest",
+      "category_en": "Mobility Challenge",
+      "degree_en": "2nd in Turkiye - Best Communication Award"
     },
     {
       "year": 2021,
@@ -341,7 +467,10 @@
       "category": "Sanayide Dijital Teknolojiler",
       "degree": "Türkiye 3.sü",
       "team": "PUSULA",
-      "featured": false
+      "featured": false,
+      "competition_en": "TEKNOFEST",
+      "category_en": "Digital Technologies in Industry",
+      "degree_en": "3rd in Turkiye"
     },
     {
       "year": 2021,
@@ -349,7 +478,10 @@
       "category": "İnsansız Su Altı Sistemleri",
       "degree": "Türkiye Finalisti",
       "team": "İSS",
-      "featured": false
+      "featured": false,
+      "competition_en": "TEKNOFEST - ASELSAN",
+      "category_en": "Unmanned Underwater Systems",
+      "degree_en": "National Finalist"
     },
     {
       "year": 2021,
@@ -357,7 +489,10 @@
       "category": "Tarımsal İnsansız Kara Aracı",
       "degree": "Türkiye 5.si",
       "team": "MATROBOT",
-      "featured": false
+      "featured": false,
+      "competition_en": "TEKNOFEST - Bilişim Vadisi",
+      "category_en": "Agricultural Unmanned Ground Vehicle",
+      "degree_en": "5th in Turkiye"
     },
     {
       "year": 2021,
@@ -365,7 +500,10 @@
       "category": "İnsansız Hava Araçları",
       "degree": "Türkiye 3.sü",
       "team": "ASHİNA",
-      "featured": false
+      "featured": false,
+      "competition_en": "TEKNOFEST - TÜBİTAK",
+      "category_en": "Unmanned Aerial Vehicles",
+      "degree_en": "3rd in Turkiye"
     },
     {
       "year": 2020,
@@ -373,7 +511,10 @@
       "category": "FIAT Design Contest",
       "degree": "Türkiye 2.si",
       "team": "BÜRKÜT",
-      "featured": false
+      "featured": false,
+      "competition_en": "Italian Design Days",
+      "category_en": "FIAT Design Contest",
+      "degree_en": "2nd in Turkiye"
     },
     {
       "year": 2020,
@@ -381,7 +522,10 @@
       "category": "Uçan Araba",
       "degree": "Türkiye 1.si",
       "team": "BÜRKÜT",
-      "featured": true
+      "featured": true,
+      "competition_en": "TEKNOFEST - BAYKAR",
+      "category_en": "Flying Car",
+      "degree_en": "1st in Turkiye"
     },
     {
       "year": 2019,
@@ -389,7 +533,10 @@
       "category": "İnsansız Su Altı Sistemleri",
       "degree": "Türkiye 7.si",
       "team": "İSS",
-      "featured": false
+      "featured": false,
+      "competition_en": "TEKNOFEST - ASELSAN",
+      "category_en": "Unmanned Underwater Systems",
+      "degree_en": "7th in Turkiye"
     },
     {
       "year": 2019,
@@ -397,7 +544,10 @@
       "category": "Tarım Teknolojileri",
       "degree": "Türkiye 3.sü",
       "team": "BTÜ İKA",
-      "featured": false
+      "featured": false,
+      "competition_en": "TEKNOFEST - TARNET",
+      "category_en": "Agricultural Technologies",
+      "degree_en": "3rd in Turkiye"
     },
     {
       "year": 2013,
@@ -405,7 +555,11 @@
       "category": "İnsansız Hava Aracı Tasarımı",
       "degree": "Dünya 2.si",
       "team": "LAGARİ",
-      "featured": true
+      "featured": true,
+      "competition_en": "Future Flight Design (FFD'13)",
+      "category_en": "Unmanned Aerial Vehicle Design",
+      "degree_en": "2nd Worldwide"
     }
-  ]
+  ],
+  "intro_en": "Since 2013, {kayitliDerece} rankings and awards: {birincilik} first-place titles, {uluslararasi} international achievements, and {ozelOdul} special awards. {finalistYarismaci} of our members have competed as finalists and {ilk10Takim} teams have placed in the top 10. In the 2026 season, {teknofestFinalist2026} of our teams represented our university in the TEKNOFEST finals."
 }

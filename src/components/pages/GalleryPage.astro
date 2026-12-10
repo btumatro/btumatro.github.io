@@ -1,0 +1,162 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../PageHero.astro';
+import Section from '../Section.astro';
+import { getCollection } from 'astro:content';
+import gallery from '../../data/gallery.json';
+import { media, url } from '../../lib/utils';
+import { pickText, t, type Lang } from '../../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+const lang: Lang = Astro.props.lang ?? 'tr';
+
+type GaleriGorseli = {
+  image: string;
+  caption?: string;
+  caption_en?: string;
+  category?: string;
+  takim?: string;
+};
+const galleryData = gallery as typeof gallery & { intro_en?: string; images: GaleriGorseli[] };
+const images = galleryData.images.filter((img) => Boolean(img.image?.trim()));
+
+const KATEGORI_SIRASI = ['Yarışma', 'Atölye', 'Araçlar', 'Ödül ve Derece', 'Teknik Gezi', 'Etkinlik', 'Tasarım', 'Sponsor'];
+const kategoriler = KATEGORI_SIRASI.map((ad) => ({
+  ad,
+  label: t(`categories.gallery.${ad}`, lang),
+  sayi: images.filter((i) => i.category === ad).length,
+})).filter((k) => k.sayi > 0);
+
+const takimlar = new Map(
+  (await getCollection('teams')).map((tm) => [
+    tm.id,
+    {
+      title: pickText(tm.data.title, tm.data.en?.title, lang),
+      order: tm.data.order,
+    },
+  ]),
+);
+const takimSecenekleri = [...new Set(images.map((i) => i.takim).filter((tm): tm is string => Boolean(tm && takimlar.has(tm))))]
+  .map((id) => ({ id, ad: takimlar.get(id)!.title, sira: takimlar.get(id)!.order }))
+  .sort((a, b) => a.sira - b.sira);
+
+const introText = pickText(galleryData.intro, galleryData.intro_en, lang);
+---
+
+<BaseLayout
+  title={t('galleryPage.pageTitle', lang)}
+  description={t('galleryPage.metaDescription', lang)}
+  lang={lang}
+>
+  <PageHero eyebrow={t('galleryPage.heroEyebrow', lang)} title={t('galleryPage.heroTitle', lang)} description={introText} />
+
+  <Section>
+    {
+      images.length > 0 && (
+        <div class="mb-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div class="flex min-w-0 flex-1 flex-wrap gap-2" role="group" aria-label={t('galleryPage.filterByCategoryAria', lang)}>
+            <button type="button" data-kategori="" aria-pressed="true" class="galeri-filtre rounded-lg border border-volt-400/50 bg-volt-400/10 px-3.5 py-2 font-mono text-xs tracking-wider text-volt-300 transition-colors">
+              {t('galleryPage.allCategories', lang)} <span class="opacity-60">{images.length}</span>
+            </button>
+            {kategoriler.map((k) => (
+              <button type="button" data-kategori={k.ad} aria-pressed="false" class="galeri-filtre rounded-lg border border-white/12 px-3.5 py-2 font-mono text-xs tracking-wider text-mist-300 uppercase transition-colors hover:border-white/25 hover:text-mist-100">
+                {k.label} <span class="opacity-60">{k.sayi}</span>
+              </button>
+            ))}
+          </div>
+          <label class="flex w-full min-w-0 items-center gap-2 text-xs text-mist-500 lg:w-auto lg:shrink-0">
+            <span class="font-mono tracking-[0.15em] uppercase">{t('galleryPage.teamLabel', lang)}</span>
+            <select id="galeri-takim" class="min-w-0 flex-1 truncate rounded-lg lg:max-w-xs lg:flex-none border border-white/12 bg-ink-900 px-3 py-2 text-sm text-mist-100 focus:border-volt-400/50 focus:outline-none">
+              <option value="">{t('galleryPage.allTeamsOption', lang)}</option>
+              {takimSecenekleri.map((tm) => <option value={tm.id}>{tm.ad}</option>)}
+            </select>
+          </label>
+        </div>
+      )
+    }
+    <p id="galeri-bos" class="hidden py-10 text-center text-sm text-mist-500">{t('galleryPage.emptyFilter', lang)}</p>
+    {
+      images.length > 0 ? (
+        <div id="galeri-akis" data-lightbox-grup class="columns-1 gap-4 sm:columns-2 lg:columns-3 [&>*]:mb-4">
+          {images.map((img, i) => {
+            const captionText = pickText(img.caption, img.caption_en, lang);
+            const categoryText = img.category ? t(`categories.gallery.${img.category}`, lang) : '';
+            return (
+              <figure class="galeri-oge card reveal group overflow-hidden break-inside-avoid" data-delay={(i % 3) * 55} data-kategori={img.category ?? ''} data-takim={img.takim ?? ''}>
+                <img
+                  src={media(img.image)!}
+                  alt={captionText || t('galleryPage.defaultAlt', lang)}
+                  data-lightbox
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+                {(captionText || categoryText || img.takim) && (
+                  <figcaption class="border-t border-white/8 p-4">
+                    {categoryText && (
+                      <span class="font-mono text-[0.62rem] tracking-[0.15em] text-volt-400 uppercase">
+                        {categoryText}
+                      </span>
+                    )}
+                    {captionText && <p class="mt-1 text-sm text-mist-300">{captionText}</p>}
+                    {img.takim && takimlar.has(img.takim) && (
+                      <a href={url(`/takimlarimiz/${img.takim}`, lang)} class="mt-2 inline-block text-xs font-semibold text-volt-400 hover:text-volt-300">
+                        {takimlar.get(img.takim)!.title} ↗
+                      </a>
+                    )}
+                  </figcaption>
+                )}
+              </figure>
+            );
+          })}
+        </div>
+      ) : (
+        <div class="card grid-bg flex flex-col items-center justify-center px-6 py-20 text-center">
+          <h2 class="mt-5 text-lg font-bold text-mist-100">{t('galleryPage.emptyTitle', lang)}</h2>
+          <p class="mt-2 max-w-md text-sm leading-relaxed text-mist-500">{t('galleryPage.emptyText', lang)}</p>
+        </div>
+      )
+    }
+  </Section>
+</BaseLayout>
+
+<script>
+  const ogeler = Array.from(document.querySelectorAll<HTMLElement>('.galeri-oge'));
+  const dugmeler = Array.from(document.querySelectorAll<HTMLButtonElement>('.galeri-filtre'));
+  const takimSecimi = document.getElementById('galeri-takim') as HTMLSelectElement | null;
+  const bos = document.getElementById('galeri-bos');
+  const ACIK = ['border-volt-400/50', 'bg-volt-400/10', 'text-volt-300'];
+  const KAPALI = ['border-white/12', 'text-mist-300'];
+  let kategori = '';
+
+  const parametreler = new URLSearchParams(location.search);
+  kategori = parametreler.get('kategori') ?? '';
+  if (takimSecimi) takimSecimi.value = parametreler.get('takim') ?? '';
+
+  function uygula() {
+    const takim = takimSecimi?.value ?? '';
+    let gorunen = 0;
+    ogeler.forEach((o) => {
+      const goster = (!kategori || o.dataset.kategori === kategori) && (!takim || o.dataset.takim === takim);
+      o.classList.toggle('hidden', !goster);
+      if (goster) gorunen += 1;
+    });
+    dugmeler.forEach((b) => {
+      const acik = (b.dataset.kategori ?? '') === kategori;
+      b.setAttribute('aria-pressed', String(acik));
+      b.classList.remove(...ACIK, ...KAPALI);
+      b.classList.add(...(acik ? ACIK : KAPALI));
+    });
+    bos?.classList.toggle('hidden', gorunen > 0);
+    const yeni = new URLSearchParams();
+    if (kategori) yeni.set('kategori', kategori);
+    if (takim) yeni.set('takim', takim);
+    history.replaceState(null, '', yeni.toString() ? `?${yeni}` : location.pathname);
+  }
+
+  dugmeler.forEach((b) => b.addEventListener('click', () => { kategori = b.dataset.kategori ?? ''; uygula(); }));
+  takimSecimi?.addEventListener('change', uygula);
+  uygula();
+</script>

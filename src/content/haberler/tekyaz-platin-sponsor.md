@@ -10,6 +10,10 @@ link: "https://www.instagram.com/p/DcHLevmtgR3/"
 linkLabel: "Instagram gönderisi"
 teams: []
 summary: "TEKYAZ, 2025-2026 döneminde topluluğumuzun Platin Sponsoru olarak yarışma takımlarımıza destek veriyor."
+en:
+  title: "TEKYAZ became our Platinum Sponsor for 2025-2026"
+  summary: "TEKYAZ is supporting our competition project teams as a Platinum Sponsor during the 2025-2026 season."
+  linkLabel: "Instagram post"
 ---
 
 **TEKYAZ**, 2025-2026 döneminde topluluğumuzun **Platin Sponsoru** olarak yanımızda yer alıyor.

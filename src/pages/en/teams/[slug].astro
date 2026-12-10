@@ -1,0 +1,18 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import TeamDetailPage from '../../../components/pages/TeamDetailPage.astro';
+
+export async function getStaticPaths() {
+  const teams = await getCollection('teams');
+  return teams.map((team) => ({
+    params: { slug: team.id },
+    props: { team },
+  }));
+}
+
+interface Props {
+  team: CollectionEntry<'teams'>;
+}
+---
+
+<TeamDetailPage team={Astro.props.team} lang="en" />

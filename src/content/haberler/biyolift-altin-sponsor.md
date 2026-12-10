@@ -10,6 +10,9 @@ link: ""
 linkLabel: ""
 teams: []
 summary: "Biyolift Mekatronik A.Ş., topluluğumuzun Altın Sponsoru olarak projelerimize destek vermeye başladı."
+en:
+  title: "Biyolift Mechatronics became our Gold Sponsor"
+  summary: "Biyolift Mekatronik A.Ş. has joined our society as a Gold Sponsor to support our engineering projects."
 ---
 
 **Biyolift Mekatronik A.Ş.**, topluluğumuzun **Altın Sponsoru** olarak yanımızda yer aldı.

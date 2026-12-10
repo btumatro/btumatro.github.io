@@ -12,6 +12,9 @@ link: ""
 linkLabel: ""
 teams: []
 summary: "Yeni dönemin ilk buluşması: 29 Kasım Pazar saat 10.30'da Mahfel Lounge'da tanışma kahvaltımızda bir araya geliyoruz."
+en:
+  title: "Annual Welcome Breakfast on November 29 at Mahfel"
+  summary: "The first social gathering of the new term: join us for our welcome breakfast on Sunday, November 29 at 10:30 at Mahfel Lounge."
 ---
 
 Her yeni dönemi bir sofra etrafında açıyoruz. Geleneksel MATRO Tanışma Kahvaltısı bu yıl 29 Kasım Pazar günü saat 10.30'da, Bursa'nın köklü buluşma noktalarından Mahfel Lounge'da.

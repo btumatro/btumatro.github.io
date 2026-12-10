@@ -1,0 +1,187 @@
+---
+import { getCollection } from 'astro:content';
+import IcerikGovdesi from '../IcerikGovdesi.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../PageHero.astro';
+import Section from '../Section.astro';
+import { publishedNews, url } from '../../lib/utils';
+import MediaGaleri from '../MediaGaleri.astro';
+import { dateFormatter, pickList, pickText, t, type Lang } from '../../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+const lang: Lang = Astro.props.lang ?? 'tr';
+
+const entries = publishedNews(await getCollection('haberler')).filter(
+  (entry) => entry.data.type !== 'Sponsorluk',
+);
+const dateFmt = dateFormatter(lang);
+
+const takimlar = new Map(
+  (await getCollection('teams')).map((tm) => [
+    tm.id,
+    pickText(tm.data.title, tm.data.en?.title, lang),
+  ]),
+);
+---
+
+<BaseLayout
+  title={t('newsPage.pageTitle', lang)}
+  description={t('newsPage.metaDescription', lang)}
+  lang={lang}
+>
+  <PageHero
+    eyebrow={t('newsPage.heroEyebrow', lang)}
+    title={t('newsPage.heroTitle', lang)}
+    description={t('newsPage.heroDescription', lang)}
+  />
+
+  <Section>
+    {
+      entries.length > 0 ? (
+        <div class="space-y-5">
+          {entries.map((entry, i) => {
+            const enData = entry.data.en;
+            const itemTitle = pickText(entry.data.title, enData?.title, lang);
+            const itemSummary = pickText(entry.data.summary, enData?.summary, lang);
+            const itemType = t(`categories.newsTypes.${entry.data.type}`, lang);
+            const hasEnBody = Boolean(enData?.body?.trim());
+            const isTurkishOnlyBody = lang === 'en' && !hasEnBody;
+
+            const rawLinks = pickList(entry.data.links, enData?.links, lang);
+            const singleLinkLabel = pickText(entry.data.linkLabel, enData?.linkLabel, lang) || t('newsPage.defaultLinkLabel', lang);
+            const links = rawLinks.length > 0
+              ? rawLinks
+              : entry.data.link
+                ? [{ url: entry.data.link, label: singleLinkLabel }]
+                : [];
+
+            return (
+              <article id={entry.id} class="card reveal overflow-hidden" data-delay={i * 45}>
+                <div class="grid grid-cols-[minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
+                  <div class="relative flex min-h-[11rem] flex-col border-b border-white/8 bg-ink-800 md:border-r md:border-b-0">
+                    <MediaGaleri
+                      cover={entry.data.image}
+                      gallery={entry.data.gallery}
+                      alt={itemTitle}
+                      placeholderLabel={itemType}
+                      stretch
+                      imgClass="aspect-[4/3] w-full flex-1 object-cover md:aspect-auto"
+                      lang={lang}
+                    />
+                  </div>
+
+                  <div class="p-6 md:p-8">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="rounded-md bg-volt-400/10 px-2.5 py-1 font-mono text-[0.65rem] tracking-wider text-volt-300 uppercase">
+                        {itemType}
+                      </span>
+                      <time
+                        datetime={entry.data.date.toISOString()}
+                        class="font-mono text-[0.7rem] text-mist-500"
+                      >
+                        {dateFmt.format(entry.data.date)}
+                      </time>
+                      {entry.data.expiresOn && (
+                        <span class="rounded-md bg-medal-400/10 px-2.5 py-1 font-mono text-[0.65rem] text-medal-400">
+                          {t('newsPage.deadlineLabel', lang)} {dateFmt.format(new Date(entry.data.expiresOn))}
+                        </span>
+                      )}
+                      {isTurkishOnlyBody && (
+                        <span class="rounded-md border border-white/12 px-2 py-0.5 font-mono text-[0.62rem] tracking-wider text-mist-500">
+                          {t('site.turkishOnly', lang)}
+                        </span>
+                      )}
+                    </div>
+
+                    <h2 class="mt-3 text-xl font-bold tracking-tight text-mist-100">
+                      {itemTitle}
+                    </h2>
+
+                    {itemSummary && (
+                      <p class="mt-2 leading-relaxed text-mist-300">{itemSummary}</p>
+                    )}
+
+                    <div class="mt-5 flex flex-wrap items-center gap-5">
+                      <details class="group w-full">
+                        <summary class="inline-flex cursor-pointer list-none items-center gap-1.5 text-sm font-semibold text-volt-400 hover:text-volt-300">
+                          {t('newsPage.readMore', lang)}
+                          <svg
+                            width="14"
+                            height="14"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            class="transition-transform group-open:rotate-180"
+                          >
+                            <path d="m6 9 6 6 6-6" />
+                          </svg>
+                        </summary>
+                        <div class="prose-matro mt-4 border-t border-white/8 pt-4 text-sm">
+                          {isTurkishOnlyBody && (
+                            <p class="mb-3 font-mono text-xs text-mist-500">
+                              {t('site.turkishOnly', lang)}: {t('newsPage.turkishOnlyNote', lang)}
+                            </p>
+                          )}
+                          <IcerikGovdesi entry={entry} lang={lang} />
+                        </div>
+                      </details>
+                    </div>
+
+                    {entry.data.teams.filter((s) => takimlar.has(s)).length > 0 && (
+                      <div class="mt-5 flex flex-wrap items-center gap-2">
+                        <span class="font-mono text-[0.62rem] tracking-[0.15em] text-mist-500 uppercase">
+                          {t('newsPage.relatedTeams', lang)}
+                        </span>
+                        {entry.data.teams
+                          .filter((s) => takimlar.has(s))
+                          .map((s) => (
+                            <a
+                              href={url(`/takimlarimiz/${s}`, lang)}
+                              class="rounded-lg border border-white/12 px-2.5 py-1 text-xs font-medium text-mist-300 transition-colors hover:border-volt-400/50 hover:text-volt-300"
+                            >
+                              {takimlar.get(s)}
+                            </a>
+                          ))}
+                      </div>
+                    )}
+
+                    {links.length > 0 && (
+                      <div class="mt-5 flex flex-wrap gap-2.5">
+                        {links.map((link, linkIndex) => (
+                          <a
+                            href={link.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class:list={[
+                              'inline-block rounded-xl px-5 py-2.5 text-sm font-semibold transition-transform hover:scale-[1.03]',
+                              linkIndex === 0
+                                ? 'bg-volt-400 text-ink-950'
+                                : 'border border-white/15 text-mist-100 hover:border-volt-400/50 hover:text-volt-300',
+                            ]}
+                          >
+                            {link.label}
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      ) : (
+        <div class="card grid-bg flex flex-col items-center justify-center px-6 py-20 text-center">
+          <h2 class="mt-5 text-lg font-bold text-mist-100">{t('newsPage.emptyTitle', lang)}</h2>
+          <p class="mt-2 max-w-md text-sm leading-relaxed text-mist-500">{t('newsPage.emptyText', lang)}</p>
+        </div>
+      )
+    }
+  </Section>
+</BaseLayout>

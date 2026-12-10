@@ -10,6 +10,9 @@ link: ""
 linkLabel: ""
 teams: []
 summary: "Yeni dönem TEKNOFEST takımlarımıza topluluk kültürümüzü, proje yönetimi yaklaşımımızı ve atölye kurallarımızı aktardığımız bir eğitim düzenledik."
+en:
+  title: "Workshop culture and operational training for our TEKNOFEST teams"
+  summary: "We held an orientation session for our new-term TEKNOFEST teams covering society culture, project management practices, and workshop safety rules."
 ---
 
 TEKNOFEST takımlarımıza topluluk kültürümüzü, çalışma düzenimizi ve atölye kurallarımızı tanıttığımız bir eğitim gerçekleştirdik.

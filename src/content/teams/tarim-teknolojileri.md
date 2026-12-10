@@ -17,6 +17,24 @@ focus:
   - Araştırma ve proje geliştirme
 achievements: []
 summary: "Tarım sektörüne yönelik yenilikçi, akıllı ve sürdürülebilir teknolojik çözümler geliştiren araştırma odaklı takımımız."
+en:
+  title: "Agricultural Technologies"
+  subtitle: "ASHİNA İNOVASYON"
+  summary: "Our research-driven team developing smart, sustainable technological solutions for real-world agricultural challenges."
+  focus:
+    - "Smart agriculture solutions"
+    - "Sustainable production technologies"
+    - "Applied R&D and prototyping"
+  achievements: []
+  altTakimlar:
+    - ad: "ASHİNA İNOVASYON"
+      aciklama: "Research team operating in the Agriculture Category of the Research Project Competition."
+  body: |
+    ASHİNA İNOVASYON was established to develop smart and sustainable engineering solutions tailored to the field needs of the agricultural sector.
+
+    ## Scope of Work
+
+    The team conducts applied research within the **Research Project Competition Agriculture Category**, combining literature review, field analysis, and hardware prototyping to bridge academic research and practical engineering.
 ---
 
 ASHİNA İNOVASYON, tarım sektörünün gerçek saha ihtiyaçlarına yönelik yenilikçi, akıllı ve sürdürülebilir teknolojik çözümler üretmek amacıyla kurulmuştur.

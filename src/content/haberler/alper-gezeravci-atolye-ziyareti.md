@@ -15,6 +15,9 @@ teams:
   - "insansiz-kara-araci"
   - "insansiz-deniz-araci"
 summary: "Türkiye'nin ilk astronotu Alper Gezeravcı ve BTÜ Rektörü Prof. Dr. Naci Çağlar, atölyemizi ziyaret ederek takımlarımızın projelerini inceledi."
+en:
+  title: "First Turkish astronaut Alper Gezeravcı visited our workshop"
+  summary: "Turkiye’s first astronaut Alper Gezeravcı and BTU Rector Prof. Dr. Naci Çağlar visited our workshop and inspected our project teams’ vehicles."
 ---
 
 Türkiye'nin ilk astronotu **Alper Gezeravcı**, Bursa Teknik Üniversitesi Rektörü **Prof. Dr. Naci Çağlar** ile birlikte Özdemir Bayraktar TEKNOFEST Atölyemizi ziyaret etti.

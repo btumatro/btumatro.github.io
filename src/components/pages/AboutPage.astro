@@ -1,0 +1,147 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../PageHero.astro';
+import FotoSerit from '../FotoSerit.astro';
+import Section from '../Section.astro';
+import CtaBand from '../CtaBand.astro';
+import about from '../../data/about.json';
+import site from '../../data/site.json';
+import { pickText, t, type Lang } from '../../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+const lang: Lang = Astro.props.lang ?? 'tr';
+
+const aboutData = about as typeof about & {
+  en?: {
+    intro?: { eyebrow?: string; title?: string; body?: string };
+    vision?: string;
+    mission?: string;
+    values?: { title: string; description: string }[];
+    timeline?: { year: string; title: string; description: string }[];
+  };
+};
+const siteData = site as typeof site & {
+  en?: { fullName?: string; university?: string; workshop?: string };
+};
+
+const takimSayisi = (await getCollection('teams')).filter((tm) => tm.data.status !== 'Arşiv').length;
+const introEyebrow = pickText(about.intro.eyebrow, aboutData.en?.intro?.eyebrow, lang);
+const introTitle = pickText(about.intro.title, aboutData.en?.intro?.title, lang);
+const introBody = pickText(about.intro.body, aboutData.en?.intro?.body, lang);
+const vision = pickText(about.vision, aboutData.en?.vision, lang);
+const mission = pickText(about.mission, aboutData.en?.mission, lang);
+const values = lang === 'en' && aboutData.en?.values?.length ? aboutData.en.values : about.values;
+const timeline = lang === 'en' && aboutData.en?.timeline?.length ? aboutData.en.timeline : about.timeline;
+const fullName = pickText(site.fullName, siteData.en?.fullName ?? t('site.fullName', 'en'), lang);
+const university = pickText(site.university, siteData.en?.university ?? t('site.university', 'en'), lang);
+const workshop = pickText(site.contact.workshop, siteData.en?.workshop, lang);
+---
+
+<BaseLayout
+  title={t('about.pageTitle', lang)}
+  description={t('about.metaDescription', lang)}
+  lang={lang}
+>
+  <PageHero eyebrow={introEyebrow} title={introTitle} />
+
+  <Section>
+    <div class="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
+      <div class="reveal prose-matro max-w-none">
+        {introBody.split('\n\n').map((p) => <p>{p}</p>)}
+      </div>
+
+      <aside class="reveal card h-fit p-6" data-delay="80">
+        <h2 class="font-mono text-[0.65rem] tracking-[0.2em] text-mist-500 uppercase">{t('about.factSheetTitle', lang)}</h2>
+        <dl class="mt-4 space-y-4 text-sm">
+          <div>
+            <dt class="text-mist-500">{t('about.factFounded', lang)}</dt>
+            <dd class="mt-0.5 font-semibold text-mist-100">{site.foundedYear}</dd>
+          </div>
+          <div>
+            <dt class="text-mist-500">{t('about.factUniversity', lang)}</dt>
+            <dd class="mt-0.5 font-semibold text-mist-100">{university}</dd>
+          </div>
+          <div>
+            <dt class="text-mist-500">{t('about.factFullName', lang)}</dt>
+            <dd class="mt-0.5 font-semibold text-mist-100">{fullName}</dd>
+          </div>
+          <div>
+            <dt class="text-mist-500">{t('about.factWorkshop', lang)}</dt>
+            <dd class="mt-0.5 font-semibold text-mist-100">{workshop}</dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </Section>
+
+  <Section class="pt-0">
+    <div class="grid gap-5 md:grid-cols-2">
+      <article class="card reveal p-7 md:p-9">
+        <span class="eyebrow">{t('about.visionEyebrow', lang)}</span>
+        <p class="mt-4 leading-relaxed text-mist-300">{vision}</p>
+      </article>
+      <article class="card reveal p-7 md:p-9" data-delay="80">
+        <span class="eyebrow">{t('about.missionEyebrow', lang)}</span>
+        <p class="mt-4 leading-relaxed text-mist-300">{mission}</p>
+      </article>
+    </div>
+  </Section>
+
+  <Section
+    eyebrow={t('about.valuesEyebrow', lang)}
+    title={t('about.valuesTitle', lang)}
+    class="pt-0"
+  >
+    <div class="mt-10 grid gap-4 sm:grid-cols-2">
+      {
+        values.map((v, i) => (
+          <article class="card reveal p-6" data-delay={i * 60}>
+            <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-volt-400/12 font-mono text-sm font-bold text-volt-300">
+              {String(i + 1).padStart(2, '0')}
+            </div>
+            <h3 class="mt-4 text-base font-bold text-mist-100">{v.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-mist-500">{v.description}</p>
+          </article>
+        ))
+      }
+    </div>
+  </Section>
+
+  <Section
+    eyebrow={t('about.timelineEyebrow', lang)}
+    title={t('about.timelineTitle', lang)}
+    description={t('about.timelineDescription', lang)}
+    class="pt-0"
+  >
+    <ol class="relative mt-10 border-l border-white/12 pl-8">
+      {
+        timeline.map((item, i) => (
+          <li class="reveal relative pb-10 last:pb-0" data-delay={i * 50}>
+            <span
+              class="absolute top-1.5 -left-[2.15rem] flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 border-volt-400 bg-ink-950"
+              aria-hidden="true"
+            />
+            <span class="font-mono text-xs tracking-wider text-volt-400">{item.year}</span>
+            <h3 class="mt-1.5 text-lg font-bold tracking-tight text-mist-100">{item.title}</h3>
+            <p class="mt-1.5 max-w-2xl text-sm leading-relaxed text-mist-500">{item.description}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </Section>
+
+  <Section eyebrow={t('about.photosEyebrow', lang)} title={t('about.photosTitle', lang)} class="pt-0">
+    <FotoSerit limit={6} class="mt-10" lang={lang} />
+  </Section>
+
+  <CtaBand
+    title={t('about.ctaTitle', lang)}
+    description={t('about.ctaDescription', lang, { count: takimSayisi })}
+    primary={{ label: t('about.ctaPrimary', lang), href: '/takimlarimiz' }}
+    secondary={{ label: t('about.ctaSecondary', lang), href: '/basarilarimiz' }}
+    lang={lang}
+  />
+</BaseLayout>

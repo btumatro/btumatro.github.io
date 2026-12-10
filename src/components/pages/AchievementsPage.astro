@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../PageHero.astro';
+import FotoSerit from '../FotoSerit.astro';
+import Section from '../Section.astro';
+import StatGrid from '../StatGrid.astro';
+import AchievementsExplorer from '../AchievementsExplorer.astro';
+import CtaBand from '../CtaBand.astro';
+import achievements from '../../data/achievements.json';
+import { getCollection } from 'astro:content';
+import { teamIndex } from '../../lib/utils';
+import { sayaclar, sayiMetni, sayiYaz } from '../../lib/sayilar';
+import { pickText, t, type Lang } from '../../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+const lang: Lang = Astro.props.lang ?? 'tr';
+
+const achData = achievements as typeof achievements & { intro_en?: string };
+const items = achData.items;
+const takimDizini = teamIndex(await getCollection('teams'));
+
+const stats = sayaclar(
+  ['kayitliDerece', 'birincilik', 'uluslararasi', 'finalistYarismaci', 'ilk10Takim', 'teknofestFinalist2026'],
+  lang,
+);
+const introText = sayiMetni(pickText(achData.intro, achData.intro_en, lang), lang);
+---
+
+<BaseLayout
+  title={t('achievementsPage.pageTitle', lang)}
+  description={t('achievementsPage.metaDescription', lang)}
+  lang={lang}
+>
+  <PageHero
+    eyebrow={t('achievementsPage.heroEyebrow', lang)}
+    title={t('achievementsPage.heroTitle', lang, {
+      records: sayiYaz('kayitliDerece', lang),
+      firstPlaces: sayiYaz('birincilik', lang),
+    })}
+    description={introText}
+  />
+
+  <Section>
+    <StatGrid stats={stats} />
+  </Section>
+
+  <Section
+    eyebrow={t('achievementsPage.listEyebrow', lang)}
+    title={t('achievementsPage.listTitle', lang)}
+    description={t('achievementsPage.listDescription', lang)}
+    class="pt-0"
+  >
+    <AchievementsExplorer items={items} teams={takimDizini} lang={lang} />
+  </Section>
+
+  <Section eyebrow={t('achievementsPage.photosEyebrow', lang)} title={t('achievementsPage.photosTitle', lang)} class="pt-0">
+    <FotoSerit categories={['Yarışma']} limit={6} class="mt-10" lang={lang} />
+  </Section>
+
+  <CtaBand
+    title={t('achievementsPage.ctaTitle', lang)}
+    description={t('achievementsPage.ctaDescription', lang)}
+    primary={{ label: t('achievementsPage.ctaPrimary', lang), href: '/bize-katilin#topluluk-kaydi' }}
+    secondary={{ label: t('achievementsPage.ctaSecondary', lang), href: '/takimlarimiz' }}
+    lang={lang}
+  />
+</BaseLayout>

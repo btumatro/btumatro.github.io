@@ -13,6 +13,9 @@ link: ""
 linkLabel: ""
 teams: []
 summary: "Lise öğrencilerine projelerimizi ve teknik süreçlerimizi tanıttık; mühendislik ve üretim alanlarına dair sohbetler gerçekleştirdik."
+en:
+  title: "Hosted students from Tekirdağ Veliköy OSB Vocational and Technical Anatolian High School"
+  summary: "We introduced our projects and technical workflows to visiting high school students and discussed engineering and manufacturing careers."
 ---
 
 Tekirdağ Veliköy OSB Mesleki ve Teknik Anadolu Lisesi öğrencilerini üniversitemizde ağırladık.

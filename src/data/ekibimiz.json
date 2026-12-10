@@ -37,6 +37,7 @@
       "name": "Doç. Dr. Mehmet Onur Genç",
       "group": "Danışman",
       "role": "Akademik Danışman",
+      "role_en": "Academic Advisor",
       "order": 1,
       "photo": "/media/ekip/mehmet-onur-genc.jpg"
     },
@@ -44,6 +45,7 @@
       "name": "Bilgehan Zeki Özaytaç",
       "group": "Danışman",
       "role": "Yazılım Danışmanı",
+      "role_en": "Software Advisor",
       "order": 2,
       "photo": "/media/ekip/bilgehan-zeki-ozaytac.jpg"
     },
@@ -51,6 +53,7 @@
       "name": "Muhammed Ataman",
       "group": "Danışman",
       "role": "Sektör Danışmanı",
+      "role_en": "Industry Advisor",
       "order": 3,
       "photo": "/media/ekip/muhammed-ataman.jpg"
     },
@@ -58,6 +61,7 @@
       "name": "Irmak Karaağaç",
       "group": "Başkanlık",
       "role": "Topluluk Başkanı",
+      "role_en": "Society President",
       "order": 1,
       "photo": "/media/ekip/irmak-karaagac.jpg"
     },
@@ -65,6 +69,7 @@
       "name": "Ömer Cihan Demir",
       "group": "Takım Atölye Ekibi",
       "role": "Ekip Lideri",
+      "role_en": "Unit Lead",
       "order": 1,
       "photo": "/media/ekip/omer-cihan-demir.jpg"
     },
@@ -72,6 +77,7 @@
       "name": "Duygu Solak",
       "group": "Takım Atölye Ekibi",
       "role": "Ekip Üyesi",
+      "role_en": "Unit Member",
       "order": 2,
       "photo": "/media/ekip/duygu-solak.jpg"
     },
@@ -79,6 +85,7 @@
       "name": "Zeynep Seher Yolasığmaz",
       "group": "Takım Atölye Ekibi",
       "role": "Ekip Üyesi",
+      "role_en": "Unit Member",
       "order": 3,
       "photo": "/media/ekip/zeynep-seher-yolasigmaz.jpg"
     },
@@ -86,6 +93,7 @@
       "name": "Gülsiye Begüm Gümüş",
       "group": "Organizasyon Ekibi",
       "role": "Organizasyon ve Sponsorluk Ekip Lideri",
+      "role_en": "Organization & Sponsorship Unit Lead",
       "order": 1,
       "photo": "/media/ekip/gulsiye-begum-gumus.jpg"
     },
@@ -93,6 +101,7 @@
       "name": "Bilgehan Zeki Özaytaç",
       "group": "Organizasyon Ekibi",
       "role": "Ekip Üyesi",
+      "role_en": "Unit Member",
       "order": 2,
       "photo": "/media/ekip/bilgehan-zeki-ozaytac.jpg"
     },
@@ -100,6 +109,7 @@
       "name": "Nusret Bircan Keser",
       "group": "Organizasyon Ekibi",
       "role": "Ekip Üyesi",
+      "role_en": "Unit Member",
       "order": 3,
       "photo": "/media/ekip/nusret-bircan-keser.jpg"
     },
@@ -107,6 +117,7 @@
       "name": "Rumeysa Akarsu",
       "group": "Organizasyon Ekibi",
       "role": "Ekip Üyesi",
+      "role_en": "Unit Member",
       "order": 4,
       "photo": "/media/ekip/rumeysa-akarsu.jpg"
     },
@@ -114,6 +125,7 @@
       "name": "Emine Sultan Güneş",
       "group": "Organizasyon Ekibi",
       "role": "Ekip Üyesi",
+      "role_en": "Unit Member",
       "order": 5,
       "photo": "/media/ekip/emine-sultan-gunes.jpg"
     },
@@ -121,6 +133,7 @@
       "name": "Almina Yanar",
       "group": "Organizasyon Ekibi",
       "role": "Ekip Üyesi",
+      "role_en": "Unit Member",
       "order": 6,
       "photo": "/media/ekip/almina-yanar.jpg"
     },
@@ -128,6 +141,7 @@
       "name": "Elif Melisa Köse",
       "group": "Organizasyon Ekibi",
       "role": "Ekip Üyesi",
+      "role_en": "Unit Member",
       "order": 7,
       "photo": "/media/ekip/elif-melisa-kose.jpg"
     },
@@ -135,6 +149,7 @@
       "name": "Zehra Bulut",
       "group": "Organizasyon Ekibi",
       "role": "Ekip Üyesi",
+      "role_en": "Unit Member",
       "order": 8,
       "photo": "/media/ekip/zehra-bulut.jpg"
     },
@@ -142,6 +157,7 @@
       "name": "Adem Bağlan",
       "group": "Sponsorluk Ekibi",
       "role": "Ekip Üyesi",
+      "role_en": "Unit Member",
       "order": 1,
       "photo": "/media/ekip/adem-baglan.jpg"
     },
@@ -149,6 +165,7 @@
       "name": "Yusuf Sarsıcı",
       "group": "Sponsorluk Ekibi",
       "role": "Ekip Üyesi",
+      "role_en": "Unit Member",
       "order": 2,
       "photo": "/media/ekip/yusuf-sarsici.jpg"
     },
@@ -156,6 +173,7 @@
       "name": "Berat Eren Karakaş",
       "group": "Sponsorluk Ekibi",
       "role": "Ekip Üyesi",
+      "role_en": "Unit Member",
       "order": 3,
       "photo": "/media/ekip/berat-eren-karakas.jpg"
     },
@@ -163,6 +181,7 @@
       "name": "Muhammed Efe Coşkunpınar",
       "group": "Sponsorluk Ekibi",
       "role": "Ekip Üyesi",
+      "role_en": "Unit Member",
       "order": 4,
       "photo": "/media/ekip/muhammed-efe-coskunpinar.jpg"
     },
@@ -170,6 +189,7 @@
       "name": "Feyza Karabıçak",
       "group": "Sosyal Medya Ekibi",
       "role": "Ekip Lideri",
+      "role_en": "Unit Lead",
       "order": 1,
       "photo": "/media/ekip/feyza-karabicak.jpg"
     },
@@ -177,6 +197,7 @@
       "name": "Melek Özkeser",
       "group": "Sosyal Medya Ekibi",
       "role": "Ekip Üyesi",
+      "role_en": "Unit Member",
       "order": 2,
       "photo": "/media/ekip/melek-ozkeser.jpg"
     },
@@ -184,6 +205,7 @@
       "name": "Melisa Aydirek",
       "group": "Sosyal Medya Ekibi",
       "role": "Ekip Üyesi",
+      "role_en": "Unit Member",
       "order": 3,
       "photo": "/media/ekip/melisa-aydirek.jpg"
     },
@@ -191,6 +213,7 @@
       "name": "Eslem Kılıç",
       "group": "Sosyal Medya Ekibi",
       "role": "Ekip Üyesi",
+      "role_en": "Unit Member",
       "order": 4,
       "photo": "/media/ekip/eslem-kilic.jpg"
     },
@@ -198,6 +221,7 @@
       "name": "Esma Demirkıyık",
       "group": "Sosyal Medya Ekibi",
       "role": "Ekip Üyesi",
+      "role_en": "Unit Member",
       "order": 5,
       "photo": "/media/ekip/esma-demirkiyik.jpg"
     },
@@ -205,6 +229,7 @@
       "name": "Aslıhan Okumuş",
       "group": "Sosyal Medya Ekibi",
       "role": "Ekip Üyesi",
+      "role_en": "Unit Member",
       "order": 6,
       "photo": "/media/ekip/aslihan-okumus.jpg"
     }
@@ -225,5 +250,33 @@
     "Oğuzhan Dursun",
     "Refika Abacı",
     "Samet İhsan"
-  ]
+  ],
+  "en": {
+    "hero": {
+      "eyebrow": "Our Team",
+      "title": "The team leading our society",
+      "description": "MATRO operates through an organizational structure uniting our executive board, unit leads, and project team captains. The executive board coordinates society operations across four specialized units."
+    },
+    "boardIntro": "The Executive Board is responsible for day-to-day operations and strategic decisions. Our four coordination units focus on the following areas:",
+    "boardTeams": [
+      {
+        "name": "Team & Workshop Unit",
+        "description": "Responsible for workshop organization, equipment safety, inter-team communication, and technical team coordination."
+      },
+      {
+        "name": "Sponsorship Unit",
+        "description": "Establishes corporate partnerships and manages sponsorship relations to support our project teams' technical and operational needs."
+      },
+      {
+        "name": "Organization Unit",
+        "description": "Plans and executes seminars, technical industry visits, training camps, and community events."
+      },
+      {
+        "name": "Social Media Unit",
+        "description": "Manages the society's digital presence, visual identity, and public communications."
+      }
+    ],
+    "formerTitle": "Former board and unit members supporting us",
+    "formerIntro": "We thank our alumni and former board members who contributed in previous terms and continue to stand by our side."
+  }
 }

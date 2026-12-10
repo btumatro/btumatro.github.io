@@ -41,11 +41,11 @@ altTakimlar:
     aktif: true
     aciklama: "Güncel İHA takımımız. TÜBİTAK Uluslararası İHA ve Serbest Görev İHA yarışmalarında yarışır; BÜRKÜT, ÇAĞRI ve ASHİNA-H da aynı ekibin takımlarıdır."
     basarilar:
-      - "TEKNOFEST 2026 TÜBİTAK Uluslararası İnsansız Hava Araçları — Türkiye Finalisti"
-      - "TEKNOFEST 2024 TÜBİTAK Uluslararası Serbest Görev İHA — Türkiye 19.su"
-      - "TEKNOFEST 2023 İnsansız Hava Araçları — En İyi Performans Ödülü"
-      - "TEKNOFEST 2022 İnsansız Hava Araçları — Türkiye 4.sü"
-      - "TEKNOFEST 2021 İnsansız Hava Araçları — Türkiye 3.sü"
+      - "TEKNOFEST 2026 TÜBİTAK Uluslararası İnsansız Hava Araçları - Türkiye Finalisti"
+      - "TEKNOFEST 2024 TÜBİTAK Uluslararası Serbest Görev İHA - Türkiye 19.su"
+      - "TEKNOFEST 2023 İnsansız Hava Araçları - En İyi Performans Ödülü"
+      - "TEKNOFEST 2022 İnsansız Hava Araçları - Türkiye 4.sü"
+      - "TEKNOFEST 2021 İnsansız Hava Araçları - Türkiye 3.sü"
   - ad: "BÜRKÜT"
     aktif: true
     ust: "ASHİNA bünyesinde"
@@ -61,7 +61,7 @@ altTakimlar:
   - ad: "LAGARİ"
     yillar: "2013"
     basarilar:
-      - "Future Flight Design (FFD'13) — Dünya 2.si"
+      - "Future Flight Design (FFD'13) - Dünya 2.si"
   - ad: "FIRAT"
   - ad: "YELKOVAN"
 focus:
@@ -70,15 +70,76 @@ focus:
   - Otonom fırlatma devresi
   - Yerli fırçasız motor üretimi
 achievements:
-  - "TEKNOFEST 2026 TÜBİTAK Uluslararası İnsansız Hava Araçları — Türkiye Finalisti (ASHİNA)"
-  - "TEKNOFEST 2024 TÜBİTAK Uluslararası Serbest Görev İHA — Türkiye 19.su (2.333 takım arasından 73 finalist)"
-  - "TEKNOFEST 2024 BAYKAR Uçan Araba Simülasyon — Türkiye Finalisti ve En İyi Takım Ruhu Ödülü (ASHİNA - BÜRKÜT)"
-  - "TEKNOFEST 2024 ULAK Kablosuz Haberleşme — Türkiye 6.sı (ASHİNA - ÇAĞRI)"
-  - "TEKNOFEST 2023 İnsansız Hava Araçları — En İyi Performans Ödülü"
-  - "TEKNOFEST 2022 İnsansız Hava Araçları — Türkiye 4.sü"
-  - "TEKNOFEST 2021 İnsansız Hava Araçları — Türkiye 3.sü"
-  - "Future Flight Design (FFD'13) — Dünya 2.si (LAGARİ)"
+  - "TEKNOFEST 2026 TÜBİTAK Uluslararası İnsansız Hava Araçları - Türkiye Finalisti (ASHİNA)"
+  - "TEKNOFEST 2024 TÜBİTAK Uluslararası Serbest Görev İHA - Türkiye 19.su (2.333 takım arasından 73 finalist)"
+  - "TEKNOFEST 2024 BAYKAR Uçan Araba Simülasyon - Türkiye Finalisti ve En İyi Takım Ruhu Ödülü (ASHİNA - BÜRKÜT)"
+  - "TEKNOFEST 2024 ULAK Kablosuz Haberleşme - Türkiye 6.sı (ASHİNA - ÇAĞRI)"
+  - "TEKNOFEST 2023 İnsansız Hava Araçları - En İyi Performans Ödülü"
+  - "TEKNOFEST 2022 İnsansız Hava Araçları - Türkiye 4.sü"
+  - "TEKNOFEST 2021 İnsansız Hava Araçları - Türkiye 3.sü"
+  - "Future Flight Design (FFD'13) - Dünya 2.si (LAGARİ)"
 summary: "\"Tamamen Otonom; Havadan Tespit, Karadan İmha\" senaryosunu hayata geçiren, kendi motorunu ve atış birimini üreten İHA takımımız."
+en:
+  title: "Unmanned Aerial Vehicle Systems"
+  subtitle: "ASHİNA · BÜRKÜT · ÇAĞRI · GÖKSAV"
+  badge: "2026 Finalist"
+  summary: "Our flagship UAV team engineering fully autonomous aerial detection and ground-coordination missions, designing its own ground control station and indigenous brushless motors."
+  focus:
+    - "Autonomous UAV systems"
+    - "Deep learning-based computer vision"
+    - "Autonomous launch and payload release circuits"
+    - "In-house brushless (BLDC) motor manufacturing"
+  achievements:
+    - "TEKNOFEST 2026 TÜBİTAK International Unmanned Aerial Vehicles - National Finalist (ASHİNA)"
+    - "TEKNOFEST 2024 TÜBİTAK International Free-Mission UAV - 19th in Turkiye (73 finalists out of 2,333 teams)"
+    - "TEKNOFEST 2024 BAYKAR Flying Car Simulation - National Finalist & Best Team Spirit Award (ASHİNA - BÜRKÜT)"
+    - "TEKNOFEST 2024 ULAK Wireless Communications - 6th in Turkiye (ASHİNA - ÇAĞRI)"
+    - "TEKNOFEST 2023 Unmanned Aerial Vehicles - Best Performance Award"
+    - "TEKNOFEST 2022 Unmanned Aerial Vehicles - 4th in Turkiye"
+    - "TEKNOFEST 2021 Unmanned Aerial Vehicles - 3rd in Turkiye"
+    - "Future Flight Design (FFD'13) - 2nd Worldwide (LAGARİ)"
+  altTakimlar:
+    - ad: "ASHİNA"
+      aciklama: "Our active UAV team competing in the TÜBİTAK International UAV and Free-Mission UAV competitions; BÜRKÜT, ÇAĞRI, and ASHİNA-H also operate under this engineering group."
+      basarilar:
+        - "TEKNOFEST 2026 TÜBİTAK International Unmanned Aerial Vehicles - National Finalist"
+        - "TEKNOFEST 2024 TÜBİTAK International Free-Mission UAV - 19th in Turkiye"
+        - "TEKNOFEST 2023 Unmanned Aerial Vehicles - Best Performance Award"
+        - "TEKNOFEST 2022 Unmanned Aerial Vehicles - 4th in Turkiye"
+        - "TEKNOFEST 2021 Unmanned Aerial Vehicles - 3rd in Turkiye"
+    - ad: "BÜRKÜT"
+      ust: "Under ASHİNA"
+    - ad: "ÇAĞRI"
+      ust: "Under ASHİNA"
+    - ad: "GÖKSAV"
+      ust: "ASHİNA-H"
+    - ad: "LAGARİ"
+      basarilar:
+        - "Future Flight Design (FFD'13) - 2nd Worldwide"
+  body: |
+    ASHİNA is our society's longest-running UAV engineering group, carrying forward the legacy of the Öztürk and Göktürk teams. **LAGARİ**, **FIRAT**, and **YELKOVAN** are vehicle and team names from earlier seasons.
+
+    ## One Engineering Group, Multiple Competition Teams
+
+    In the 2024 season, ASHİNA reached the TEKNOFEST finals with three teams from the same group:
+
+    - **ASHİNA:** TÜBİTAK International Free-Mission UAV Competition - 19th in Turkiye among 73 finalists selected from 2,333 teams.
+    - **ASHİNA - BÜRKÜT:** BAYKAR Flying Car Simulation Competition - 1 of 31 finalists out of 1,547 applicants, winning the Best Team Spirit Award.
+    - **ASHİNA - ÇAĞRI:** ULAK Wireless Communications Competition - 6th in Turkiye among 16 finalists out of 400+ applicants.
+
+    In 2026, ASHİNA competed as a National Finalist in Malatya at the TÜBİTAK International Unmanned Aerial Vehicles Competition.
+
+    ## Key Technologies
+
+    - TEKNOFEST free-mission scenario: **"Fully Autonomous: Aerial Detection, Ground Neutralization"**
+    - Custom-built **indigenous UAV ground control station**
+    - In-house designed and manufactured **BLDC brushless UAV motor**
+    - Deep learning target detection and tracking algorithms
+
+    ## Sustainability and Mentorship
+
+    - **Alumni mentorship:** Graduated members working in the aerospace and defense industry mentor current students on system architecture and critical subsystems.
+    - **Community outreach:** Technical mentorship provided to high school and university teams across Bursa.
 ---
 
 Adını Göktürk Kağanlığı'nın temelini atan Türk soyundan alan ASHİNA, topluluğumuzun en köklü İHA takımıdır. Öztürk ve Göktürk takımlarının bayrağını devralmıştır. **LAGARİ**, **FIRAT** ve **YELKOVAN** önceki dönemlerin araç ve takım adlarıdır.

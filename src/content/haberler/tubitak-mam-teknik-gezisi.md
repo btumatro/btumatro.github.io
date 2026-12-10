@@ -12,6 +12,9 @@ link: ""
 linkLabel: ""
 teams: []
 summary: "TÜBİTAK Marmara Araştırma Merkezi'ne düzenlediğimiz teknik gezide Ar-Ge süreçlerini ve laboratuvar altyapısını yerinde inceledik."
+en:
+  title: "Technical visit to TÜBİTAK MAM"
+  summary: "During our technical visit to the TÜBİTAK Marmara Research Center (MAM), we examined R&D workflows and research laboratory infrastructure firsthand."
 ---
 
 **TÜBİTAK Marmara Araştırma Merkezi (MAM)**'ne teknik gezi düzenledik.

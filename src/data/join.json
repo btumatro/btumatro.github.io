@@ -8,23 +8,32 @@
     {
       "anchor": "topluluk-kaydi",
       "title": "Topluluk Kayıt Formu",
+      "title_en": "Society Membership Form",
       "description": "İlk adım ve herkes için zorunlu. Ön koşul yok; bölüm ve sınıf ayrımı olmadan tüm BTÜ öğrencilerine açık. Kayıttan sonra istersen takıma veya yönetime ayrıca başvurursun.",
+      "description_en": "The mandatory first step for everyone. Open to all BTU students regardless of department or year. After registering, you can optionally apply to project teams or executive units.",
       "url": "https://docs.google.com/forms/d/e/1FAIpQLSfMgCHKihBA7zilbQnI2QfxbMTmjfrU-v7afIGuPeQx6zSUUw/viewform",
-      "buttonLabel": "Kayıt formunu doldur"
+      "buttonLabel": "Kayıt formunu doldur",
+      "buttonLabel_en": "Complete registration form"
     },
     {
       "anchor": "takim-basvurusu",
       "title": "Takım Ön Başvuru Formu",
+      "title_en": "Project Team Pre-Application Form",
       "description": "Yarışma takımlarında görev almak isteyenler için. Üyeliğini tamamladıktan sonra en fazla üç takım tercihi yaparsın.",
+      "description_en": "For members who want to work in competition project teams. After completing your society membership, you can select up to three team preferences.",
       "url": "https://docs.google.com/forms/d/e/1FAIpQLSeX_98sMFjh5ReuF-zasq5cYje6LOaeFdWoDwVJGaZvd3foyQ/viewform",
-      "buttonLabel": "Takım başvurusu yap"
+      "buttonLabel": "Takım başvurusu yap",
+      "buttonLabel_en": "Apply to a project team"
     },
     {
       "anchor": "yonetim-basvurusu",
       "title": "Yönetim Kurulu Başvuru Formu",
+      "title_en": "Executive Board Application Form",
       "description": "Atölye sorumluluğu, sponsorluk, organizasyon veya sosyal medya birimlerinde görev almak isteyenler için.",
+      "description_en": "For members interested in serving in workshop management, sponsorship, event organization, or social media units.",
       "url": "https://docs.google.com/forms/d/e/1FAIpQLSffLpElNfRvIGQfX_p_teSanTIgPmtRn225CGaGmIq9laHvXg/viewform",
-      "buttonLabel": "Yönetim kuruluna başvur"
+      "buttonLabel": "Yönetim kuruluna başvur",
+      "buttonLabel_en": "Apply for the executive board"
     }
   ],
   "steps": [
@@ -81,5 +90,67 @@
       "answer": "Takıma ve yarışma takvimine göre değişir. Dönem başında haftada birkaç saatlik atölye çalışması, yarışmaya yaklaşırken daha yoğun bir tempo söz konusu olur."
     }
   ],
-  "applicationPeriod": "2026-2027 dönemi başvuruları açık"
+  "applicationPeriod": "2026-2027 dönemi başvuruları açık",
+  "applicationPeriod_en": "2026-2027 term applications are open",
+  "en": {
+    "hero": {
+      "eyebrow": "Join Us",
+      "title": "Join the MATRO family and build your first project this term",
+      "description": "We welcome all Bursa Technical University students who are curious about technology, responsible, and committed to teamwork. Open to every department and academic year across mechanics, electronics, software, design, organization, and communications."
+    },
+    "steps": [
+      {
+        "title": "Society Registration",
+        "description": "Start your membership by completing the society registration form. No prior experience, specific department, or class year is required."
+      },
+      {
+        "title": "Team Pre-Application",
+        "description": "If you want to join our competition teams, indicate up to three team preferences and your preferred technical role in the pre-application form."
+      },
+      {
+        "title": "Meet & Interview",
+        "description": "Have a brief meeting with our team leads so we can get to know your interests and match you with the right project team."
+      },
+      {
+        "title": "Workshop & Project",
+        "description": "You are now part of a team. Participate in our training bootcamps, take ownership in active projects, and prepare for competitions."
+      }
+    ],
+    "whyJoin": [
+      {
+        "title": "Hands-on engineering experience",
+        "description": "Move beyond lecture notes by designing, manufacturing, testing, and competing with real robotic systems."
+      },
+      {
+        "title": "National and international competitions",
+        "description": "Represent our university and country on the field in competitions ranging from TEKNOFEST to the NASA Space Apps Challenge."
+      },
+      {
+        "title": "Direct industry exposure",
+        "description": "Participate in technical visits and career networking with leading organizations such as TUSAŞ, TOGG, ASELSAN, and TEI."
+      },
+      {
+        "title": "Comprehensive training program",
+        "description": "Benefit from peer mentorship and certified bootcamps in mechanical design, electronics, and embedded/autonomous software."
+      }
+    ],
+    "faq": [
+      {
+        "question": "Which department do I need to study in?",
+        "answer": "There is no department restriction. We have members from mechanical, mechatronics, electrical-electronics, computer, industrial, metallurgical, and all other departments. You can contribute in software, mechanical design, engineering analysis, materials and manufacturing, electronics, or sponsorship and public relations."
+      },
+      {
+        "question": "Can I join if I have no prior experience?",
+        "answer": "Yes. Every academic term we organize foundational and intermediate training bootcamps for new members. In the 2025-2026 term, {sertifikaliUye} members earned certificates after completing our {egitimDersSaati}-hour first bootcamp."
+      },
+      {
+        "question": "When do applications open?",
+        "answer": "Applications open at the start of the fall semester. For the 2026-2027 academic year, society registration, project team pre-applications, and executive board applications are currently open on this page. You can also follow our Instagram (@btumatro) for announcements."
+      },
+      {
+        "question": "How much time do I need to commit?",
+        "answer": "Time commitment varies by team and competition schedule: typically a few hours of workshop sessions per week early in the term, increasing as competition deadlines approach."
+      }
+    ]
+  }
 }

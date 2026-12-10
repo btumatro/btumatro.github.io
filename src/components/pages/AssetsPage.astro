@@ -1,0 +1,165 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../PageHero.astro';
+import Section from '../Section.astro';
+import assets from '../../data/assets.json';
+import sponsors from '../../data/sponsors.json';
+import gallery from '../../data/gallery.json';
+import basindaBiz from '../../data/basinda-biz.json';
+import { media, url } from '../../lib/utils';
+import { pickText, t, type Lang } from '../../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+const lang: Lang = Astro.props.lang ?? 'tr';
+
+const [teams, activities, haberler] = await Promise.all([
+  getCollection('teams'),
+  getCollection('activities'),
+  getCollection('haberler'),
+]);
+
+const usage = new Map<string, string[]>();
+const note = (file: string, where: string) => {
+  if (!file?.trim()) return;
+  const list = usage.get(file) ?? [];
+  if (!list.includes(where)) list.push(where);
+  usage.set(file, list);
+};
+
+for (const tm of teams) {
+  const tmTitle = pickText(tm.data.title, tm.data.en?.title, lang);
+  note(tm.data.image, tmTitle);
+  note(tm.data.videoPoster, tmTitle);
+  note(tm.data.video, tmTitle);
+  for (const g of tm.data.gallery) note(g, tmTitle);
+}
+for (const a of activities) {
+  const aTitle = pickText(a.data.title, a.data.en?.title, lang);
+  note(a.data.image, aTitle);
+  for (const g of a.data.gallery) note(g, aTitle);
+}
+for (const h of haberler) {
+  const hTitle = pickText(h.data.title, h.data.en?.title, lang);
+  note(h.data.image, hTitle);
+  for (const g of h.data.gallery) note(g, hTitle);
+}
+for (const g of gallery.images) note(g.image, t('nav.gallery', lang));
+for (const s of sponsors.current ?? []) {
+  note((s as { logo?: string }).logo ?? '', s.name);
+  note((s as { image?: string }).image ?? '', s.name);
+}
+for (const b of basindaBiz.items) note((b as { image?: string }).image ?? '', t('nav.press', lang));
+
+const assetsData = assets as typeof assets & { intro_en?: string };
+const known = new Set(assetsData.assets.map((a) => a.file));
+const orphans = [...usage.keys()].filter((f) => f.startsWith('/media/') && !known.has(f));
+
+const groups = [...new Set(assetsData.assets.map((a) => a.group))].map((group) => ({
+  group,
+  displayGroup: t(`categories.assetGroups.${group}`, lang),
+  items: assetsData.assets.filter((a) => a.group === group),
+}));
+
+const isVideo = (f: string) => f.endsWith('.mp4');
+const totalMb = Math.round(assetsData.assets.reduce((sum, a) => sum + a.sizeKb, 0) / 1024);
+const introText = pickText(assetsData.intro, assetsData.intro_en, lang);
+---
+
+<BaseLayout
+  title={t('assetsPage.pageTitle', lang)}
+  description={t('assetsPage.metaDescription', lang)}
+  noindex
+  lang={lang}
+>
+  <PageHero
+    eyebrow={t('assetsPage.heroEyebrow', lang)}
+    title={t('assetsPage.heroTitle', lang)}
+    description={introText}
+  />
+
+  <Section>
+    <div class="card grid gap-4 p-6 sm:grid-cols-3">
+      <div>
+        <p class="font-mono text-[0.62rem] tracking-[0.15em] text-volt-400 uppercase">{t('assetsPage.fileLabel', lang)}</p>
+        <p class="mt-1 text-2xl font-semibold">{assetsData.assets.length}</p>
+      </div>
+      <div>
+        <p class="font-mono text-[0.62rem] tracking-[0.15em] text-volt-400 uppercase">{t('assetsPage.groupLabel', lang)}</p>
+        <p class="mt-1 text-2xl font-semibold">{groups.length}</p>
+      </div>
+      <div>
+        <p class="font-mono text-[0.62rem] tracking-[0.15em] text-volt-400 uppercase">{t('assetsPage.totalSizeLabel', lang)}</p>
+        <p class="mt-1 text-2xl font-semibold">~{totalMb} MB</p>
+      </div>
+    </div>
+
+    {
+      orphans.length > 0 && (
+        <div class="card mt-4 border-ember-400/35 p-6">
+          <p class="text-sm text-mist-300">
+            {t('assetsPage.orphanWarning', lang)}
+          </p>
+          <ul class="mt-2 space-y-1 font-mono text-xs text-ember-400">
+            {orphans.map((f) => (
+              <li>{f}</li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+
+    {
+      groups.map(({ displayGroup, items }) => (
+        <div class="mt-12">
+          <h2 class="text-lg font-semibold">
+            {displayGroup}
+            <span class="ml-2 font-mono text-xs text-mist-500">{items.length}</span>
+          </h2>
+
+          <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {items.map((a) => (
+              <figure class="card overflow-hidden">
+                {isVideo(a.file) ? (
+                  <div class="flex aspect-video items-center justify-center bg-white/4 font-mono text-xs text-mist-500">
+                    MP4
+                  </div>
+                ) : (
+                  <img
+                    src={media(a.file)!}
+                    alt={a.title}
+                    loading="lazy"
+                    decoding="async"
+                    class="aspect-video w-full bg-white/4 object-contain"
+                  />
+                )}
+                <figcaption class="border-t border-white/8 p-4">
+                  <p class="text-sm text-mist-300">{a.title}</p>
+                  {a.note && <p class="mt-1 text-xs text-mist-500">{a.note}</p>}
+                  <p class="mt-2 font-mono text-[0.62rem] text-mist-500">
+                    {a.width > 0 ? `${a.width}×${a.height} · ` : ''}
+                    {a.sizeKb} KB
+                  </p>
+                  {usage.get(a.file) && (
+                    <p class="mt-1 text-xs text-mist-500">
+                      {t('assetsPage.usedInLabel', lang)} {usage.get(a.file)!.join(', ')}
+                    </p>
+                  )}
+                  <a
+                    href={url(a.file)}
+                    download
+                    class="mt-3 inline-block font-mono text-[0.62rem] tracking-[0.15em] text-volt-400 uppercase hover:underline"
+                  >
+                    {t('assetsPage.openFileLink', lang)}
+                  </a>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </Section>
+</BaseLayout>

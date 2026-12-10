@@ -10,6 +10,10 @@ link: "https://docs.google.com/forms/d/e/1FAIpQLSffLpElNfRvIGQfX_p_teSanTIgPmtRn
 linkLabel: "Yönetim kurulu başvuru formu"
 teams: []
 summary: "Topluluğumuzun gelişimine yön veren, sorumluluk almayı seven ve üretken bir ekibin parçası olmak istiyorsan 2026-2027 dönemi yönetim kurulu başvuruları açıldı."
+en:
+  title: "2026-2027 Executive Board applications are now open"
+  summary: "If you want to help shape our society’s growth, take responsibility, and work in a productive team, applications for the 2026-2027 Executive Board are now open."
+  linkLabel: "Executive board application form"
 ---
 
 Makine Teknolojileri Robot ve Otomasyon Topluluğu olarak **2026-2027 dönemi Yönetim Kurulu başvurularını** açtık.

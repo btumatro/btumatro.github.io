@@ -11,6 +11,9 @@ linkLabel: ""
 teams:
   - "insansiz-deniz-araci"
 summary: "TUSAŞ'tan gelen heyet, Özdemir Bayraktar TEKNOFEST Atölyesi'ni ziyaret ederek LODOS başta olmak üzere proje takımlarımızın çalışmalarını yerinde inceledi."
+en:
+  title: "TUSAŞ delegation visited our workshop"
+  summary: "A delegation from Turkish Aerospace Industries (TUSAŞ) visited the Özdemir Bayraktar TEKNOFEST Workshop to inspect the engineering work of our project teams, including LODOS."
 ---
 
 **TUSAŞ**'tan gelen bir heyet, atölyemizi ziyaret ederek proje takımlarımızın çalışmalarını yerinde inceledi.

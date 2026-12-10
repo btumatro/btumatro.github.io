@@ -18,6 +18,10 @@ link: "https://www.instagram.com/reel/DZSukjltqmk/"
 linkLabel: "Instagram gönderisi"
 teams: []
 summary: "Turkish Technic mühendislerinin sahadan getirdiği gerçek problemleri ekipler hâlinde analiz ettik ve çözüm önerilerimizi sunduk."
+en:
+  title: "Solving real-world field problems at the Turkish Technic engineering workshop"
+  summary: "Working in teams, we analyzed real aviation maintenance challenges presented by Turkish Technic engineers and pitched our engineering solutions."
+  linkLabel: "Instagram post"
 ---
 
 Turkish Technic mühendislerinin havacılık sektöründe bizzat karşılaştıkları problemleri masaya yatırdığı bir çalıştay gerçekleştirdik.

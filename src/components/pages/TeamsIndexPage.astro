@@ -1,0 +1,143 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../PageHero.astro';
+import Section from '../Section.astro';
+import TeamCard from '../TeamCard.astro';
+import CtaBand from '../CtaBand.astro';
+import BasvuruButonlari from '../BasvuruButonlari.astro';
+import about from '../../data/about.json';
+import { TAKIM_KATEGORILERI, takimSirala } from '../../lib/utils';
+import { pickList, pickText, t, type Lang } from '../../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+const lang: Lang = Astro.props.lang ?? 'tr';
+
+const aboutData = about as typeof about & {
+  en?: {
+    goals2026?: { title?: string; description?: string; items?: string[] };
+  };
+};
+
+const teams = (await getCollection('teams'))
+  .filter((tm) => tm.data.status !== 'Arşiv')
+  .sort(takimSirala);
+
+const mevcut = new Set(teams.map((tm) => tm.data.category));
+const categories = [
+  ...TAKIM_KATEGORILERI.filter((c) => mevcut.has(c)),
+  ...[...mevcut].filter((c) => !(TAKIM_KATEGORILERI as readonly string[]).includes(c)),
+];
+
+const goalsTitle = pickText(about.goals2026.title, aboutData.en?.goals2026?.title, lang);
+const goalsDesc = pickText(about.goals2026.description, aboutData.en?.goals2026?.description, lang);
+const goalsItems = pickList(about.goals2026.items, aboutData.en?.goals2026?.items, lang);
+---
+
+<BaseLayout
+  title={t('teamsPage.pageTitle', lang)}
+  description={t('teamsPage.metaDescription', lang)}
+  lang={lang}
+>
+  <PageHero
+    eyebrow={t('teamsPage.heroEyebrow', lang)}
+    title={t('teamsPage.heroTitle', lang)}
+    description={t('teamsPage.heroDescription', lang)}
+  />
+
+  <Section class="pt-8 md:pt-10">
+    <div class="team-filter-bar" id="team-filter-bar" data-count-template={t('teamsPage.teamCount', lang)}>
+      <p id="team-count" aria-live="polite">{t('teamsPage.teamCount', lang, { count: teams.length })}</p>
+      <div id="team-filters" hidden role="group" aria-label={t('teamsPage.filterAria', lang)}>
+        <button type="button" data-filter="" aria-pressed="true">{t('teamsPage.allFilter', lang)}</button>
+        {categories.map((c) => (
+          <button type="button" data-filter={c} aria-pressed="false">
+            {t(`categories.teams.${c}`, lang)}
+          </button>
+        ))}
+      </div>
+    </div>
+    <div id="team-results" class="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        teams.map((team, i) => (
+          <TeamCard
+            slug={team.id}
+            title={pickText(team.data.title, team.data.en?.title, lang)}
+            subtitle={pickText(team.data.subtitle, team.data.en?.subtitle, lang)}
+            category={team.data.category}
+            status={team.data.status}
+            badge={pickText(team.data.badge, team.data.en?.badge, lang)}
+            summary={pickText(team.data.summary, team.data.en?.summary, lang)}
+            image={team.data.image}
+            focus={pickList(team.data.focus, team.data.en?.focus, lang)}
+            delay={(i % 3) * 60}
+            lang={lang}
+          />
+        ))
+      }
+    </div>
+  </Section>
+
+  <Section
+    eyebrow={t('teamsPage.goalsEyebrow', lang)}
+    title={goalsTitle}
+    description={goalsDesc}
+    class="pt-0"
+  >
+    <ol class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        goalsItems.map((item, i) => (
+          <li class="card reveal flex items-center gap-3 p-4" data-delay={(i % 4) * 50}>
+            <span class="font-mono text-lg font-bold text-white/12">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <span class="text-sm font-medium text-mist-100">{item}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </Section>
+
+  <CtaBand
+    title={t('teamsPage.ctaTitle', lang)}
+    description={t('teamsPage.ctaDescription', lang)}
+    primary={{ label: t('teamsPage.ctaPrimary', lang), href: '/bize-katilin#takim-basvurusu' }}
+    secondary={{ label: t('teamsPage.ctaSecondary', lang), href: '/basarilarimiz' }}
+    lang={lang}
+  >
+    <BasvuruButonlari align="center" class="mt-10 border-t border-white/8 pt-8" lang={lang} />
+  </CtaBand>
+</BaseLayout>
+
+<style>
+  .team-filter-bar { border-bottom:1px solid var(--edge); margin-bottom:2rem; padding-bottom:1rem; }
+  #team-count { font-family:var(--font-mono); font-size:.75rem; color:var(--color-mist-500); margin-bottom:1rem; }
+  #team-filters:not([hidden]) { display:flex; flex-wrap:wrap; gap:.35rem 1.4rem; }
+  #team-filters button { cursor:pointer; padding:.7rem 0; font-size:.75rem; color:var(--color-mist-300); border-bottom:2px solid transparent; }
+  #team-filters button[aria-pressed="true"] { color:var(--color-volt-400); border-color:var(--color-volt-400); }
+  #team-filters button:hover { color:var(--color-mist-100); }
+  :global(#team-results .team-card[hidden]) { display:none; }
+</style>
+<script>
+  const bar = document.getElementById('team-filter-bar');
+  const countTemplate = bar?.dataset.countTemplate ?? '{count} takım';
+  const filters = document.getElementById('team-filters');
+  const cards = document.querySelectorAll<HTMLElement>('#team-results [data-category]');
+  const count = document.getElementById('team-count');
+  if (filters && count) {
+    filters.hidden = false;
+    filters.querySelectorAll<HTMLButtonElement>('button').forEach((button) => {
+      button.addEventListener('click', () => {
+        filters.querySelectorAll('button').forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+        let visible = 0;
+        cards.forEach((card) => {
+          card.hidden = Boolean(button.dataset.filter && card.dataset.category !== button.dataset.filter);
+          if (!card.hidden) { visible++; card.classList.add('is-visible'); }
+        });
+        count.textContent = countTemplate.replace('{count}', String(visible));
+      });
+    });
+  }
+</script>

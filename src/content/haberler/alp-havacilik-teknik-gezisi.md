@@ -10,6 +10,9 @@ link: ""
 linkLabel: ""
 teams: []
 summary: "Teknik gezi programımız kapsamında Alp Havacılık tesislerinde havacılık sektöründeki üretim süreçlerini yerinde inceledik."
+en:
+  title: "Technical visit to Alp Aviation"
+  summary: "As part of our technical visit program, we examined aerospace manufacturing and quality control processes firsthand at the Alp Aviation facilities."
 ---
 
 Teknik gezi programımız kapsamında Alp Havacılık tesislerini ziyaret ettik.

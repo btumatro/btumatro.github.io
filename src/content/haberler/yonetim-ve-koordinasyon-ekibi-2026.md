@@ -17,6 +17,10 @@ link: "https://www.instagram.com/p/De7Yf8vjYA0/"
 linkLabel: "Ekibi Instagram'da gör"
 teams: []
 summary: "Yeni dönemde topluluğun işleri dört birimde yürüyor: sponsorluk, etkinlik ve organizasyon, sosyal medya, takım ve atölye."
+en:
+  title: "Meet our 2026-2027 executive and coordination team"
+  summary: "In the new term, society operations run across four units: sponsorship, events & organization, social media, and team & workshop coordination."
+  linkLabel: "View team on Instagram"
 ---
 
 Yeni dönemin yönetim ve koordinasyon ekibi göreve başladı. Topluluğun işleri dört birimde yürüyor:

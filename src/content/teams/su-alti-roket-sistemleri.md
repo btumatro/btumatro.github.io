@@ -41,16 +41,51 @@ altTakimlar:
     yillar: "2026"
     aciklama: "ROKETSAN Su Altı Roket Yarışması'na ilk kez katılan ekibimiz."
     basarilar:
-      - "TEKNOFEST 2026 ROKETSAN Su Altı Roket Yarışması — Türkiye 9.su"
-      - "Kritik Tasarım Raporu — Türkiye 4.sü"
+      - "TEKNOFEST 2026 ROKETSAN Su Altı Roket Yarışması - Türkiye 9.su"
+      - "Kritik Tasarım Raporu - Türkiye 4.sü"
 focus:
   - Su altı roket gövde ve itki tasarımı
   - Sızdırmazlık ve basınç dayanımı
   - Atış düzeneği ve görev senaryosu
   - Uçuş verisi toplama ve analizi
 achievements:
-  - "TEKNOFEST 2026 ROKETSAN Su Altı Roket Yarışması — Türkiye 9.su, Kritik Tasarım Raporu Türkiye 4.sü (ZEMHERİ)"
+  - "TEKNOFEST 2026 ROKETSAN Su Altı Roket Yarışması - Türkiye 9.su, Kritik Tasarım Raporu Türkiye 4.sü (ZEMHERİ)"
 summary: "TEKNOFEST'in ikinci kez düzenlenen Su Altı Roket Yarışması'nda ilk katılımında Kritik Tasarım Raporu'nda Türkiye 4.sü, finalde Türkiye 9.su olan takımımız."
+en:
+  title: "Underwater Rocket Systems"
+  subtitle: "ZEMHERİ"
+  badge: "2026 9th in Turkiye"
+  summary: "In its debut entry at TEKNOFEST's Underwater Rocket Competition organized by ROKETSAN, our ZEMHERİ team ranked 4th in Turkiye in the Critical Design Report stage and 9th in Turkiye in the finals."
+  focus:
+    - "Underwater rocket body, nose cone, and propulsion design"
+    - "Waterproofing and hydrostatic pressure resistance"
+    - "Submerged launch mechanism and mission profile"
+    - "Trajectory telemetry acquisition and post-launch analysis"
+  achievements:
+    - "TEKNOFEST 2026 ROKETSAN Underwater Rocket Competition - 9th in Turkiye, Critical Design Report 4th in Turkiye (ZEMHERİ)"
+  altTakimlar:
+    - ad: "ZEMHERİ"
+      aciklama: "Our debut team in the ROKETSAN Underwater Rocket Competition."
+      basarilar:
+        - "TEKNOFEST 2026 ROKETSAN Underwater Rocket Competition - 9th in Turkiye"
+        - "Critical Design Report - 4th in Turkiye"
+  body: |
+    ZEMHERİ was founded under our society to compete in the **TEKNOFEST 2026 Underwater Rocket Competition** organized by ROKETSAN.
+
+    ## Technical Focus
+
+    - Hydrodynamic body, nose cone, and fin design for submerged-launch rockets
+    - Propulsion integration and underwater ignition mechanism
+    - Pressure resistance, sealing, and composite/metallic material selection
+    - Range, depth, and trajectory telemetry logging
+
+    ## First Season, Top-10 Finish
+
+    In its very first appearance in the competition, ZEMHERİ passed the **Critical Design Report** stage in **4th Place in Turkiye**. Following workshop fabrication, pool submergence trials, and open-water testing in İzmit, the team placed **9th in Turkiye** in the national finals.
+
+    ## SARA
+
+    The same engineering crew also developed the SARA vehicle for a separate competition category; SARA and the ZEMHERİ underwater rocket are independent systems.
 ---
 
 ZEMHERİ, TEKNOFEST bünyesinde ROKETSAN tarafından 2026'da düzenlenen **Su Altı Roket Yarışması** için topluluğumuz çatısı altında kurulan takımımızdır.

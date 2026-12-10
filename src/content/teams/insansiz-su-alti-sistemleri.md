@@ -32,12 +32,12 @@ altTakimlar:
     yillar: "2026"
     aciklama: "ASELSAN İnsansız Sualtı Aracı Yarışması ekibimiz."
     basarilar:
-      - "TEKNOFEST 2026 ASELSAN İnsansız Sualtı Aracı — Türkiye Finalisti"
+      - "TEKNOFEST 2026 ASELSAN İnsansız Sualtı Aracı - Türkiye Finalisti"
   - ad: "LUNA İSS"
     yillar: "2025"
     aciklama: "2025 sezonunda ASELSAN İnsansız Sualtı Sistemleri yarışmasında finale kalan ekip."
     basarilar:
-      - "TEKNOFEST 2025 ASELSAN İnsansız Sualtı Sistemleri — Türkiye Finalisti (LUNA İSS)"
+      - "TEKNOFEST 2025 ASELSAN İnsansız Sualtı Sistemleri - Türkiye Finalisti (LUNA İSS)"
   - ad: "BTU AUV"
   - ad: "BTU DALAY"
 focus:
@@ -45,13 +45,55 @@ focus:
   - Sualtı görüntü işleme
   - Sızdırmazlık ve basınç dayanımı
 achievements:
-  - "TEKNOFEST 2026 ASELSAN İnsansız Sualtı Aracı — Türkiye Finalisti (PRUSA)"
-  - "TEKNOFEST 2025 ASELSAN İnsansız Sualtı Sistemleri — Türkiye Finalisti"
-  - "TEKNOFEST 2024 ASELSAN İnsansız Sualtı Sistemleri — Türkiye Finalisti"
-  - "Singapore SAUVC 2022 — Dünya Finalisti"
-  - "TEKNOFEST 2021 ASELSAN İnsansız Su Altı Sistemleri — Türkiye Finalisti"
-  - "TEKNOFEST 2019 ASELSAN İnsansız Su Altı Sistemleri — Türkiye 7.si"
+  - "TEKNOFEST 2026 ASELSAN İnsansız Sualtı Aracı - Türkiye Finalisti (PRUSA)"
+  - "TEKNOFEST 2025 ASELSAN İnsansız Sualtı Sistemleri - Türkiye Finalisti"
+  - "TEKNOFEST 2024 ASELSAN İnsansız Sualtı Sistemleri - Türkiye Finalisti"
+  - "Singapore SAUVC 2022 - Dünya Finalisti"
+  - "TEKNOFEST 2021 ASELSAN İnsansız Su Altı Sistemleri - Türkiye Finalisti"
+  - "TEKNOFEST 2019 ASELSAN İnsansız Su Altı Sistemleri - Türkiye 7.si"
 summary: "Singapur SAUVC'de dünya finaline kalan; PRUSA ekibiyle 2026 TEKNOFEST İnsansız Sualtı Aracı finaline yükselen otonom sualtı araçları takımımız."
+en:
+  title: "Unmanned Underwater Systems"
+  subtitle: "PRUSA"
+  badge: "2026 Finalist"
+  summary: "Our autonomous underwater vehicle (AUV) team that reached the World Finals at Singapore SAUVC and qualified for the 2026 TEKNOFEST Unmanned Underwater Systems finals with PRUSA."
+  focus:
+    - "Autonomous underwater vehicle (AUV) design"
+    - "Underwater computer vision in turbid environments"
+    - "Pressure-resistant hull sealing and waterproofing"
+  achievements:
+    - "TEKNOFEST 2026 ASELSAN Unmanned Underwater Systems - National Finalist (PRUSA)"
+    - "TEKNOFEST 2025 ASELSAN Unmanned Underwater Systems - National Finalist"
+    - "TEKNOFEST 2024 ASELSAN Unmanned Underwater Systems - National Finalist"
+    - "Singapore SAUVC 2022 - World Finalist"
+    - "TEKNOFEST 2021 ASELSAN Unmanned Underwater Systems - National Finalist"
+    - "TEKNOFEST 2019 ASELSAN Unmanned Underwater Systems - 7th in Turkiye"
+  altTakimlar:
+    - ad: "PRUSA"
+      aciklama: "Our ASELSAN Unmanned Underwater Vehicle Competition team."
+      basarilar:
+        - "TEKNOFEST 2026 ASELSAN Unmanned Underwater Systems - National Finalist"
+    - ad: "LUNA İSS"
+      aciklama: "Finalist team in the 2025 ASELSAN Unmanned Underwater Systems competition."
+      basarilar:
+        - "TEKNOFEST 2025 ASELSAN Unmanned Underwater Systems - National Finalist (LUNA İSS)"
+  body: |
+    Our Unmanned Underwater Systems team develops the mechanical, electronic, and software layers of autonomous underwater vehicles (AUVs) end-to-end.
+
+    ## Technical Focus
+
+    - Pressure-resistant hull and sealing design
+    - Multi-thruster propulsion and depth/attitude control
+    - Underwater image processing and mission autonomy in low-visibility water
+    - Custom autonomous control board, battery system, and embedded firmware
+
+    ## International Experience
+
+    The team represented Turkiye on the global stage as a World Finalist at the **Singapore AUV Challenge (SAUVC) 2022**, reached the TEKNOFEST ASELSAN Unmanned Underwater Systems finals in 2024 and 2025, and qualified again as a National Finalist in 2026 with **PRUSA**.
+
+    ## In-House Engineering
+
+    The vehicle's autonomous control PCB, battery pack, and control software stack are designed and built in-house by our team members.
 ---
 
 İnsansız Su Altı Sistemleri takımı, otonom sualtı araçlarının (AUV) mekanik, elektronik ve yazılım katmanlarını uçtan uca geliştirir.

@@ -21,6 +21,13 @@ links:
     url: "https://www.instagram.com/reel/DfKbb7lB1-6/"
 teams: []
 summary: "YTÜ Racing danışmanı Doç. Dr. Alp Tekin Ergenç, TU Bursa Racing takımımızın düzenlediği söyleşide Formula Student tasarımını, disiplinini ve yarışma dinamiklerini anlattı."
+en:
+  title: "TU Bursa Racing talk: Formula Student engineering"
+  summary: "Assoc. Prof. Dr. Alp Tekin Ergenç, advisor to YTÜ Racing, shared insights on Formula Student vehicle design, engineering discipline, and competition dynamics at a talk hosted by TU Bursa Racing."
+  linkLabel: "TU Bursa Racing Instagram post"
+  links:
+    - label: "\"This or That?\" video"
+      url: "https://www.instagram.com/reel/DfKbb7lB1-6/"
 ---
 
 Topluluğumuz bünyesindeki **TU Bursa Racing** takımı, "Formula Student Mühendisliği: Tasarım, Disiplin ve Yarışma Dinamikleri" söyleşisini düzenledi. Konuğumuz, Yıldız Teknik Üniversitesi Racing takımının danışmanı Doç. Dr. Alp Tekin Ergenç'ti.

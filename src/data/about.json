@@ -83,5 +83,92 @@
       "Sürü İHA",
       "Serbest İHA"
     ]
+  },
+  "en": {
+    "intro": {
+      "eyebrow": "About Us",
+      "title": "Who Are We?",
+      "body": "Founded in 2013 at Bursa Technical University, the Machinery Technologies, Robotics and Automation Society (MATRO) is a student engineering community dedicated to advancing technological development in alignment with the National Technology Initiative.\n\nWe develop multidisciplinary engineering projects across unmanned aerial vehicles, autonomous underwater robots, unmanned ground and surface vehicles, air defense systems, wireless communications, clean and nuclear energy technologies, and industrial robotics, equipping our members with hands-on engineering experience for their professional careers."
+    },
+    "vision": "To be a leading student engineering society recognized for its achievements, guiding future technologies, and setting an example for society by continuously advancing engineering capabilities and training future engineers.",
+    "mission": "To produce innovative and original engineering solutions across robotics, aviation, defense, clean energy, and intelligent systems, and to contribute to technological self-reliance through competitive achievements in every discipline we pursue.",
+    "values": [
+      {
+        "title": "Innovation and Creativity",
+        "description": "We continuously pursue new ideas, think beyond conventional boundaries, and engineer original, practical solutions to complex problems."
+      },
+      {
+        "title": "Teamwork and Collaboration",
+        "description": "We believe true engineering success comes from a cohesive team culture where diverse skills and perspectives unite."
+      },
+      {
+        "title": "Continuous Learning and Growth",
+        "description": "Guided by the principle of constant improvement, we embrace lifelong learning and keep our technical knowledge up to date."
+      },
+      {
+        "title": "National Responsibility",
+        "description": "We prioritize indigenous engineering solutions in our projects to contribute to national technological independence."
+      }
+    ],
+    "timeline": [
+      {
+        "year": "2013",
+        "title": "MATRO was founded",
+        "description": "The Machinery Technologies, Robotics and Automation Society was established at Bursa Technical University. That same year, our unmanned aerial vehicle LAGARİ won 2nd Place Worldwide at the Future Flight Design competition."
+      },
+      {
+        "year": "2019",
+        "title": "First TEKNOFEST rankings",
+        "description": "Earned 3rd Place in Turkiye in Agricultural Technologies and 7th Place in Turkiye in Unmanned Underwater Systems."
+      },
+      {
+        "year": "2020",
+        "title": "National Champion in Flying Car",
+        "description": "Won 1st Place in Turkiye in the TEKNOFEST Baykar Flying Car competition."
+      },
+      {
+        "year": "2021",
+        "title": "Expanding to international competitions",
+        "description": "Achieved 4th Place Worldwide and 1st Place in Turkiye at the Renault Twizy Contest, alongside rankings in three TEKNOFEST categories."
+      },
+      {
+        "year": "2022",
+        "title": "World Finals in Singapore",
+        "description": "Qualified as a World Finalist at the Singapore SAUVC Autonomous Underwater Vehicle Challenge."
+      },
+      {
+        "year": "2023",
+        "title": "Entrepreneurship championship",
+        "description": "Won 1st Place in Turkiye at the TEKNOFEST T3 Entrepreneurship Competition with INNOSENS Robotics Technologies."
+      },
+      {
+        "year": "2024",
+        "title": "Artificial intelligence and space",
+        "description": "Earned 1st Place Regionally in the NASA Space Apps Challenge and 1st Place in Turkiye at the GDG AI Hackathon."
+      },
+      {
+        "year": "2025",
+        "title": "Finalists across six categories",
+        "description": "3rd Place in Turkiye in Unmanned Ground Vehicle with MATROVER, 7th Place in Environment & Energy, 8th Place in Digital Technologies in Industry, 3rd Place in Air Defense report evaluation, and finalist titles in underwater, surface, and ground vehicles."
+      },
+      {
+        "year": "2026",
+        "title": "Eight teams in the TEKNOFEST finals",
+        "description": "ASHİNA, LUNA İKA, LODOS, PRUSA, ZEMHERİ, MATRİS, PUSULA, and ANDROMEDA represented our university across Turkiye in the TEKNOFEST 2026 finals. First-time entrant ZEMHERİ placed 9th in Turkiye in Underwater Rocket, LUNA İKA placed 9th in Turkiye, ALHAZEN placed 2nd in Turkiye in the Nuclear Energy preliminary report stage, and our entrepreneurship team won 1st Place at the Young Trade Ambassadors Competition."
+      }
+    ],
+    "goals2026": {
+      "title": "Our 2026-2027 competition targets",
+      "description": "In the 2026-2027 term, we aim to represent our university in national and international arenas with seven competition teams. Applicants can select up to three categories in the team pre-application form.",
+      "items": [
+        "Unmanned Ground Vehicle",
+        "Unmanned Underwater Systems",
+        "Unmanned Surface Vehicle",
+        "Air Defense Systems",
+        "Digital Technologies in Industry",
+        "Swarm UAV",
+        "Free-Mission UAV"
+      ]
+    }
   }
 }

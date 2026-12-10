@@ -17,6 +17,10 @@ link: "https://www.instagram.com/p/DdTK1P5DeSN/"
 linkLabel: "Instagram gönderisi"
 teams: []
 summary: "2013'ten beri robotik, otomasyon ve yazılım alanında proje üreten topluluğumuza üyelik, yönetim ekibi ve yarışma takımı başvuruları açık."
+en:
+  title: "MATRO is waiting for you: membership, board, and team applications"
+  summary: "Developing projects in robotics, automation, and software since 2013, our society is now accepting applications for general membership, executive units, and competition teams."
+  linkLabel: "Instagram post"
 ---
 
 Bursa Teknik Üniversitesi bünyesinde 2013 yılından bu yana mühendislik, yazılım, robotik ve otomasyon alanlarında özgün projeler geliştiriyoruz. Teorik bilgiyi atölyede ve yarışma sahasında uygulamaya döküyoruz.

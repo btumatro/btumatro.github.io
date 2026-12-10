@@ -1,17 +1,17 @@
 {
   "aciklama": "Sitedeki tüm sayılar buradan gelir. Değeri boş bırakılanlar (kayitliDerece, birincilik, uluslararasi, ozelOdul, teknofestFinalist2026) Başarılar listesinden otomatik hesaplanır. Metinlerde {anahtar} yazan yerlere buradaki değer konur.",
   "sayilar": [
-    { "anahtar": "kayitliDerece", "ek": "+", "etiket": "Kayıtlı Derece", "not": "2013'ten bu yana", "yuvarla": true },
-    { "anahtar": "birincilik", "ek": "", "etiket": "Birincilik", "not": "Türkiye ve bölge" },
-    { "anahtar": "uluslararasi", "ek": "", "etiket": "Uluslararası Başarı", "not": "Dünya çapında" },
-    { "anahtar": "ozelOdul", "ek": "", "etiket": "Özel Ödül", "not": "Performans, sunum, takım ruhu" },
-    { "anahtar": "teknofestFinalist2026", "ek": "", "etiket": "TEKNOFEST Finalisti", "not": "2026 sezonu" },
-    { "anahtar": "finalistYarismaci", "deger": 500, "ek": "+", "etiket": "Finalist Yarışmacı", "not": "2013'ten bu yana" },
-    { "anahtar": "ilk10Takim", "deger": 35, "ek": "+", "etiket": "İlk 10'a Giren Takım", "not": "2020–2025" },
-    { "anahtar": "uyeSayisi", "deger": 800, "ek": "+", "etiket": "Üye", "not": "2013'ten bu yana" },
-    { "anahtar": "kardesOkulTL", "deger": 75, "ek": ".000+ TL", "etiket": "Sosyal Sorumluluk Desteği", "not": "Kardeş Okul Projesi" },
-    { "anahtar": "egitimDonemi", "deger": 2, "ek": "", "etiket": "Eğitim Dönemi", "not": "Güz ve bahar kampları" },
-    { "anahtar": "egitimDersSaati", "deger": 32, "ek": "", "etiket": "Ders Saati", "not": "1. eğitim kampı" },
-    { "anahtar": "sertifikaliUye", "deger": 61, "ek": "", "etiket": "Sertifikalı Üye", "not": "2025-2026" }
+    { "anahtar": "kayitliDerece", "ek": "+", "ek_en": "+", "etiket": "Kayıtlı Derece", "etiket_en": "Recorded Rankings", "not": "2013'ten bu yana", "not_en": "Since 2013", "yuvarla": true },
+    { "anahtar": "birincilik", "ek": "", "ek_en": "", "etiket": "Birincilik", "etiket_en": "First Places", "not": "Türkiye ve bölge", "not_en": "National & regional" },
+    { "anahtar": "uluslararasi", "ek": "", "ek_en": "", "etiket": "Uluslararası Başarı", "etiket_en": "International Awards", "not": "Dünya çapında", "not_en": "Worldwide" },
+    { "anahtar": "ozelOdul", "ek": "", "ek_en": "", "etiket": "Özel Ödül", "etiket_en": "Special Awards", "not": "Performans, sunum, takım ruhu", "not_en": "Performance, presentation, team spirit" },
+    { "anahtar": "teknofestFinalist2026", "ek": "", "ek_en": "", "etiket": "TEKNOFEST Finalisti", "etiket_en": "TEKNOFEST Finalists", "not": "2026 sezonu", "not_en": "2026 season" },
+    { "anahtar": "finalistYarismaci", "deger": 500, "ek": "+", "ek_en": "+", "etiket": "Finalist Yarışmacı", "etiket_en": "Finalist Competitors", "not": "2013'ten bu yana", "not_en": "Since 2013" },
+    { "anahtar": "ilk10Takim", "deger": 35, "ek": "+", "ek_en": "+", "etiket": "İlk 10'a Giren Takım", "etiket_en": "Top 10 Teams", "not": "2020-2025", "not_en": "2020-2025" },
+    { "anahtar": "uyeSayisi", "deger": 800, "ek": "+", "ek_en": "+", "etiket": "Üye", "etiket_en": "Members", "not": "2013'ten bu yana", "not_en": "Since 2013" },
+    { "anahtar": "kardesOkulTL", "deger": 75, "ek": ".000+ TL", "ek_en": ",000+ TL", "etiket": "Sosyal Sorumluluk Desteği", "etiket_en": "Social Outreach Support", "not": "Kardeş Okul Projesi", "not_en": "Sister School Project" },
+    { "anahtar": "egitimDonemi", "deger": 2, "ek": "", "ek_en": "", "etiket": "Eğitim Dönemi", "etiket_en": "Training Terms", "not": "Güz ve bahar kampları", "not_en": "Fall & spring bootcamps" },
+    { "anahtar": "egitimDersSaati", "deger": 32, "ek": "", "ek_en": "", "etiket": "Ders Saati", "etiket_en": "Course Hours", "not": "1. eğitim kampı", "not_en": "1st training bootcamp" },
+    { "anahtar": "sertifikaliUye", "deger": 61, "ek": "", "ek_en": "", "etiket": "Sertifikalı Üye", "etiket_en": "Certified Members", "not": "2025-2026", "not_en": "2025-2026" }
   ]
 }

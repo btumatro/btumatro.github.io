@@ -12,6 +12,10 @@ link: "https://www.instagram.com/reel/DSXReO9DfWs/"
 linkLabel: "Instagram gönderisi"
 teams: []
 summary: "Mekatronik Mühendisleri Derneği ile birlikte gerçekleştirdiğimiz gezide üretim süreçlerini ve sektörün işleyişini yerinde inceledik."
+en:
+  title: "Technical visit to Ermetal Group Companies"
+  summary: "In collaboration with the Mechatronics Engineers Association, we examined production lines and industrial operations firsthand at Ermetal Group."
+  linkLabel: "Instagram post"
 ---
 
 **Mekatronik Mühendisleri Derneği** ile birlikte gerçekleştirdiğimiz teknik gezide **Ermetal Grup Şirketleri**'ni ziyaret ettik.

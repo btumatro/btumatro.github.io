@@ -10,6 +10,9 @@ link: ""
 linkLabel: ""
 teams: []
 summary: "Türk Havacılık ve Uzay Sanayii'nin Ankara'daki tesislerinde düzenlenen Teknik Gezi XL etkinliğinde havacılık ve uzay projelerini yerinde inceledik."
+en:
+  title: "Attended the TUSAŞ Technical Visit XL event in Ankara"
+  summary: "At the Technical Visit XL event held at Turkish Aerospace Industries (TUSAŞ) facilities in Ankara, we examined national aviation and space projects firsthand."
 ---
 
 **Türk Havacılık ve Uzay Sanayii (TUSAŞ)**'nin Ankara'daki tesislerinde düzenlenen **Teknik Gezi XL** etkinliğine topluluğumuzu temsilen katıldık.

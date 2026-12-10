@@ -1,9 +1,11 @@
 {
   "intro": "Ulusal ve yerel basında yer alan projelerimiz, başarılarımız ve etkinliklerimizden bir seçki.",
+  "intro_en": "A selection of national and local press coverage featuring our projects, competition achievements, and events.",
   "items": [
     {
       "outlet": "Nöbetçi Gazete",
       "headline": "BTÜ'lü gençler TEKNOFEST'e damga vuracak",
+      "headline_en": "BTU students set to make their mark at TEKNOFEST",
       "date": "2025-05-29",
       "url": "https://www.nobetcigazete.com/btulu-gencler-teknofeste-damga-vuracak",
       "image": "/media/basinda-nobetci-teknofest-2025.jpg"
@@ -11,6 +13,7 @@
     {
       "outlet": "Gündem Bursa",
       "headline": "NASA Space Apps Challenge Bursa'da: Teknoloji ve Uzay Tutkunları Bir Araya Geldi",
+      "headline_en": "NASA Space Apps Challenge in Bursa: Technology and Space Enthusiasts Came Together",
       "date": "2024-10-09",
       "url": "https://www.gundembursa.com/haber/nasa-space-apps-challenge-bursa-da-teknoloji-ve-uzay-tutkunlari-bir-araya-geldi-304502.html",
       "image": "/media/basinda-gundembursa-nasa-space-apps.jpg"
@@ -18,6 +21,7 @@
     {
       "outlet": "Vitrin Haber",
       "headline": "BTÜ'lü öğrenciler TEKNOFEST'ten 4 ödülle döndü",
+      "headline_en": "BTU students returned from TEKNOFEST with 4 awards",
       "date": "2024-10-08",
       "url": "https://www.vitrinhaber.com/btulu-ogrenciler-teknofestten-4-odulle-dondu",
       "image": "/media/basinda-vitrin-teknofest-2024-odul.jpg"
@@ -25,6 +29,7 @@
     {
       "outlet": "Bursa Teknik Üniversitesi",
       "headline": "Teknofest-2023 İstanbul'da BTÜ Stantına Yoğun İlgi",
+      "headline_en": "High Interest in the BTU Booth at TEKNOFEST 2023 Istanbul",
       "date": "2023-05-03",
       "url": "https://tyk.btu.edu.tr/tr/duyuru/detay/45289/teknofest-2023-i%CC%87stanbulda-bt%C3%BC-stant%C4%B1na-yo%C4%9Fun-i%CC%87lgi",
       "image": "/media/basinda-btu-teknofest-2023-stant.jpg"
@@ -32,6 +37,7 @@
     {
       "outlet": "Anadolu Ajansı",
       "headline": "'Uyumayan atölyeler'de beyin fırtınası yaparak proje üretiyorlar",
+      "headline_en": "Brainstorming and building projects in 'sleepless workshops'",
       "date": "2021-10-21",
       "url": "https://www.aa.com.tr/tr/bilim-teknoloji/uyumayan-atolyelerde-beyin-firtinasi-yaparak-proje-uretiyorlar/2398409",
       "image": "/media/basinda-aa-uyumayan-atolyeler.jpg"
@@ -39,6 +45,7 @@
     {
       "outlet": "Ekonomim",
       "headline": "TEKNOFEST Savaşan İHA Şampiyonu BTÜ ÖZTÜRK",
+      "headline_en": "TEKNOFEST Fighting UAV Champion: BTU ÖZTÜRK",
       "date": "2021-09-10",
       "url": "https://www.ekonomim.com/sehirler/teknofest-savasan-iha-sampiyonu-btu-ozturk-haberi-633391",
       "image": "/media/basinda-ekonomim-ozturk-savasan-iha.jpg"
@@ -46,6 +53,7 @@
     {
       "outlet": "Milliyet",
       "headline": "Mühendis adayları Fransa'da yarışacak",
+      "headline_en": "Future engineers to compete in France",
       "date": "2020-11-13",
       "url": "https://www.milliyet.com.tr/teknoloji/muhendis-adaylari-fransada-yarisacak-6353823",
       "image": "/media/basinda-milliyet-twizy-fransa.jpg"
@@ -53,6 +61,7 @@
     {
       "outlet": "Anadolu Ajansı",
       "headline": "Mühendis adaylarından iki kişilik elektrikli araç için 'faydalı' mobil tasarımlar",
+      "headline_en": "Practical mobility designs for a two-seater electric vehicle by future engineers",
       "date": "2020-10-21",
       "url": "https://www.aa.com.tr/tr/bilim-teknoloji/muhendis-adaylarindan-iki-kisilik-elektrikli-arac-icin-faydali-mobil-tasarimlar/2013672",
       "image": "/media/basinda-aa-elektrikli-arac.jpg"
@@ -60,6 +69,7 @@
     {
       "outlet": "Bursa Teknik Üniversitesi",
       "headline": "BTÜ Öğrencileri Lise ve Ortaokullara Eğitim Robotuyla 'Kodlama' Öğretecek",
+      "headline_en": "BTU Students to Teach Coding to Middle and High Schools with Educational Robots",
       "date": "2019-12-05",
       "url": "https://btu.edu.tr/tr/haber/detay/4597/bt%C3%BC-%C3%B6%C4%9Frencileri-lise-ve-ortaokullara-e%C4%9Fitim-robotuyla-kodlama-%C3%B6%C4%9Fretecek",
       "image": "/media/basinda-aa-egitim-robotu.jpg"

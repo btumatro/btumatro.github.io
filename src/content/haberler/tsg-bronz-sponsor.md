@@ -10,6 +10,10 @@ link: "https://www.instagram.com/p/DSHfRLIjUn6/"
 linkLabel: "Instagram gönderisi"
 teams: []
 summary: "TSG Sac İşleme Merkezi, 2025-2026 döneminde topluluğumuzun Bronz Sponsoru olarak destek veriyor."
+en:
+  title: "TSG Sheet Metal Processing Center became our Bronze Sponsor"
+  summary: "TSG Sheet Metal Processing Center is supporting our society as a Bronze Sponsor for the 2025-2026 season."
+  linkLabel: "Instagram post"
 ---
 
 **TSG Sac İşleme Merkezi**, 2025-2026 döneminde topluluğumuzun **Bronz Sponsoru** olarak yanımızda yer aldı.

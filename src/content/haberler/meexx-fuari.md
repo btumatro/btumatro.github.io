@@ -13,6 +13,9 @@ link: ""
 linkLabel: ""
 teams: []
 summary: "3-6 Aralık 2025'te Bursa Fuar Merkezi'nde düzenlenen MEEXX Makine ve Teknolojileri Fuarı'nda MATRO standıyla ziyaretçilerle buluştuk."
+en:
+  title: "Exhibited at our own booth at the MEEXX Machinery and Technologies Fair"
+  summary: "From December 3 to 6, 2025, we met visitors at the MATRO booth during the MEEXX Machinery and Technologies Fair at the Bursa Exhibition Center."
 ---
 
 3-6 Aralık 2025 tarihleri arasında Bursa Fuar Merkezi'nde düzenlenen **MEEXX Makine ve Teknolojileri Fuarı**'nda kendi standımızla yer aldık.

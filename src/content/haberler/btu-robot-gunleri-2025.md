@@ -12,6 +12,9 @@ link: ""
 linkLabel: ""
 teams: []
 summary: "ROTASAM ve Mekatronik Mühendisliği Bölümü tarafından bu yıl ikincisi düzenlenen BTÜ Robot Günleri'nde projelerimizi tanıttık ve MATLAB eğitimlerine katıldık."
+en:
+  title: "Showcasing our projects at BTU Robot Days 2025"
+  summary: "At the 2nd BTU Robot Days organized by ROTASAM and the Department of Mechatronics Engineering, we presented our projects and attended MATLAB workshops."
 ---
 
 Bursa Teknik Üniversitesi **ROTASAM** ve **Mekatronik Mühendisliği Bölümü** tarafından bu yıl ikincisi düzenlenen **BTÜ Robot Günleri 2025**'te topluluk olarak yer aldık.

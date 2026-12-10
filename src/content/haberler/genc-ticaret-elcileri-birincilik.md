@@ -12,6 +12,9 @@ link: ""
 linkLabel: ""
 teams: []
 summary: "Topluluk üyemiz İbrahim İdris, farklı ülkelerden gençleri buluşturan Genç Ticaret Elçileri Yarışması'nda birinci oldu."
+en:
+  title: "First place for our society at the Young Trade Ambassadors Competition"
+  summary: "Our member İbrahim İdris won first place at the Young Trade Ambassadors Competition uniting young participants from diverse countries."
 ---
 
 Farklı ülkelerden gençleri bir araya getirerek Türkiye ile kendi ülkeleri arasındaki ticari ve kültürel bağların güçlendirilmesini hedefleyen **Genç Ticaret Elçileri Yarışması**'nda, topluluğumuz üyelerinden **İbrahim İdris** birincilik elde etti.

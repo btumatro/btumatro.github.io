@@ -256,6 +256,22 @@ content:
       - name: body
         label: Detaylar
         type: rich-text
+      - name: en
+        label: İngilizce İçerik (EN)
+        type: object
+        fields:
+          - { name: title, label: Faaliyet adı (EN), type: string }
+          - { name: type, label: Faaliyet türü (EN), type: string }
+          - { name: summary, label: Kısa özet (EN), type: text }
+          - { name: body, label: Detaylar (EN), type: rich-text }
+          - name: stats
+            label: Rakamlar (EN)
+            type: object
+            list:
+              collapsible: true
+            fields:
+              - { name: label, label: Etiket (EN), type: string }
+              - { name: value, label: Değer (EN), type: string }
 
   - name: haberler
     label: Haberler ve Duyurular
@@ -330,6 +346,22 @@ content:
       - name: body
         label: İçerik
         type: rich-text
+      - name: en
+        label: İngilizce İçerik (EN)
+        type: object
+        fields:
+          - { name: title, label: Başlık (EN), type: string }
+          - { name: summary, label: Kısa özet (EN), type: text }
+          - { name: linkLabel, label: Bağlantı buton yazısı (EN), type: string }
+          - name: links
+            label: Birden çok bağlantı (EN)
+            type: object
+            list:
+              collapsible: true
+            fields:
+              - { name: label, label: Buton yazısı (EN), type: string }
+              - { name: url, label: Bağlantı, type: string }
+          - { name: body, label: İçerik (EN - boşsa sayfada Turkish only notu çıkar), type: rich-text }
 
   - name: ekibimiz
     label: Ekibimiz
@@ -377,6 +409,10 @@ content:
             label: Görev
             type: string
             description: "Örn: Topluluk Başkanı, Ekip Yöneticisi, Takım Kaptanı"
+          - name: role_en
+            label: Görev (EN)
+            type: string
+            description: "Örn: Society President, Unit Lead, Team Captain"
           - name: group
             label: Ekip
             type: select
@@ -490,6 +526,38 @@ content:
       - name: body
         label: Takım detayı
         type: rich-text
+      - name: en
+        label: İngilizce İçerik (EN)
+        type: object
+        fields:
+          - { name: title, label: Alan adı (EN), type: string }
+          - { name: subtitle, label: Aktif takımlar (EN), type: string }
+          - { name: badge, label: Ek etiket (EN), type: string }
+          - { name: summary, label: Kısa özet (EN), type: text }
+          - { name: body, label: Takım detayı (EN), type: rich-text }
+          - name: focus
+            label: Odak alanları (EN)
+            type: string
+            list:
+              collapsible: true
+          - name: achievements
+            label: Dereceler ve ödüller (EN)
+            type: string
+            list:
+              collapsible: true
+          - name: altTakimlar
+            label: Takımlar ve araçlar (EN)
+            type: object
+            list:
+              collapsible: true
+            fields:
+              - { name: ad, label: Ad, type: string }
+              - { name: ust, label: Bağlı olduğu ekip (EN), type: string }
+              - { name: aciklama, label: Kısa açıklama (EN), type: text }
+              - name: basarilar
+                label: Dereceler (EN)
+                type: string
+                list: true
 
   - name: sponsors
     label: Sponsorlar

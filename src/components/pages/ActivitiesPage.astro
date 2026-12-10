@@ -1,0 +1,126 @@
+---
+import { getCollection } from 'astro:content';
+import IcerikGovdesi from '../IcerikGovdesi.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../PageHero.astro';
+import Section from '../Section.astro';
+import CtaBand from '../CtaBand.astro';
+import MediaGaleri from '../MediaGaleri.astro';
+import { sayiMetni } from '../../lib/sayilar';
+import { dateFormatter, pickList, pickText, t, type Lang } from '../../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+const lang: Lang = Astro.props.lang ?? 'tr';
+
+const activities = (await getCollection('activities')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const dateFmt = dateFormatter(lang);
+---
+
+<BaseLayout
+  title={t('activitiesPage.pageTitle', lang)}
+  description={t('activitiesPage.metaDescription', lang)}
+  lang={lang}
+>
+  <PageHero
+    eyebrow={t('activitiesPage.heroEyebrow', lang)}
+    title={t('activitiesPage.heroTitle', lang)}
+    description={t('activitiesPage.heroDescription', lang)}
+  />
+
+  <Section>
+    <div class="space-y-5">
+      {
+        activities.map((entry, i) => {
+          const itemTitle = pickText(entry.data.title, entry.data.en?.title, lang);
+          const itemType = pickText(t(`categories.activityTypes.${entry.data.type}`, lang), entry.data.en?.type, lang);
+          const itemSummary = sayiMetni(pickText(entry.data.summary, entry.data.en?.summary, lang), lang);
+          const itemStats = pickList(entry.data.stats, entry.data.en?.stats, lang);
+          return (
+            <article class="card reveal overflow-hidden" data-delay={i * 50}>
+              <div class="grid grid-cols-[minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
+                <div class="relative flex min-h-[10rem] flex-col border-b border-white/8 bg-ink-800 md:border-r md:border-b-0">
+                  <MediaGaleri
+                    cover={entry.data.image}
+                    gallery={entry.data.gallery}
+                    alt={itemTitle}
+                    placeholderLabel={itemType}
+                    stretch
+                    imgClass="aspect-[4/3] w-full flex-1 object-cover md:aspect-auto"
+                    lang={lang}
+                  />
+                </div>
+
+                <div class="p-6 md:p-8">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="rounded-md bg-volt-400/10 px-2.5 py-1 font-mono text-[0.65rem] tracking-wider text-volt-300 uppercase">
+                      {itemType}
+                    </span>
+                    {entry.data.date && (
+                      <span class="font-mono text-[0.7rem] text-mist-500">
+                        {dateFmt.format(entry.data.date)}
+                        {entry.data.endDate && ` - ${dateFmt.format(new Date(entry.data.endDate))}`}
+                      </span>
+                    )}
+                  </div>
+
+                  <h2 class="mt-3 text-xl font-bold tracking-tight text-mist-100">
+                    {itemTitle}
+                  </h2>
+                  <p class="mt-2 leading-relaxed text-mist-300">{itemSummary}</p>
+
+                  {itemStats.length > 0 && (
+                    <dl class="mt-5 flex flex-wrap gap-6">
+                      {itemStats.map((s) => (
+                        <div>
+                          <dt class="font-mono text-[0.65rem] tracking-wider text-mist-500 uppercase">
+                            {s.label}
+                          </dt>
+                          <dd class="mt-0.5 font-mono text-lg font-bold text-volt-300">{sayiMetni(s.value, lang)}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  )}
+
+                  <details class="group mt-5">
+                    <summary class="inline-flex cursor-pointer list-none items-center gap-1.5 text-sm font-semibold text-volt-400 hover:text-volt-300">
+                      {t('activitiesPage.viewDetails', lang)}
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        class="transition-transform group-open:rotate-180"
+                      >
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
+                    </summary>
+                    <div class="prose-matro mt-4 border-t border-white/8 pt-4 text-sm">
+                      <IcerikGovdesi entry={entry} lang={lang} />
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </Section>
+
+  <CtaBand
+    title={t('activitiesPage.ctaTitle', lang)}
+    description={t('activitiesPage.ctaDescription', lang)}
+    primary={{ label: t('activitiesPage.ctaPrimary', lang), href: '/bize-katilin#topluluk-kaydi' }}
+    secondary={{ label: t('activitiesPage.ctaSecondary', lang), href: '/iletisim' }}
+    lang={lang}
+  />
+</BaseLayout>

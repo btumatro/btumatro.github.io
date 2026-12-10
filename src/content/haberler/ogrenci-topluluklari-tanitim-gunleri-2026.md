@@ -15,6 +15,13 @@ links:
     url: "https://docs.google.com/forms/d/e/1FAIpQLSfMgCHKihBA7zilbQnI2QfxbMTmjfrU-v7afIGuPeQx6zSUUw/viewform"
 teams: []
 summary: "BTÜ Öğrenci İşleri'nin duyurduğu Öğrenci Toplulukları Tanıtım Günleri'nde 15-18 Eylül'de MATRO standını ziyaret edebilirsiniz."
+en:
+  title: "Visit the MATRO booth during Student Societies Orientation Days"
+  summary: "Visit our MATRO booth from September 15 to 18 during the Student Societies Orientation Days announced by BTU Student Affairs."
+  linkLabel: "Official university announcement"
+  links:
+    - label: "Society registration form"
+      url: "https://docs.google.com/forms/d/e/1FAIpQLSfMgCHKihBA7zilbQnI2QfxbMTmjfrU-v7afIGuPeQx6zSUUw/viewform"
 ---
 
 Bursa Teknik Üniversitesi Öğrenci İşleri Daire Başkanlığı'nın düzenlediği **"Topluluğunu Keşfet, Kampüse Katıl"** temalı Öğrenci Toplulukları Tanıtım Günleri'nde MATRO da standıyla yer alıyor.

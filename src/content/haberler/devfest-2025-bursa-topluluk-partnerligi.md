@@ -12,6 +12,9 @@ link: ""
 linkLabel: ""
 teams: []
 summary: "Google Developer Groups Bursa tarafından düzenlenen DevFest'25 Bursa etkinliğinde topluluk partneri olarak yer aldık."
+en:
+  title: "Community partner at DevFest’25 Bursa"
+  summary: "We participated as a community partner at DevFest’25 Bursa organized by Google Developer Groups Bursa."
 ---
 
 **Google Developer Groups (GDG) Bursa** tarafından düzenlenen **DevFest'25 Bursa** etkinliğinde topluluk partneri olarak yer aldık.

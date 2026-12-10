@@ -19,32 +19,44 @@
       {
         "image": "/media/mavi-vatan-ekipler.jpg",
         "caption": "Mavi Vatan'da MATRO takımları",
-        "alt": "Mavi Vatan etkinliğinde gemi güvertesinde bir araya gelen MATRO takımları"
+        "caption_en": "MATRO teams at the Blue Homeland (Mavi Vatan) competition",
+        "alt": "Mavi Vatan etkinliğinde gemi güvertesinde bir araya gelen MATRO takımları",
+        "alt_en": "MATRO teams gathered on the ship deck during the Mavi Vatan event"
       },
       {
         "image": "/media/galeri-turkish-technic-hangar.jpg",
         "caption": "Turkish Technic uçak bakım hangarında teknik gezimiz",
-        "alt": "MATRO üyeleri Turkish Airlines uçağının önünde"
+        "caption_en": "Technical visit to the Turkish Technic aircraft maintenance hangar",
+        "alt": "MATRO üyeleri Turkish Airlines uçağının önünde",
+        "alt_en": "MATRO members in front of a Turkish Airlines aircraft"
       },
       {
         "image": "/media/etkinlik-alper-gezeravci.jpg",
         "caption": "İlk astronotumuz Alper Gezeravcı atölyemizde projelerimizi inceledi",
-        "alt": "Alper Gezeravcı atölyede MATRO projelerini inceliyor"
+        "caption_en": "Turkiye's first astronaut Alper Gezeravcı inspecting our projects in the workshop",
+        "alt": "Alper Gezeravcı atölyede MATRO projelerini inceliyor",
+        "alt_en": "Alper Gezeravcı inspecting MATRO projects at the workshop"
       },
       {
         "image": "/media/galeri-matrover-teknofest-cadir.jpg",
         "caption": "MATROVER ekibimiz TEKNOFEST 2025'te",
-        "alt": "MATROVER ekibi TEKNOFEST çadırında kara araçlarıyla"
+        "caption_en": "Our MATROVER team at TEKNOFEST 2025",
+        "alt": "MATROVER ekibi TEKNOFEST çadırında kara araçlarıyla",
+        "alt_en": "MATROVER team with their ground vehicle in the TEKNOFEST tent"
       },
       {
         "image": "/media/galeri-ashina-2026-ekip-2.jpg",
         "caption": "ASHİNA ekibimiz TEKNOFEST 2026 İnsansız Hava Aracı Yarışması'nda",
-        "alt": "ASHİNA ekibi İHA'sıyla yarışma alanında"
+        "caption_en": "Our ASHİNA team at the TEKNOFEST 2026 Unmanned Aerial Vehicle Competition",
+        "alt": "ASHİNA ekibi İHA'sıyla yarışma alanında",
+        "alt_en": "ASHİNA team with their UAV at the competition field"
       },
       {
         "image": "/media/galeri-zemheri-liman-ekip.jpg",
         "caption": "ZEMHERİ ekibimiz su altı roketiyle limanda",
-        "alt": "ZEMHERİ ekibi su altı roketiyle liman iskelesinde"
+        "caption_en": "Our ZEMHERİ team at the port with their underwater rocket",
+        "alt": "ZEMHERİ ekibi su altı roketiyle liman iskelesinde",
+        "alt_en": "ZEMHERİ team on the pier with their underwater rocket"
       }
     ]
   },
@@ -65,5 +77,24 @@
     "eyebrow": "Öne Çıkanlar",
     "title": "Emeğin karşılığı.",
     "description": "2013'ten bu yana {kayitliDerece} derece ve ödül kazandık: {birincilik} birincilik, {ozelOdul} özel ödül. {finalistYarismaci} yarışmacımız finalist oldu; 2026 sezonunda {teknofestFinalist2026} takımımız TEKNOFEST finallerinde yarıştı."
+  },
+  "en": {
+    "hero": {
+      "eyebrow": "Bursa Technical University · Since 2013",
+      "title": "Built in the workshop.\nProven in the field.",
+      "description": "We are MATRO, the student engineering society at Bursa Technical University developing robotic systems that operate in the air, on land, and at sea. Together we design, manufacture, and compete.",
+      "primaryLabel": "Explore our teams",
+      "secondaryLabel": "Join us",
+      "tertiaryLabel": "Support our work"
+    },
+    "video": {
+      "title": "The 2025 MATRO Story: Relentless Engineering",
+      "description": "Manufacturing, testing, competing. Meet the teams and engineering effort behind a full season."
+    },
+    "highlights": {
+      "eyebrow": "Highlights",
+      "title": "Hard work rewarded.",
+      "description": "Since 2013 we have earned {kayitliDerece} awards and rankings: {birincilik} first-place titles and {ozelOdul} special awards. {finalistYarismaci} of our members have competed as finalists, and in the 2026 season {teknofestFinalist2026} of our teams reached the TEKNOFEST finals."
+    }
   }
 }

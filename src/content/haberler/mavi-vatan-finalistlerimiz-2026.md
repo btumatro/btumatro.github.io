@@ -18,6 +18,10 @@ teams:
   - "su-alti-roket-sistemleri"
   - "insansiz-su-alti-sistemleri"
 summary: "LODOS İnsansız Deniz Aracı, PRUSA İnsansız Sualtı Aracı ve ZEMHERİ Su Altı Roket kategorilerinde TEKNOFEST 2026 finaline kaldı."
+en:
+  title: "Three of our teams qualified as TEKNOFEST finalists at Blue Homeland (Mavi Vatan)"
+  summary: "LODOS (Unmanned Surface Vehicle), PRUSA (Unmanned Underwater Vehicle), and ZEMHERİ (Underwater Rocket) all advanced to the TEKNOFEST 2026 finals."
+  linkLabel: "Instagram post"
 ---
 
 TEKNOFEST 2026'nın Mavi Vatan ayağında topluluğumuzdan üç takım finale kalmayı başardı.
