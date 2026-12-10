@@ -1,5 +1,6 @@
 ---
 import { url } from '../lib/utils';
+import { getLangFromPathname, t, type Lang } from '../i18n';
 
 interface Props {
   class?: string;
@@ -12,21 +13,25 @@ interface Props {
    * Satır sonu için \n kullanın.
    */
   subtitle?: string;
+  lang?: Lang;
 }
 const {
   class: className = '',
   size = 40,
   showText = true,
-  subtitle = 'Makine Teknolojileri\nRobot ve Otomasyon Topluluğu',
+  subtitle,
+  lang: propLang,
 } = Astro.props;
 
-const subtitleLines = subtitle ? subtitle.split('\n') : [];
+const lang: Lang = propLang ?? getLangFromPathname(Astro.url.pathname);
+const resolvedSubtitle = subtitle !== undefined ? subtitle : t('site.logoSubtitle', lang);
+const subtitleLines = resolvedSubtitle ? resolvedSubtitle.split('\n') : [];
 ---
 
 <span class={`inline-flex items-center gap-2.5 ${className}`}>
   <img
     src={url('/logo-matro-beyaz.png')}
-    alt="MATRO — Makine Teknolojileri Robot ve Otomasyon Topluluğu logosu"
+    alt={t('site.logoAlt', lang)}
     width={size}
     height={size}
     style={`width:${size}px;height:${size}px`}

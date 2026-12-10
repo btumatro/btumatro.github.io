@@ -3,7 +3,7 @@ import Lightbox from '../components/Lightbox.astro';
 import Radyo from '../components/Radyo.astro';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
-// Barlow — BTÜ kurumsal yazı tipi, başlıklarda kullanılır (sadece gerekli ağırlıklar)
+// Barlow - BTÜ kurumsal yazı tipi, başlıklarda kullanılır (sadece gerekli ağırlıklar)
 import '@fontsource/barlow/latin-600.css';
 import '@fontsource/barlow/latin-ext-600.css';
 import '@fontsource/barlow/latin-700.css';
@@ -14,6 +14,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import site from '../data/site.json';
 import { url } from '../lib/utils';
+import { getAlternateLinks, getLangFromPathname, pickText, t, type Lang } from '../i18n';
 
 interface Props {
   title?: string;
@@ -22,34 +23,51 @@ interface Props {
   image?: string;
   /** Arama motorlarına kapalı, yalnızca bağlantıyı bilenlerin açtığı sayfalar için. */
   noindex?: boolean;
+  lang?: Lang;
 }
 
 const {
   title,
-  description = site.metaDescription,
+  description,
   image = '/og.png',
   noindex = false,
+  lang: propLang,
 } = Astro.props;
 
-const pageTitle = title
-  ? `${title} — ${site.shortName} | ${site.university}`
-  : `${site.shortName} — ${site.fullName} | ${site.university}`;
+const lang: Lang = propLang ?? getLangFromPathname(Astro.url.pathname);
+const siteData = site as typeof site & {
+  en?: { fullName?: string; university?: string; metaDescription?: string; address?: string };
+};
 
-const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://btumatro.com');
-const ogImage = new URL(url(image), Astro.site ?? 'https://btumatro.com');
+const shortName = site.shortName;
+const fullName = pickText(site.fullName, siteData.en?.fullName ?? t('site.fullName', 'en'), lang);
+const university = pickText(site.university, siteData.en?.university ?? t('site.university', 'en'), lang);
+const defaultDesc = pickText(site.metaDescription, siteData.en?.metaDescription ?? t('about.metaDescription', 'en'), lang);
+const metaDesc = description ?? defaultDesc;
+
+const pageTitle = title
+  ? `${title} - ${shortName} | ${university}`
+  : `${shortName} - ${fullName} | ${university}`;
+
+const siteOrigin = (Astro.site ?? new URL('https://btumatro.com')).origin;
+const canonical = new URL(Astro.url.pathname, siteOrigin);
+const ogImage = new URL(url(image), siteOrigin);
+const alternates = getAlternateLinks(Astro.url.pathname, siteOrigin);
+const ogLocale = lang === 'en' ? 'en_US' : 'tr_TR';
+const ogLocaleAlternate = lang === 'en' ? 'tr_TR' : 'en_US';
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  name: `${site.shortName} — ${site.fullName}`,
-  alternateName: site.shortName,
+  name: `${shortName} - ${fullName}`,
+  alternateName: shortName,
   url: canonical.origin,
   foundingDate: String(site.foundedYear),
   email: site.contact.emails[0],
-  parentOrganization: { '@type': 'CollegeOrUniversity', name: site.university },
+  parentOrganization: { '@type': 'CollegeOrUniversity', name: university },
   address: {
     '@type': 'PostalAddress',
-    streetAddress: site.contact.address,
+    streetAddress: pickText(site.contact.address, siteData.en?.address, lang),
     addressLocality: 'Bursa',
     addressCountry: 'TR',
   },
@@ -58,7 +76,7 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang="tr">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -66,22 +84,26 @@ const jsonLd = {
     <link rel="icon" type="image/png" href={url('/favicon.png')} />
     <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
     <link rel="canonical" href={canonical.href} />
+    <link rel="alternate" hreflang="tr" href={alternates.tr} />
+    <link rel="alternate" hreflang="en" href={alternates.en} />
+    <link rel="alternate" hreflang="x-default" href={alternates.xDefault} />
 
     <title>{pageTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={metaDesc} />
     <meta name="theme-color" content="#0b1012" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
 
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="tr_TR" />
-    <meta property="og:site_name" content={site.shortName} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:locale:alternate" content={ogLocaleAlternate} />
+    <meta property="og:site_name" content={shortName} />
     <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={metaDesc} />
     <meta property="og:url" content={canonical.href} />
     <meta property="og:image" content={ogImage.href} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:description" content={metaDesc} />
     <meta name="twitter:image" content={ogImage.href} />
 
     <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
@@ -92,16 +114,16 @@ const jsonLd = {
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-volt-400 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink-950"
     >
-      İçeriğe geç
+      {t('site.skipToContent', lang)}
     </a>
 
-    <Header />
+    <Header lang={lang} />
 
     <main id="main" class="pt-[4.5rem]">
       <slot />
     </main>
 
-    <Footer />
+    <Footer lang={lang} />
 
     <script>
       // Kaydırdıkça içerik belirme animasyonu
@@ -116,9 +138,6 @@ const jsonLd = {
               entries.forEach((entry) => {
                 if (!entry.isIntersecting) return;
                 const el = entry.target as HTMLElement;
-                // Hızlı kaydırmada kartı geciktirmek, görsel yüklenmiş olsa bile
-                // içerikte boş bir alan bırakıyordu. Giriş animasyonu kalsın;
-                // görünürlük gözlemciye girer girmez başlasın.
                 el.classList.add('is-visible');
                 io.unobserve(el);
               });
@@ -129,7 +148,7 @@ const jsonLd = {
         }
       }
     </script>
-    <Lightbox />
-    <Radyo />
+    <Lightbox lang={lang} />
+    <Radyo lang={lang} />
   </body>
 </html>

@@ -48,6 +48,12 @@ export function getLangFromPathname(pathname: string): Lang {
   return norm === '/en' || norm.startsWith('/en/') ? 'en' : 'tr';
 }
 
+/** Statik medya ve dosya yollarını (`/media/...`, `.png`, `.mp3` vb.) ayırt eder. */
+function isAssetPath(normPath: string): boolean {
+  if (normPath.startsWith('/media/')) return true;
+  return /\.[a-z0-9]{2,5}$/i.test(normPath) && !normPath.endsWith('.html');
+}
+
 /**
  * Herhangi bir iç bağlantıyı (`tr` veya `en` yolu, `#hash` ve `?query` dahil)
  * hedef dildeki (`targetLang`) karşılığına çevirir.
@@ -73,6 +79,9 @@ export function toLocalePath(rawPath: string, targetLang: Lang): string {
   }
 
   const norm = normalizePath(pathPart);
+  if (isAssetPath(norm)) {
+    return `${norm}${queryPart}${hashPart}`;
+  }
 
   let localized: string;
   if (targetLang === 'en') {
@@ -96,7 +105,7 @@ export function toLocalePath(rawPath: string, targetLang: Lang): string {
     if (EN_TO_TR.has(norm)) {
       localized = EN_TO_TR.get(norm)!;
     } else if (TR_TO_EN.has(norm)) {
-      localized = TR_TO_EN.get(norm) ? (EN_TO_TR.get(normalizePath(TR_TO_EN.get(norm)!)) ?? norm) : norm;
+      localized = norm;
     } else if (norm.startsWith('/en/teams/')) {
       const slug = norm.slice('/en/teams/'.length);
       localized = `/takimlarimiz/${slug}`;

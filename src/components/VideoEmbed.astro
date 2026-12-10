@@ -1,9 +1,13 @@
 ---
+import { getLangFromPathname, t, type Lang } from '../i18n';
+
 interface Props {
   youtubeId: string;
   title: string;
+  lang?: Lang;
 }
-const { youtubeId, title } = Astro.props;
+const { youtubeId, title, lang: propLang } = Astro.props;
+const lang: Lang = propLang ?? getLangFromPathname(Astro.url.pathname);
 ---
 
 <div
@@ -23,7 +27,7 @@ const { youtubeId, title } = Astro.props;
   <button
     type="button"
     class="absolute inset-0 flex items-center justify-center"
-    aria-label={`Videoyu oynat: ${title}`}
+    aria-label={t('teamsPage.playVideoAria', lang, { title })}
   >
     <span
       class="flex h-16 w-16 items-center justify-center rounded-full bg-volt-400 text-ink-950 transition-transform duration-300 group-hover:scale-110"

@@ -1,10 +1,14 @@
+import { t, toLocalePath, type Lang } from '../i18n';
+
 /**
- * Site kök adresini (base path) hesaba katan bağlantı üretici.
+ * Site kök adresini (base path) ve isteğe bağlı dili hesaba katan bağlantı üretici.
  * GitHub Pages alt klasörde de, kendi alan adında da doğru çalışır.
  */
-export function url(path = '/'): string {
+export function url(path = '/', lang?: Lang): string {
+  const resolvedPath = lang ? toLocalePath(path, lang) : path;
+  if (/^(https?:|mailto:|tel:)/i.test(resolvedPath)) return resolvedPath;
   const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
-  const clean = path.startsWith('/') ? path : `/${path}`;
+  const clean = resolvedPath.startsWith('/') ? resolvedPath : `/${resolvedPath}`;
   return `${base}${clean}` || '/';
 }
 
@@ -26,42 +30,49 @@ export interface NavItem {
 }
 
 /**
- * Üst menü. `children` verilen öğe açılır menü olur; ana bağlantı yine
- * kendi sayfasına gider, alt bağlantılar menüde listelenir.
+ * Dile göre üst menü yapısını döner.
  */
-export const NAV: NavItem[] = [
-  {
-    label: 'Topluluk',
-    href: '/hakkimizda',
-    children: [
-      { label: 'Hakkımızda', href: '/hakkimizda', description: 'Biz kimiz, vizyon, misyon, tarihçe' },
-      { label: 'Ekibimiz', href: '/ekibimiz', description: 'Yönetim kurulu ve ekipler' },
-      { label: 'Faaliyetlerimiz', href: '/faaliyetlerimiz', description: 'Eğitimler, geziler, sosyal sorumluluk' },
-      { label: 'Galeri', href: '/galeri', description: 'Atölye ve yarışmalardan kareler' },
-      { label: 'Basında Biz', href: '/basinda-biz', description: 'Ulusal ve yerel basındaki haberlerimiz' },
-    ],
-  },
-  { label: 'Takımlarımız', href: '/takimlarimiz' },
-  { label: 'Başarılarımız', href: '/basarilarimiz' },
-  { label: 'Haberler', href: '/haberler' },
-  { label: 'Sponsorluk', href: '/sponsorluk' },
-  { label: 'İletişim', href: '/iletisim' },
-];
+export function getNav(lang: Lang = 'tr'): NavItem[] {
+  return [
+    {
+      label: t('nav.community', lang),
+      href: toLocalePath('/hakkimizda', lang),
+      children: [
+        { label: t('nav.about', lang), href: toLocalePath('/hakkimizda', lang), description: t('nav.aboutDesc', lang) },
+        { label: t('nav.team', lang), href: toLocalePath('/ekibimiz', lang), description: t('nav.teamDesc', lang) },
+        { label: t('nav.activities', lang), href: toLocalePath('/faaliyetlerimiz', lang), description: t('nav.activitiesDesc', lang) },
+        { label: t('nav.gallery', lang), href: toLocalePath('/galeri', lang), description: t('nav.galleryDesc', lang) },
+        { label: t('nav.press', lang), href: toLocalePath('/basinda-biz', lang), description: t('nav.pressDesc', lang) },
+      ],
+    },
+    { label: t('nav.teams', lang), href: toLocalePath('/takimlarimiz', lang) },
+    { label: t('nav.achievements', lang), href: toLocalePath('/basarilarimiz', lang) },
+    { label: t('nav.news', lang), href: toLocalePath('/haberler', lang) },
+    { label: t('nav.sponsorship', lang), href: toLocalePath('/sponsorluk', lang) },
+    { label: t('nav.contact', lang), href: toLocalePath('/iletisim', lang) },
+  ];
+}
+
+export const NAV: NavItem[] = getNav('tr');
 
 /** Alt bilgideki düz site haritası. */
-export const FOOTER_LINKS = [
-  { label: 'Hakkımızda', href: '/hakkimizda' },
-  { label: 'Ekibimiz', href: '/ekibimiz' },
-  { label: 'Takımlarımız', href: '/takimlarimiz' },
-  { label: 'Başarılarımız', href: '/basarilarimiz' },
-  { label: 'Faaliyetlerimiz', href: '/faaliyetlerimiz' },
-  { label: 'Haberler', href: '/haberler' },
-  { label: 'Sponsorluk', href: '/sponsorluk' },
-  { label: 'Galeri', href: '/galeri' },
-  { label: 'Basında Biz', href: '/basinda-biz' },
-  { label: 'Bize Katılın', href: '/bize-katilin' },
-  { label: 'İletişim', href: '/iletisim' },
-] as const;
+export function getFooterLinks(lang: Lang = 'tr') {
+  return [
+    { label: t('nav.about', lang), href: toLocalePath('/hakkimizda', lang) },
+    { label: t('nav.team', lang), href: toLocalePath('/ekibimiz', lang) },
+    { label: t('nav.teams', lang), href: toLocalePath('/takimlarimiz', lang) },
+    { label: t('nav.achievements', lang), href: toLocalePath('/basarilarimiz', lang) },
+    { label: t('nav.activities', lang), href: toLocalePath('/faaliyetlerimiz', lang) },
+    { label: t('nav.news', lang), href: toLocalePath('/haberler', lang) },
+    { label: t('nav.sponsorship', lang), href: toLocalePath('/sponsorluk', lang) },
+    { label: t('nav.gallery', lang), href: toLocalePath('/galeri', lang) },
+    { label: t('nav.press', lang), href: toLocalePath('/basinda-biz', lang) },
+    { label: t('nav.join', lang), href: toLocalePath('/bize-katilin', lang) },
+    { label: t('nav.contact', lang), href: toLocalePath('/iletisim', lang) },
+  ] as const;
+}
+
+export const FOOTER_LINKS = getFooterLinks('tr');
 
 /**
  * Haber ve duyuruları yeniden eskiye sıralar; taslakları eler.
@@ -112,25 +123,24 @@ export function achievementSummary(items: AchievementRecord[]) {
 /** Sponsorluk paketine göre renk sınıfı */
 export function packageTone(name: string): { ring: string; text: string; bg: string } {
   const n = name.toLocaleLowerCase('tr');
-  if (n.includes('ana') || n.includes('platin'))
+  if (n.includes('ana') || n.includes('platin') || n.includes('main') || n.includes('platinum'))
     return { ring: 'border-volt-400/45', text: 'text-volt-300', bg: 'bg-volt-400/10' };
-  if (n.includes('altın'))
+  if (n.includes('altın') || n.includes('gold'))
     return { ring: 'border-medal-400/45', text: 'text-medal-400', bg: 'bg-medal-400/10' };
-  if (n.includes('gümüş'))
+  if (n.includes('gümüş') || n.includes('silver'))
     return { ring: 'border-mist-300/35', text: 'text-mist-300', bg: 'bg-mist-300/10' };
-  if (n.includes('bronz'))
+  if (n.includes('bronz') || n.includes('bronze'))
     return { ring: 'border-ember-400/35', text: 'text-ember-400', bg: 'bg-ember-400/10' };
   return { ring: 'border-white/12', text: 'text-mist-500', bg: 'bg-white/5' };
 }
 
-/** Dereceyi madalya rengine eşler (1./2./3. ve özel ödüller) */
 /**
  * Derecenin sıralama değeri: küçük olan daha iyi.
- * - "Türkiye 3.sü" → 3. Sayı, başında rakam olmayan ilk "N." kalıbından okunur;
+ * - "Türkiye 3.sü" -> 3. Sayı, başında rakam olmayan ilk "N." kalıbından okunur;
  *   "31.lik" 31 sayılır, 1 değil.
  * - Yalnızca rapor aşaması derecesi ("Rapor 3.sü", "Ön Değerlendirme Raporu 2.si")
- *   → 80,0N: sahadaki derecelerden sonra, özel ödüllerden önce gelir.
- * - Yalnızca özel ödül ("En İyi Performans Ödülü") → 90; finalist → 100.
+ *   -> 80,0N: sahadaki derecelerden sonra, özel ödüllerden önce gelir.
+ * - Yalnızca özel ödül ("En İyi Performans Ödülü") -> 90; finalist -> 100.
  */
 export function degreeRank(degree: string): number {
   const d = degree.toLocaleLowerCase('tr');
@@ -151,6 +161,13 @@ export const DERECE_GRUPLARI = [
   { id: 'finalist', baslik: 'Finalistlikler', ton: 'text-mist-500', icinde: (r: number) => r === 100 || (r > 10 && r < 80) },
 ] as const;
 
+export function getDereceGruplari(lang: Lang = 'tr') {
+  return DERECE_GRUPLARI.map((g) => ({
+    ...g,
+    baslik: t(`achievementsPage.groups.${g.id}`, lang),
+  }));
+}
+
 /** Derece rengi: birincilik altın, ikincilik gümüş, üçüncülük bronz, özel ödül mavi. */
 export function degreeTone(degree: string): string {
   const rank = degreeRank(degree);
@@ -163,7 +180,7 @@ export function degreeTone(degree: string): string {
 
 /**
  * Instagram kullanıcı adını tam adrese çevirir.
- * "@btu_matris", "btu_matris" ve tam adres — üçü de kabul edilir.
+ * "@btu_matris", "btu_matris" ve tam adres - üçü de kabul edilir.
  */
 export function instagramUrl(handle?: string | null): string | null {
   if (!handle || !handle.trim()) return null;
@@ -173,18 +190,13 @@ export function instagramUrl(handle?: string | null): string | null {
 }
 
 /**
- * Takım adı → takım sayfası eşlemesi.
- *
- * Başarı listesinde ve haberlerde geçen takım adları (LODOS, MATROVER, PRUSA…)
- * her zaman takım sayfasının başlığıyla birebir aynı olmuyor. Bu yüzden her
- * takımın frontmatter'ındaki `aliases` alanı da eşlemeye dahil edilir; böylece
- * yeni bir alt takım eklendiğinde koda dokunmadan panelden tanımlanabilir.
+ * Takım adı -> takım sayfası eşlemesi.
  */
 export function teamIndex(
   teams: {
     id: string;
     data: { title: string; aliases?: string[]; altTakimlar?: { ad: string; sayfa?: string }[] };
-  }[]
+  }[],
 ): Map<string, string> {
   const index = new Map<string, string>();
   const key = (s: string) => s.trim().toLocaleLowerCase('tr');
@@ -192,8 +204,6 @@ export function teamIndex(
     index.set(key(t.data.title), t.id);
     for (const a of t.data.aliases ?? []) if (a.trim()) index.set(key(a), t.id);
   }
-  // Alt takım adları, türe ait sayfadaki kendi kartına bağlanır. Kendi sayfası olan
-  // alt takımlar (sayfa alanı dolu) o sayfanın başlığı/alias'ı üzerinden eşleşir.
   for (const t of teams) {
     for (const alt of t.data.altTakimlar ?? []) {
       if (!alt.ad.trim()) continue;
@@ -203,7 +213,7 @@ export function teamIndex(
   return index;
 }
 
-/** Alt takım adından sayfa içi bağlantı kimliği: "LUNA İKA" → "luna-ika". */
+/** Alt takım adından sayfa içi bağlantı kimliği: "LUNA İKA" -> "luna-ika". */
 export function altTakimAnchor(ad: string): string {
   const harf: Record<string, string> = { ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', â: 'a', î: 'i', û: 'u' };
   return ad
@@ -214,10 +224,10 @@ export function altTakimAnchor(ad: string): string {
 }
 
 /** Takım adına karşılık gelen sayfa yolu; eşleşme yoksa null. */
-export function teamHref(index: Map<string, string>, name?: string | null): string | null {
+export function teamHref(index: Map<string, string>, name?: string | null, lang: Lang = 'tr'): string | null {
   if (!name || !name.trim()) return null;
   const slug = index.get(name.trim().toLocaleLowerCase('tr'));
-  return slug ? url(`/takimlarimiz/${slug}`) : null;
+  return slug ? url(`/takimlarimiz/${slug}`, lang) : null;
 }
 
 /** Takım kategorileri, sayfalarda gösterim sırasıyla (toplantı kararı: hava, kara, deniz önce). */

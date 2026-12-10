@@ -1,63 +1,72 @@
 ---
 /**
  * Başarılar gezgini.
- *
- * Varsayılan görünüm "Dereceye göre": kayıtlar DERECE_GRUPLARI'na ayrılır
- * (birincilikler, ikincilikler, üçüncülükler, ilk 10, rapor dereceleri ve özel
- * ödüller, finalistlikler) ve her grup kendi içinde önce dereceye, sonra yıla göre
- * sıralanır. "Yıla göre" görünümü aynı kayıtları yeniden eskiye tek listede gösterir.
- * Yıl düğmeleri ve arama kutusu iki görünümde de çalışır.
  */
-import { DERECE_GRUPLARI, degreeRank, degreeTone, teamHref } from '../lib/utils';
+import { getDereceGruplari, degreeRank, degreeTone, teamHref } from '../lib/utils';
+import { getLangFromPathname, pickText, t, type Lang } from '../i18n';
 
 interface Achievement {
   year: number;
   competition: string;
+  competition_en?: string;
   category: string;
+  category_en?: string;
   degree: string;
+  degree_en?: string;
   team?: string;
   featured?: boolean;
 }
 interface Props {
   items: Achievement[];
-  /** Takım adı → sayfa eşlemesi; verilirse takım adları sayfasına bağlanır. */
+  /** Takım adı -> sayfa eşlemesi; verilirse takım adları sayfasına bağlanır. */
   teams?: Map<string, string>;
+  lang?: Lang;
 }
-const { items, teams = new Map<string, string>() } = Astro.props;
-const bag = (ad?: string) => teamHref(teams, ad);
+const { items, teams = new Map<string, string>(), lang: propLang } = Astro.props;
+const lang: Lang = propLang ?? getLangFromPathname(Astro.url.pathname);
+const bag = (ad?: string) => teamHref(teams, ad, lang);
 
-const dereceSirasi = [...items].sort(
+const localizedItems = items.map((a) => ({
+  ...a,
+  displayCompetition: pickText(a.competition, a.competition_en, lang),
+  displayCategory: pickText(a.category, a.category_en, lang),
+  displayDegree: pickText(a.degree, a.degree_en, lang),
+}));
+
+const dereceSirasi = [...localizedItems].sort(
   (a, b) =>
     degreeRank(a.degree) - degreeRank(b.degree) ||
     b.year - a.year ||
-    a.competition.localeCompare(b.competition, 'tr')
+    a.displayCompetition.localeCompare(b.displayCompetition, lang),
 );
-const gruplar = DERECE_GRUPLARI.map((g) => ({
-  ...g,
-  kayitlar: dereceSirasi.filter((a) => g.icinde(degreeRank(a.degree))),
-})).filter((g) => g.kayitlar.length > 0);
+const gruplar = getDereceGruplari(lang)
+  .map((g) => ({
+    ...g,
+    kayitlar: dereceSirasi.filter((a) => g.icinde(degreeRank(a.degree))),
+  }))
+  .filter((g) => g.kayitlar.length > 0);
 
-const yilSirasi = [...items].sort(
+const yilSirasi = [...localizedItems].sort(
   (a, b) =>
     b.year - a.year ||
     degreeRank(a.degree) - degreeRank(b.degree) ||
-    a.competition.localeCompare(b.competition, 'tr')
+    a.displayCompetition.localeCompare(b.displayCompetition, lang),
 );
 const years = [...new Set(items.map((i) => i.year))].sort((a, b) => b - a);
-const aramaMetni = (a: Achievement) =>
-  `${a.year} ${a.competition} ${a.category} ${a.degree} ${a.team ?? ''}`.toLocaleLowerCase('tr');
+const aramaMetni = (a: (typeof localizedItems)[number]) =>
+  `${a.year} ${a.displayCompetition} ${a.displayCategory} ${a.displayDegree} ${a.competition} ${a.category} ${a.degree} ${a.team ?? ''}`.toLocaleLowerCase('tr');
 ---
 
-<div class="mt-10">
+<div class="mt-10" id="ach-explorer" data-records-template={t('achievementsPage.recordsShown', lang)}>
   <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-    <div class="flex flex-wrap gap-2" role="group" aria-label="Yıla göre filtrele">
+    <div class="flex flex-wrap gap-2" role="group" aria-label={t('achievementsPage.filterByYearAria', lang)}>
       <button
         type="button"
         data-year="all"
         aria-pressed="true"
         class="year-filter rounded-lg border border-volt-400/50 bg-volt-400/10 px-3.5 py-2 font-mono text-xs tracking-wider text-volt-300 transition-colors"
       >
-        TÜMÜ
+        {t('achievementsPage.allYears', lang)}
       </button>
       {
         years.map((y) => (
@@ -74,7 +83,7 @@ const aramaMetni = (a: Achievement) =>
     </div>
 
     <div class="relative lg:w-72">
-      <label for="ach-search" class="sr-only">Başarılarda ara</label>
+      <label for="ach-search" class="sr-only">{t('achievementsPage.searchLabel', lang)}</label>
       <svg
         class="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-mist-500"
         viewBox="0 0 24 24"
@@ -89,7 +98,7 @@ const aramaMetni = (a: Achievement) =>
       <input
         id="ach-search"
         type="search"
-        placeholder="Yarışma, takım veya kategori ara…"
+        placeholder={t('achievementsPage.searchPlaceholder', lang)}
         class="w-full rounded-lg border border-white/12 bg-ink-900 py-2.5 pr-3 pl-9 text-sm text-mist-100 placeholder:text-mist-500 focus:border-volt-400/50 focus:outline-none"
       />
     </div>
@@ -97,12 +106,12 @@ const aramaMetni = (a: Achievement) =>
 
   <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
     <p id="ach-count" class="font-mono text-xs text-mist-500" aria-live="polite">
-      {items.length} kayıt gösteriliyor
+      {t('achievementsPage.recordsShown', lang, { count: items.length })}
     </p>
-    <div class="flex items-center gap-2" role="group" aria-label="Sıralama">
-      <span class="font-mono text-[0.62rem] tracking-[0.15em] text-mist-500 uppercase">Sırala</span>
-      <button type="button" data-view="derece" aria-pressed="true" class="view-btn rounded-lg border border-volt-400/50 bg-volt-400/10 px-3 py-1.5 font-mono text-xs text-volt-300 transition-colors">Dereceye göre</button>
-      <button type="button" data-view="yil" aria-pressed="false" class="view-btn rounded-lg border border-white/12 px-3 py-1.5 font-mono text-xs text-mist-300 transition-colors hover:border-white/25 hover:text-mist-100">Yıla göre</button>
+    <div class="flex items-center gap-2" role="group" aria-label={t('achievementsPage.sortAria', lang)}>
+      <span class="font-mono text-[0.62rem] tracking-[0.15em] text-mist-500 uppercase">{t('achievementsPage.sortLabel', lang)}</span>
+      <button type="button" data-view="derece" aria-pressed="true" class="view-btn rounded-lg border border-volt-400/50 bg-volt-400/10 px-3 py-1.5 font-mono text-xs text-volt-300 transition-colors">{t('achievementsPage.sortByDegree', lang)}</button>
+      <button type="button" data-view="yil" aria-pressed="false" class="view-btn rounded-lg border border-white/12 px-3 py-1.5 font-mono text-xs text-mist-300 transition-colors hover:border-white/25 hover:text-mist-100">{t('achievementsPage.sortByYear', lang)}</button>
     </div>
   </div>
 
@@ -121,7 +130,7 @@ const aramaMetni = (a: Achievement) =>
                 <div class="ach-cells">
                   <span class="font-mono text-sm text-mist-500 tabular-nums">{a.year}</span>
                   <div class="min-w-0">
-                    <span class="text-sm font-semibold text-mist-100">{a.competition}</span>
+                    <span class="text-sm font-semibold text-mist-100">{a.displayCompetition}</span>
                     {a.team &&
                       (bag(a.team) ? (
                         <a href={bag(a.team)} class="mt-0.5 block font-mono text-[0.7rem] text-volt-400 underline decoration-volt-400/30 underline-offset-4 hover:text-volt-300 hover:decoration-volt-400">{a.team}</a>
@@ -129,8 +138,8 @@ const aramaMetni = (a: Achievement) =>
                         <span class="mt-0.5 block font-mono text-[0.7rem] text-volt-400">{a.team}</span>
                       ))}
                   </div>
-                  <span class="text-sm text-mist-300">{a.category}</span>
-                  <span class={`text-sm font-semibold ${degreeTone(a.degree)}`}>{a.degree}</span>
+                  <span class="text-sm text-mist-300">{a.displayCategory}</span>
+                  <span class={`text-sm font-semibold ${degreeTone(a.degree)}`}>{a.displayDegree}</span>
                 </div>
               </li>
             ))}
@@ -149,7 +158,7 @@ const aramaMetni = (a: Achievement) =>
             <div class="ach-cells">
               <span class="font-mono text-sm text-mist-500 tabular-nums">{a.year}</span>
               <div class="min-w-0">
-                <span class="text-sm font-semibold text-mist-100">{a.competition}</span>
+                <span class="text-sm font-semibold text-mist-100">{a.displayCompetition}</span>
                 {a.team &&
                   (bag(a.team) ? (
                     <a href={bag(a.team)} class="mt-0.5 block font-mono text-[0.7rem] text-volt-400 underline decoration-volt-400/30 underline-offset-4 hover:text-volt-300 hover:decoration-volt-400">{a.team}</a>
@@ -157,8 +166,8 @@ const aramaMetni = (a: Achievement) =>
                     <span class="mt-0.5 block font-mono text-[0.7rem] text-volt-400">{a.team}</span>
                   ))}
               </div>
-              <span class="text-sm text-mist-300">{a.category}</span>
-              <span class={`text-sm font-semibold ${degreeTone(a.degree)}`}>{a.degree}</span>
+              <span class="text-sm text-mist-300">{a.displayCategory}</span>
+              <span class={`text-sm font-semibold ${degreeTone(a.degree)}`}>{a.displayDegree}</span>
             </div>
           </li>
         ))
@@ -167,7 +176,7 @@ const aramaMetni = (a: Achievement) =>
   </div>
 
   <p id="ach-empty" class="hidden py-10 text-center text-sm text-mist-500">
-    Aramanla eşleşen kayıt bulunamadı.
+    {t('achievementsPage.emptySearch', lang)}
   </p>
 </div>
 
@@ -182,6 +191,8 @@ const aramaMetni = (a: Achievement) =>
 </style>
 
 <script>
+  const root = document.getElementById('ach-explorer');
+  const recordsTemplate = root?.dataset.recordsTemplate ?? '{count} kayıt gösteriliyor';
   const views = Array.from(document.querySelectorAll<HTMLElement>('.ach-view'));
   const yearButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.year-filter'));
   const viewButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.view-btn'));
@@ -217,7 +228,6 @@ const aramaMetni = (a: Achievement) =>
         row.classList.toggle('hidden', !show);
         if (on && show) visible += 1;
       });
-      // Boş kalan derece grubu tamamen gizlenir, sayacı görünen kayıtları gösterir.
       view.querySelectorAll<HTMLElement>('.ach-group').forEach((group) => {
         const n = group.querySelectorAll('.ach-row:not(.hidden)').length;
         group.classList.toggle('hidden', n === 0);
@@ -225,7 +235,7 @@ const aramaMetni = (a: Achievement) =>
         if (c) c.textContent = String(n);
       });
     });
-    if (count) count.textContent = `${visible} kayıt gösteriliyor`;
+    if (count) count.textContent = recordsTemplate.replace('{count}', String(visible));
     empty?.classList.toggle('hidden', visible > 0);
   }
 

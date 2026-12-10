@@ -1,6 +1,8 @@
 ---
 import { gorselAciklama } from '../lib/gorseller';
 import { url, media } from '../lib/utils';
+import { getLangFromPathname, t, type Lang } from '../i18n';
+
 interface Props {
   slug: string;
   title: string;
@@ -12,16 +14,31 @@ interface Props {
   image?: string;
   focus?: string[];
   delay?: number;
+  lang?: Lang;
 }
-const { slug, title, subtitle, category, status, badge, summary, image, focus = [], delay = 0 } = Astro.props;
+const {
+  slug,
+  title,
+  subtitle,
+  category,
+  status,
+  badge,
+  summary,
+  image,
+  focus = [],
+  delay = 0,
+  lang: propLang,
+} = Astro.props;
+const lang: Lang = propLang ?? getLangFromPathname(Astro.url.pathname);
 const cover = media(image);
+const categoryLabel = category ? t(`categories.teams.${category}`, lang) : '';
 ---
-<a href={url(`/takimlarimiz/${slug}`)} class="team-card reveal group" data-delay={delay} data-category={category}>
+<a href={url(`/takimlarimiz/${slug}`, lang)} class="team-card reveal group" data-delay={delay} data-category={category}>
   <div class="team-photo">
-    {cover ? <img src={cover} alt={gorselAciklama(image, `${title} takımı`)} loading="lazy" decoding="async" /> : <div class="team-placeholder" aria-hidden="true"><span>{title}</span><svg viewBox="0 0 120 120" fill="none"><circle cx="60" cy="60" r="42"/><path d="M60 0v120M0 60h120M18 18l84 84M18 102l84-84"/><circle cx="60" cy="60" r="24"/></svg></div>}
+    {cover ? <img src={cover} alt={gorselAciklama(image, t('teamsPage.teamAltSuffix', lang, { title }), lang)} loading="lazy" decoding="async" /> : <div class="team-placeholder" aria-hidden="true"><span>{title}</span><svg viewBox="0 0 120 120" fill="none"><circle cx="60" cy="60" r="42"/><path d="M60 0v120M0 60h120M18 18l84 84M18 102l84-84"/><circle cx="60" cy="60" r="24"/></svg></div>}
     {badge && <span class="team-badge">{badge}</span>}
   </div>
-  <div class="team-meta"><span>{category}</span>{status === 'Yeni Takım' && <span>Yeni takım</span>}</div>
+  <div class="team-meta"><span>{categoryLabel}</span>{status === 'Yeni Takım' && <span>{t('teamsPage.newTeamBadge', lang)}</span>}</div>
   <div class="team-title"><h3>{title}</h3><span aria-hidden="true">↗</span></div>
   {subtitle && <p class="team-subtitle">{subtitle}</p>}
   {summary && <p class="team-summary">{summary}</p>}

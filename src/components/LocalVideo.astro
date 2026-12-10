@@ -1,15 +1,19 @@
 ---
+import { getLangFromPathname, t, type Lang } from '../i18n';
+
 interface Props {
   src: string;
   poster?: string;
   title: string;
+  lang?: Lang;
 }
 
-const { src, poster, title } = Astro.props;
+const { src, poster, title, lang: propLang } = Astro.props;
+const lang: Lang = propLang ?? getLangFromPathname(Astro.url.pathname);
 ---
 
-<section class="local-video mt-10" aria-label={title + ' tanıtım videosu'}>
-  <p class="eyebrow">Takım tanıtımı</p>
+<section class="local-video mt-10" aria-label={t('teamsPage.videoAria', lang, { title })}>
+  <p class="eyebrow">{t('teamsPage.videoEyebrow', lang)}</p>
   <video
     class="mt-4 aspect-video w-full bg-black object-cover"
     controls
@@ -18,7 +22,7 @@ const { src, poster, title } = Astro.props;
     poster={poster}
   >
     <source src={src} type="video/mp4" />
-    Tarayıcınız bu videoyu oynatmayı desteklemiyor.
+    {t('teamsPage.videoFallback', lang)}
   </video>
 </section>
 

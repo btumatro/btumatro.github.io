@@ -1,13 +1,17 @@
 ---
 import { url } from '../lib/utils';
+import { getLangFromPathname, type Lang } from '../i18n';
+
 interface Props {
   title: string;
   description?: string;
   primary?: { label: string; href: string };
   secondary?: { label: string; href: string };
+  lang?: Lang;
 }
-const { title, description, primary, secondary } = Astro.props;
-const link = (href: string) => /^(https?:|mailto:|tel:)/i.test(href) ? href : url(href);
+const { title, description, primary, secondary, lang: propLang } = Astro.props;
+const lang: Lang = propLang ?? getLangFromPathname(Astro.url.pathname);
+const link = (href: string) => (/^(https?:|mailto:|tel:)/i.test(href) ? href : url(href, lang));
 ---
 <section class="container-matro py-8">
   <div class="join-band reveal">

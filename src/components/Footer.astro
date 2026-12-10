@@ -2,20 +2,42 @@
 import Logo from './Logo.astro';
 import SocialIcon from './SocialIcon.astro';
 import site from '../data/site.json';
-import { url, FOOTER_LINKS } from '../lib/utils';
+import { url, getFooterLinks } from '../lib/utils';
+import { getLangFromPathname, pickText, t, toLocalePath, type Lang } from '../i18n';
 
+interface Props {
+  lang?: Lang;
+}
+
+const lang: Lang = Astro.props.lang ?? getLangFromPathname(Astro.url.pathname);
+const footerLinks = getFooterLinks(lang);
 const year = new Date().getFullYear();
+
+const siteData = site as typeof site & {
+  en?: {
+    fullName?: string;
+    university?: string;
+    address?: string;
+    workshop?: string;
+    kurumlar?: { ad?: string; aciklama?: string }[];
+    vizyon?: { ad?: string; aciklama?: string };
+  };
+};
+
+const fullName = pickText(site.fullName, siteData.en?.fullName ?? t('site.fullName', 'en'), lang);
+const university = pickText(site.university, siteData.en?.university ?? t('site.university', 'en'), lang);
+const address = pickText(site.contact.address, siteData.en?.address, lang);
+const workshop = pickText(site.contact.workshop, siteData.en?.workshop, lang);
+const homeHref = url(toLocalePath('/', lang));
 ---
 
 <footer class="relative mt-24 border-t border-white/10 bg-ink-900">
-
   <div class="container-matro relative py-14">
     <div class="grid gap-10 md:grid-cols-[1.4fr_1fr_1.2fr]">
       <div>
-        <Logo size={44} subtitle="" />
+        <Logo size={44} subtitle="" lang={lang} />
         <p class="mt-4 max-w-sm text-sm leading-relaxed text-mist-500">
-          {site.fullName} — {site.university}. {site.foundedYear} yılından bu yana
-          "Milli Teknoloji Hamlesi" vizyonuyla geleceğin teknolojilerine yön veriyoruz.
+          {fullName} - {university}. {t('footer.tagline', lang, { foundedYear: site.foundedYear })}
         </p>
 
         <div class="mt-5 flex gap-2">
@@ -35,14 +57,14 @@ const year = new Date().getFullYear();
         </div>
       </div>
 
-      <nav aria-label="Alt menü">
-        <h2 class="font-mono text-[0.65rem] tracking-[0.2em] text-mist-500 uppercase">Site Haritası</h2>
+      <nav aria-label={t('footer.sitemapAria', lang)}>
+        <h2 class="font-mono text-[0.65rem] tracking-[0.2em] text-mist-500 uppercase">{t('footer.sitemapHeading', lang)}</h2>
         <ul class="mt-4 space-y-2.5">
           <li>
-            <a href={url('/')} class="text-sm text-mist-300 transition-colors hover:text-volt-300">Anasayfa</a>
+            <a href={homeHref} class="text-sm text-mist-300 transition-colors hover:text-volt-300">{t('nav.home', lang)}</a>
           </li>
           {
-            FOOTER_LINKS.map((link) => (
+            footerLinks.map((link) => (
               <li>
                 <a href={url(link.href)} class="text-sm text-mist-300 transition-colors hover:text-volt-300">
                   {link.label}
@@ -54,7 +76,7 @@ const year = new Date().getFullYear();
       </nav>
 
       <div>
-        <h2 class="font-mono text-[0.65rem] tracking-[0.2em] text-mist-500 uppercase">İletişim</h2>
+        <h2 class="font-mono text-[0.65rem] tracking-[0.2em] text-mist-500 uppercase">{t('footer.contactHeading', lang)}</h2>
         <ul class="mt-4 space-y-3 text-sm text-mist-300">
           {
             site.contact.emails.map((mail) => (
@@ -65,8 +87,8 @@ const year = new Date().getFullYear();
               </li>
             ))
           }
-          <li class="leading-relaxed text-mist-500">{site.contact.address}</li>
-          <li class="leading-relaxed text-mist-500">{site.contact.workshop}</li>
+          <li class="leading-relaxed text-mist-500">{address}</li>
+          <li class="leading-relaxed text-mist-500">{workshop}</li>
         </ul>
       </div>
     </div>
@@ -79,12 +101,12 @@ const year = new Date().getFullYear();
         class="inline-flex items-center gap-4 transition-opacity hover:opacity-80"
       >
         <span class="font-mono text-[0.6rem] tracking-[0.18em] text-mist-500 uppercase">
-          Bağlı olduğumuz<br />kurum
+          {t('footer.affiliatedLine1', lang)}<br />{t('footer.affiliatedLine2', lang)}
         </span>
         <span class="h-9 w-px bg-white/12" aria-hidden="true"></span>
         <img
           src={url('/logo-btu-beyaz.png')}
-          alt="Bursa Teknik Üniversitesi"
+          alt={university}
           width="150"
           height="36"
           class="h-9 w-auto opacity-90"
@@ -97,18 +119,20 @@ const year = new Date().getFullYear();
         site.kurumlar?.length > 0 && (
           <div class="flex items-center gap-4">
             <span class="font-mono text-[0.6rem] tracking-[0.18em] text-mist-500 uppercase">
-              Üye olduğumuz<br />{site.kurumlar.length > 1 ? 'kurumlar' : 'kurum'}
+              {t('footer.memberLine1', lang)}<br />{site.kurumlar.length > 1 ? t('footer.memberLine2Plural', lang) : t('footer.memberLine2Single', lang)}
             </span>
             <span class="h-9 w-px bg-white/12" aria-hidden="true"></span>
             <ul class="flex flex-wrap items-center gap-x-7 gap-y-3">
-              {site.kurumlar.map((k) => {
-                // Logosu olan kurum logoyla, olmayan adıyla gösterilir.
+              {site.kurumlar.map((k, idx) => {
+                const kEn = siteData.en?.kurumlar?.[idx];
+                const kAd = pickText(k.ad, kEn?.ad, lang);
+                const kAciklama = pickText(k.aciklama, kEn?.aciklama, lang);
                 const icerik = k.logo ? (
-                  <img src={url(k.logo)} alt={k.ad} title={k.aciklama ? `${k.ad} — ${k.aciklama}` : k.ad} class="h-11 w-auto" loading="lazy" decoding="async" />
+                  <img src={url(k.logo)} alt={kAd} title={kAciklama ? `${kAd} - ${kAciklama}` : kAd} class="h-11 w-auto" loading="lazy" decoding="async" />
                 ) : (
                   <span>
-                    <span class="text-sm font-semibold text-mist-100">{k.ad}</span>
-                    {k.aciklama && <span class="block text-xs text-mist-500">{k.aciklama}</span>}
+                    <span class="text-sm font-semibold text-mist-100">{kAd}</span>
+                    {kAciklama && <span class="block text-xs text-mist-500">{kAciklama}</span>}
                   </span>
                 );
                 return (
@@ -129,11 +153,11 @@ const year = new Date().getFullYear();
 
     <div class="mt-6 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-mist-500 sm:flex-row sm:items-center sm:justify-between">
       <div class="space-y-1">
-        <p>© {year} {site.shortName} — {site.fullName}. Tüm hakları saklıdır.</p>
+        <p>© {year} {site.shortName} - {fullName}. {t('footer.rights', lang)}</p>
         {
           site.hazirlayan?.ad && (
             <p>
-              Siteyi hazırlayan:{' '}
+              {t('footer.preparedBy', lang)}{' '}
               {site.hazirlayan.url ? (
                 <a href={site.hazirlayan.url} target="_blank" rel="noopener noreferrer" class="text-mist-300 underline decoration-white/20 underline-offset-4 transition-colors hover:text-volt-300">{site.hazirlayan.ad}</a>
               ) : (
@@ -150,9 +174,13 @@ const year = new Date().getFullYear();
             target="_blank"
             rel="noopener noreferrer"
             class="shrink-0 transition-opacity hover:opacity-80"
-            title={site.vizyon.aciklama ? `${site.vizyon.ad} — ${site.vizyon.aciklama}` : site.vizyon.ad}
+            title={
+              pickText(site.vizyon.aciklama, siteData.en?.vizyon?.aciklama, lang)
+                ? `${pickText(site.vizyon.ad, siteData.en?.vizyon?.ad, lang)} - ${pickText(site.vizyon.aciklama, siteData.en?.vizyon?.aciklama, lang)}`
+                : pickText(site.vizyon.ad, siteData.en?.vizyon?.ad, lang)
+            }
           >
-            <img src={url(site.vizyon.logo)} alt={site.vizyon.ad} class="h-10 w-auto" loading="lazy" decoding="async" />
+            <img src={url(site.vizyon.logo)} alt={pickText(site.vizyon.ad, siteData.en?.vizyon?.ad, lang)} class="h-10 w-auto" loading="lazy" decoding="async" />
           </a>
         )
       }

@@ -1,50 +1,71 @@
 ---
 /**
  * MATRO Radyo: topluluk şarkıları ve podcast için küçük oynatıcı.
- *
- * Header'daki "Radyo" düğmesi (`[data-radyo-ac]`) ekranın altında ince bir oynatıcı
- * açar. Varsayılan olarak kapalı ve sessizdir; ses dosyası kişi oynat'a basana kadar
- * indirilmez (`preload="none"`). Parça listesi `src/data/radyo.json`'dan gelir
- * (panelde "Radyo").
- *
- * Sayfa değişince çalan parça, konum ve oynatıcının açık olup olmadığı tarayıcı
- * oturumunda saklanır; yeni sayfada aynı yerden devam etmeye çalışır. Tarayıcı
- * otomatik oynatmayı engellerse oynatıcı duraklatılmış hâlde, kaldığı yerde bekler.
  */
 import radyo from '../data/radyo.json';
 import { url } from '../lib/utils';
+import { getLangFromPathname, pickText, t, type Lang } from '../i18n';
 
-const parcalar = radyo.parcalar.map((p) => ({ ...p, dosya: url(p.dosya), kapak: url(p.kapak) }));
+interface Props {
+  lang?: Lang;
+}
+const lang: Lang = Astro.props.lang ?? getLangFromPathname(Astro.url.pathname);
+
+type RawTrack = {
+  baslik: string;
+  baslik_en?: string;
+  tur: string;
+  tur_en?: string;
+  dosya: string;
+  kapak: string;
+};
+const radyoData = radyo as { baslik: string; baslik_en?: string; parcalar: RawTrack[] };
+const radyoBaslik = pickText(radyoData.baslik, radyoData.baslik_en ?? t('radio.tipTitle', 'en'), lang);
+
+const parcalar = radyoData.parcalar.map((p) => ({
+  baslik: pickText(p.baslik, p.baslik_en, lang),
+  tur: pickText(p.tur, p.tur_en, lang),
+  dosya: url(p.dosya),
+  kapak: url(p.kapak),
+}));
 ---
 
-<section id="radyo" class="radyo" hidden aria-label={radyo.baslik} data-parcalar={JSON.stringify(parcalar)}>
+<section
+  id="radyo"
+  class="radyo"
+  hidden
+  aria-label={radyoBaslik}
+  data-parcalar={JSON.stringify(parcalar)}
+  data-play-label={t('radio.playAria', lang)}
+  data-pause-label={t('radio.pauseAria', lang)}
+>
   <audio id="radyo-ses" preload="none"></audio>
   <div class="radyo-ic">
     <img id="radyo-kapak" class="radyo-kapak" src={parcalar[0]?.kapak} alt="" width="48" height="48" />
     <div class="radyo-bilgi">
-      <p class="radyo-ust"><span class="radyo-canli" aria-hidden="true"></span>{radyo.baslik} · <span id="radyo-tur">{parcalar[0]?.tur}</span></p>
+      <p class="radyo-ust"><span class="radyo-canli" aria-hidden="true"></span>{radyoBaslik} · <span id="radyo-tur">{parcalar[0]?.tur}</span></p>
       <p id="radyo-baslik" class="radyo-baslik">{parcalar[0]?.baslik}</p>
       <div class="radyo-ilerleme">
         <span id="radyo-sure-gecen">0:00</span>
-        <input id="radyo-cubuk" type="range" min="0" max="1000" value="0" aria-label="Parçada ilerle" />
+        <input id="radyo-cubuk" type="range" min="0" max="1000" value="0" aria-label={t('radio.seekAria', lang)} />
         <span id="radyo-sure-toplam">0:00</span>
       </div>
     </div>
     <div class="radyo-dugmeler">
-      <button type="button" data-radyo-onceki aria-label="Önceki parça">
+      <button type="button" data-radyo-onceki aria-label={t('radio.prevAria', lang)}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v12M18 6l-9 6 9 6z" /></svg>
       </button>
-      <button type="button" id="radyo-oynat" class="radyo-oynat" aria-label="Oynat">
+      <button type="button" id="radyo-oynat" class="radyo-oynat" aria-label={t('radio.playAria', lang)}>
         <svg viewBox="0 0 24 24" aria-hidden="true" class="ikon-oynat"><path d="M8 5l11 7-11 7z" /></svg>
         <svg viewBox="0 0 24 24" aria-hidden="true" class="ikon-durdur" hidden><path d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>
       </button>
-      <button type="button" data-radyo-sonraki aria-label="Sonraki parça">
+      <button type="button" data-radyo-sonraki aria-label={t('radio.nextAria', lang)}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6v12M6 6l9 6-9 6z" /></svg>
       </button>
-      <button type="button" id="radyo-liste-dugme" aria-label="Çalma listesi" aria-expanded="false" aria-controls="radyo-liste">
+      <button type="button" id="radyo-liste-dugme" aria-label={t('radio.playlistAria', lang)} aria-expanded="false" aria-controls="radyo-liste">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h11M4 12h11M4 17h7M18 10v8M18 18a2 2 0 1 1-2-2h2" /></svg>
       </button>
-      <button type="button" data-radyo-kapat aria-label="Radyoyu kapat">
+      <button type="button" data-radyo-kapat aria-label={t('radio.closeAria', lang)}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
       </button>
     </div>
@@ -103,6 +124,8 @@ const parcalar = radyo.parcalar.map((p) => ({ ...p, dosya: url(p.dosya), kapak: 
   const ses = document.getElementById('radyo-ses') as HTMLAudioElement | null;
   if (kok && ses) {
     const parcalar = JSON.parse(kok.dataset.parcalar ?? '[]') as Parca[];
+    const playLabel = kok.dataset.playLabel ?? 'Oynat';
+    const pauseLabel = kok.dataset.pauseLabel ?? 'Duraklat';
     const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
     const kapak = $<HTMLImageElement>('radyo-kapak');
     const baslik = $('radyo-baslik');
@@ -144,12 +167,12 @@ const parcalar = radyo.parcalar.map((p) => ({ ...p, dosya: url(p.dosya), kapak: 
       toplam.textContent = '0:00';
     }
     function durumuGoster() {
-      const calıyor = !ses.paused;
-      kok.classList.toggle('caliyor', calıyor);
-      oynat.setAttribute('aria-label', calıyor ? 'Duraklat' : 'Oynat');
-      oynat.querySelector('.ikon-oynat')?.toggleAttribute('hidden', calıyor);
-      oynat.querySelector('.ikon-durdur')?.toggleAttribute('hidden', !calıyor);
-      document.querySelectorAll<HTMLElement>('[data-radyo-ac]').forEach((d) => d.classList.toggle('radyo-caliyor', calıyor));
+      const caliyor = !ses.paused;
+      kok.classList.toggle('caliyor', caliyor);
+      oynat.setAttribute('aria-label', caliyor ? pauseLabel : playLabel);
+      oynat.querySelector('.ikon-oynat')?.toggleAttribute('hidden', caliyor);
+      oynat.querySelector('.ikon-durdur')?.toggleAttribute('hidden', !caliyor);
+      document.querySelectorAll<HTMLElement>('[data-radyo-ac]').forEach((d) => d.classList.toggle('radyo-caliyor', caliyor));
     }
     function ac() { kok.hidden = false; document.body.classList.add('radyo-acik'); yaz(); }
     function kapat() { ses.pause(); kok.hidden = true; document.body.classList.remove('radyo-acik'); yaz(); }
@@ -189,9 +212,6 @@ const parcalar = radyo.parcalar.map((p) => ({ ...p, dosya: url(p.dosya), kapak: 
     });
     window.addEventListener('pagehide', yaz);
 
-    // Radyo ipucu: her ziyarette (tarayıcı oturumunda bir kez) birkaç saniye sonra Radyo
-    // düğmesinin altında çıkar. "Sonra" o ziyaret için gizler; "Bir daha gösterme" kalıcıdır.
-    // Radyo açıksa ya da dinleniyorsa gösterilmez.
     const ipucu = document.getElementById('radyo-ipucu');
     const KALICI = 'matro-radyo-ipucu-kapali';
     const OTURUM = 'matro-radyo-ipucu-goruldu';
@@ -211,7 +231,6 @@ const parcalar = radyo.parcalar.map((p) => ({ ...p, dosya: url(p.dosya), kapak: 
     ipucu?.querySelector('[data-radyo-ipucu-bir-daha]')?.addEventListener('click', () => { ipucuGizle(); isaretle(localStorage, KALICI); });
     document.querySelectorAll('[data-radyo-ac]').forEach((d) => d.addEventListener('click', ipucuGizle));
 
-    // Önceki sayfadan kalan durumu geri yükle. Varsayılan: kapalı ve duraklatılmış.
     const d = oku();
     yukle(d.sira ?? 0, d.zaman ?? 0);
     if (d.acik) { kok.hidden = false; document.body.classList.add('radyo-acik'); }

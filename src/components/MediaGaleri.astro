@@ -1,17 +1,10 @@
 ---
 /**
  * Kapak görseli + küçük resim şeridi.
- *
- * Bir içerik (takım, haber, faaliyet) için birden fazla görsel varsa, ana
- * görselin altında küçük resimler dizilir; birine tıklanınca o görsel
- * büyür. Tek görsel varsa (çoğu içerik için durum budur) şerit hiç
- * basılmaz, sayfa mevcut haliyle kalır — ek JS veya markup yükü olmaz.
- *
- * `cover` ve `gallery` içindeki yollar `src/lib/utils`'teki `media()` ile
- * çözülür; ikisi de ham CMS yolu (ör. "/media/foo.jpg") olarak verilir.
  */
 import { media } from '../lib/utils';
 import { gorselAciklama } from '../lib/gorseller';
+import { getLangFromPathname, t, type Lang } from '../i18n';
 
 interface Props {
   cover?: string | null;
@@ -21,16 +14,10 @@ interface Props {
   placeholderLabel?: string;
   /** false ise ve hiç görsel yoksa hiçbir şey basılmaz (yer tutucu kutu da yok). */
   renderEmpty?: boolean;
-  /**
-   * true: sarmalayıcı `flex h-full flex-col` olur, ana görsel `imgClass`
-   * içinde verilen `flex-1` ile kalan tüm alanı kaplar (küçük resim şeridi
-   * varsa altına oturur) — grid hücresi gibi yüksekliği dıştan belirlenen
-   * yerler için (haber/faaliyet kartları). false: sade blok akışı, `imgClass`
-   * kendi boyutunu kendi belirler (ör. sabit `aspect-[16/9]`).
-   */
   stretch?: boolean;
   class?: string;
   imgClass?: string;
+  lang?: Lang;
 }
 const {
   cover,
@@ -41,9 +28,11 @@ const {
   stretch = false,
   class: className = '',
   imgClass = 'h-full w-full object-cover',
+  lang: propLang,
 } = Astro.props;
 
-// Kapak + galeri görsellerini çözüp tekilleştir; kapak her zaman ilk sırada.
+const lang: Lang = propLang ?? getLangFromPathname(Astro.url.pathname);
+
 const seen = new Set<string>();
 const tum: string[] = [];
 for (const raw of [cover, ...gallery]) {
@@ -54,8 +43,10 @@ for (const raw of [cover, ...gallery]) {
   }
 }
 const ana = tum[0] ?? null;
-// Her görselin alt metni galerideki açıklamasından gelir; yoksa içeriğin başlığı kullanılır.
-const liste = tum.map((src, i) => ({ src, aciklama: gorselAciklama(src, tum.length > 1 ? `${alt} (${i + 1}/${tum.length})` : alt) }));
+const liste = tum.map((src, i) => ({
+  src,
+  aciklama: gorselAciklama(src, tum.length > 1 ? `${alt} (${i + 1}/${tum.length})` : alt, lang),
+}));
 const digerleri = tum.slice(1);
 ---
 
@@ -64,7 +55,7 @@ const digerleri = tum.slice(1);
     <div class:list={['medya-galeri min-w-0 max-w-full', stretch && 'flex h-full flex-col', className]} data-lightbox-grup data-lightbox-liste={JSON.stringify(liste)}>
       <img src={ana} alt={liste[0].aciklama} loading="lazy" decoding="async" class={imgClass} data-ana-gorsel data-lightbox />
       {digerleri.length > 0 && (
-        <div class="mt-2 flex gap-1.5 overflow-x-auto pb-0.5" role="group" aria-label="Diğer görseller">
+        <div class="mt-2 flex gap-1.5 overflow-x-auto pb-0.5" role="group" aria-label={t('teamsPage.otherPhotosAria', lang)}>
           {tum.map((src, i) => (
             <button
               type="button"
@@ -75,7 +66,7 @@ const digerleri = tum.slice(1);
               data-kucuk-resim
               data-src={src}
               data-aciklama={liste[i].aciklama}
-              aria-label={`${i + 1}. görseli göster`}
+              aria-label={t('teamsPage.showPhotoAria', lang, { n: i + 1 })}
               aria-pressed={i === 0}
             >
               <img src={src} alt="" loading="lazy" decoding="async" class="h-full w-full object-cover" />
@@ -98,8 +89,6 @@ const digerleri = tum.slice(1);
 }
 
 <script>
-  // Tek script tüm sayfadaki galerileri yönetir (event delegation) — kaç
-  // tane .medya-galeri olursa olsun ekstra kod çalışmaz.
   document.addEventListener('click', (e) => {
     const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-kucuk-resim]');
     if (!btn) return;

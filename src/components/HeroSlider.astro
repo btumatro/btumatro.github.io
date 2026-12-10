@@ -1,32 +1,43 @@
 ---
 /**
  * Ana sayfa fotoğraf carousel'i.
- *
- * Slaytlar `src/data/home.json` → `hero.slides` listesinden gelir (panelde "Ana sayfa
- * slaytları"). Görseller üst üste durur, sırayla yumuşak geçişle değişir; alttaki
- * açıklama ve noktalar etkin slayta göre güncellenir. Otomatik geçiş 6 saniyede bir
- * ilerler, fareyle üzerine gelince ya da odaklanınca durur, "hareketi azalt" tercihinde
- * hiç başlamaz. Tek slayt varsa düğmeler gösterilmez.
  */
 import { gorselAciklama } from '../lib/gorseller';
 import { media, url } from '../lib/utils';
+import { getLangFromPathname, pickText, t, type Lang } from '../i18n';
 
-interface Slayt { image: string; caption?: string; alt?: string }
-interface Props { slides: Slayt[] }
-const slides = Astro.props.slides.filter((s) => media(s.image));
+interface Slayt {
+  image: string;
+  caption?: string;
+  caption_en?: string;
+  alt?: string;
+  alt_en?: string;
+}
+interface Props {
+  slides: Slayt[];
+  lang?: Lang;
+}
+const lang: Lang = Astro.props.lang ?? getLangFromPathname(Astro.url.pathname);
+const slides = Astro.props.slides
+  .filter((s) => media(s.image))
+  .map((s) => ({
+    ...s,
+    resolvedCaption: pickText(s.caption, s.caption_en, lang),
+    resolvedAlt: pickText(s.alt, s.alt_en, lang) || pickText(s.caption, s.caption_en, lang) || gorselAciklama(s.image, 'MATRO', lang),
+  }));
 const coklu = slides.length > 1;
 ---
 
 {
   slides.length > 0 && (
-    <figure class="hero-slider" data-slider aria-roledescription="carousel" aria-label="Topluluktan kareler">
+    <figure class="hero-slider" data-slider aria-roledescription="carousel" aria-label={t('home.sliderAria', lang)}>
       <div class="hero-slides">
         {slides.map((s, i) => (
           <img
             src={media(s.image)!}
-            alt={s.alt || s.caption || gorselAciklama(s.image, 'MATRO')}
+            alt={s.resolvedAlt}
             class:list={['hero-slide', i === 0 && 'is-active']}
-            data-caption={s.caption ?? ''}
+            data-caption={s.resolvedCaption}
             aria-hidden={i === 0 ? undefined : 'true'}
             loading={i === 0 ? 'eager' : 'lazy'}
             fetchpriority={i === 0 ? 'high' : undefined}
@@ -37,26 +48,26 @@ const coklu = slides.length > 1;
         ))}
         {coklu && (
           <div class="hero-controls">
-            <button type="button" class="hero-arrow" data-onceki aria-label="Önceki fotoğraf">
+            <button type="button" class="hero-arrow" data-onceki aria-label={t('home.sliderPrevAria', lang)}>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
             </button>
-            <button type="button" class="hero-arrow" data-sonraki aria-label="Sonraki fotoğraf">
+            <button type="button" class="hero-arrow" data-sonraki aria-label={t('home.sliderNextAria', lang)}>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
             </button>
           </div>
         )}
       </div>
       <figcaption>
-        <span data-aciklama aria-live="polite">{slides[0].caption}</span>
+        <span data-aciklama aria-live="polite">{slides[0].resolvedCaption}</span>
         <span class="hero-caption-right">
           {coklu && (
-            <span class="hero-dots" role="group" aria-label="Fotoğraf seç">
+            <span class="hero-dots" role="group" aria-label={t('home.sliderDotsAria', lang)}>
               {slides.map((_, i) => (
-                <button type="button" data-nokta={i} aria-label={`${i + 1}. fotoğraf`} aria-current={i === 0 ? 'true' : undefined} />
+                <button type="button" data-nokta={i} aria-label={t('home.sliderDotItemAria', lang, { n: i + 1 })} aria-current={i === 0 ? 'true' : undefined} />
               ))}
             </span>
           )}
-          <a href={url('/galeri')}>Fotoğraf arşivi <span aria-hidden="true">↗</span></a>
+          <a href={url('/galeri', lang)}>{t('home.photoArchiveLink', lang)} <span aria-hidden="true">↗</span></a>
         </span>
       </figcaption>
     </figure>
@@ -104,7 +115,6 @@ const coklu = slides.length > 1;
       });
       noktalar.forEach((n, k) => (k === etkin ? n.setAttribute('aria-current', 'true') : n.removeAttribute('aria-current')));
       if (aciklama) aciklama.textContent = slaytlar[etkin].dataset.caption ?? '';
-      // Sıradaki görseli önceden yükle ki geçişte boş kare görünmesin.
       const sonraki = slaytlar[(etkin + 1) % slaytlar.length];
       if (sonraki.loading === 'lazy') sonraki.loading = 'eager';
     }
@@ -121,7 +131,6 @@ const coklu = slides.length > 1;
     kok.addEventListener('focusout', baslat);
     document.addEventListener('visibilitychange', () => (document.hidden ? durdur() : baslat()));
 
-    // Dokunmatik ekranda kaydırarak geçiş.
     let baslangicX = 0;
     kok.addEventListener('touchstart', (e) => { baslangicX = e.touches[0].clientX; }, { passive: true });
     kok.addEventListener('touchend', (e) => {

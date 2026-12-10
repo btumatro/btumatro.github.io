@@ -1,14 +1,28 @@
 ---
 import Logo from './Logo.astro';
-import { url, NAV } from '../lib/utils';
+import { url, getNav, type NavItem } from '../lib/utils';
+import { getLangFromPathname, t, toLocalePath, type Lang } from '../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const lang: Lang = Astro.props.lang ?? getLangFromPathname(Astro.url.pathname);
+const navItems = getNav(lang);
 
 const current = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const isActive = (href: string) => {
-  const target = url(href).replace(/\/+$/, '');
+  const target = url(href).replace(/\/+$/, '') || '/';
+  if (target === '/' || target === '/en') return current === target;
   return current === target || current.startsWith(`${target}/`);
 };
-const groupActive = (item: (typeof NAV)[number]) =>
+const groupActive = (item: NavItem) =>
   isActive(item.href) || (item.children ?? []).some((c) => isActive(c.href));
+
+const trHref = url(toLocalePath(Astro.url.pathname, 'tr'));
+const enHref = url(toLocalePath(Astro.url.pathname, 'en'));
+const homeHref = url(toLocalePath('/', lang));
+const joinHref = url(toLocalePath('/bize-katilin', lang));
 ---
 
 <header
@@ -16,13 +30,13 @@ const groupActive = (item: (typeof NAV)[number]) =>
   class="fixed inset-x-0 top-0 z-50 bg-ink-950 border-b border-white/10 transition-[background-color,backdrop-filter,border-color] duration-300"
 >
   <div class="container-matro flex h-[4.5rem] items-center justify-between gap-4">
-    <a href={url('/')} class="shrink-0" aria-label="MATRO ana sayfa">
-      <Logo />
+    <a href={homeHref} class="shrink-0" aria-label={t('site.homeAria', lang)}>
+      <Logo lang={lang} />
     </a>
 
-    <nav class="hidden items-center gap-0.5 lg:flex" aria-label="Ana menü">
+    <nav class="hidden items-center gap-0.5 lg:flex" aria-label={t('site.mainMenuAria', lang)}>
       {
-        NAV.map((item) =>
+        navItems.map((item) =>
           item.children ? (
             <div class="nav-group relative">
               <button
@@ -101,42 +115,75 @@ const groupActive = (item: (typeof NAV)[number]) =>
     </nav>
 
     <div class="flex items-center gap-2">
-      <div class="relative">
-      <button
-        type="button"
-        data-radyo-ac
-        class="radyo-dugme inline-flex h-10 items-center gap-2 rounded-lg border border-white/12 px-3 text-[0.8rem] font-semibold text-mist-100 transition-colors hover:border-volt-400/50 hover:text-volt-300"
-        aria-controls="radyo"
-        title="MATRO Radyo: topluluk şarkıları ve podcast"
+      <div
+        class="inline-flex h-10 items-center rounded-lg border border-white/12 px-1.5 font-mono text-[0.72rem] font-semibold"
+        role="group"
+        aria-label={t('site.langSwitchAria', lang)}
       >
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4 10h16v10H4zM7 10l10-5" /><circle cx="9" cy="15" r="2" /><path d="M14 14h3M14 17h3" />
-        </svg>
-        <span class="hidden sm:inline">Radyo</span>
-        <span class="radyo-nokta" aria-hidden="true"></span>
-      </button>
-      <div id="radyo-ipucu" class="radyo-ipucu" hidden role="dialog" aria-label="MATRO Radyo">
-        <p class="radyo-ipucu-baslik">MATRO Radyo</p>
-        <p class="radyo-ipucu-metin">Radyomuzu dinlediniz mi? Topluluk şarkılarımız ve podcastimiz burada.</p>
-        <div class="radyo-ipucu-dugmeler">
-          <button type="button" data-radyo-ipucu-dinle class="radyo-ipucu-dinle">Dinle</button>
-          <button type="button" data-radyo-ipucu-kapat class="radyo-ipucu-kapat">Sonra</button>
+        <a
+          href={trHref}
+          hreflang="tr"
+          aria-current={lang === 'tr' ? 'true' : undefined}
+          class:list={[
+            'rounded px-1.5 py-1 transition-colors',
+            lang === 'tr' ? 'bg-volt-400/15 text-volt-300' : 'text-mist-500 hover:text-mist-100',
+          ]}
+        >
+          TR
+        </a>
+        <span class="text-white/20 select-none" aria-hidden="true">|</span>
+        <a
+          href={enHref}
+          hreflang="en"
+          aria-current={lang === 'en' ? 'true' : undefined}
+          class:list={[
+            'rounded px-1.5 py-1 transition-colors',
+            lang === 'en' ? 'bg-volt-400/15 text-volt-300' : 'text-mist-500 hover:text-mist-100',
+          ]}
+        >
+          EN
+        </a>
+      </div>
+
+      <div class="relative">
+        <button
+          type="button"
+          data-radyo-ac
+          class="radyo-dugme inline-flex h-10 items-center gap-2 rounded-lg border border-white/12 px-3 text-[0.8rem] font-semibold text-mist-100 transition-colors hover:border-volt-400/50 hover:text-volt-300"
+          aria-controls="radyo"
+          title={t('radio.buttonTitle', lang)}
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 10h16v10H4zM7 10l10-5" /><circle cx="9" cy="15" r="2" /><path d="M14 14h3M14 17h3" />
+          </svg>
+          <span class="hidden sm:inline">{t('radio.buttonLabel', lang)}</span>
+          <span class="radyo-nokta" aria-hidden="true"></span>
+        </button>
+        <div id="radyo-ipucu" class="radyo-ipucu" hidden role="dialog" aria-label={t('radio.tipTitle', lang)}>
+          <p class="radyo-ipucu-baslik">{t('radio.tipTitle', lang)}</p>
+          <p class="radyo-ipucu-metin">{t('radio.tipText', lang)}</p>
+          <div class="radyo-ipucu-dugmeler">
+            <button type="button" data-radyo-ipucu-dinle class="radyo-ipucu-dinle">{t('radio.listen', lang)}</button>
+            <button type="button" data-radyo-ipucu-kapat class="radyo-ipucu-kapat">{t('radio.later', lang)}</button>
+          </div>
+          <button type="button" data-radyo-ipucu-bir-daha class="radyo-ipucu-bir-daha">{t('radio.neverShow', lang)}</button>
         </div>
-        <button type="button" data-radyo-ipucu-bir-daha class="radyo-ipucu-bir-daha">Bir daha gösterme</button>
       </div>
-      </div>
+
       <a
-        href={url('/bize-katilin')}
+        href={joinHref}
         class="hidden rounded-sm bg-volt-400 px-4 py-2 text-[0.85rem] font-semibold text-ink-950 transition-transform hover:scale-[1.03] sm:inline-block"
       >
-        Bize Katılın
+        {t('nav.join', lang)}
       </a>
 
       <button
         type="button"
         id="nav-toggle"
         class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/12 text-mist-100 lg:hidden"
-        aria-label="Menüyü aç"
+        aria-label={t('site.openMenu', lang)}
+        data-open-label={t('site.openMenu', lang)}
+        data-close-label={t('site.closeMenu', lang)}
         aria-expanded="false"
         aria-controls="mobile-nav"
       >
@@ -149,9 +196,44 @@ const groupActive = (item: (typeof NAV)[number]) =>
   </div>
 
   <div id="mobile-nav" class="hidden border-t border-white/10 bg-ink-950/97 backdrop-blur-xl lg:hidden">
-    <nav class="container-matro flex max-h-[calc(100svh-4.5rem)] flex-col gap-1 overflow-y-auto py-4" aria-label="Mobil menü">
+    <nav class="container-matro flex max-h-[calc(100svh-4.5rem)] flex-col gap-1 overflow-y-auto py-4" aria-label={t('site.mobileMenuAria', lang)}>
+      <div
+        class="mb-2 flex items-center justify-between rounded-lg border border-white/10 bg-white/[0.02] px-3 py-2"
+        role="group"
+        aria-label={t('site.langSwitchAria', lang)}
+      >
+        <span class="font-mono text-[0.65rem] tracking-[0.18em] text-mist-500 uppercase">
+          {t('site.langSwitchAria', lang)}
+        </span>
+        <div class="inline-flex items-center gap-1 font-mono text-xs font-semibold">
+          <a
+            href={trHref}
+            hreflang="tr"
+            aria-current={lang === 'tr' ? 'true' : undefined}
+            class:list={[
+              'rounded px-2.5 py-1 transition-colors',
+              lang === 'tr' ? 'bg-volt-400/15 text-volt-300' : 'text-mist-500 hover:text-mist-100',
+            ]}
+          >
+            TR
+          </a>
+          <span class="text-white/20 select-none" aria-hidden="true">|</span>
+          <a
+            href={enHref}
+            hreflang="en"
+            aria-current={lang === 'en' ? 'true' : undefined}
+            class:list={[
+              'rounded px-2.5 py-1 transition-colors',
+              lang === 'en' ? 'bg-volt-400/15 text-volt-300' : 'text-mist-500 hover:text-mist-100',
+            ]}
+          >
+            EN
+          </a>
+        </div>
+      </div>
+
       {
-        NAV.map((item) =>
+        navItems.map((item) =>
           item.children ? (
             <div class="py-1">
               <span class="block px-3 py-2 font-mono text-[0.62rem] tracking-[0.18em] text-mist-500 uppercase">
@@ -185,10 +267,10 @@ const groupActive = (item: (typeof NAV)[number]) =>
         )
       }
       <a
-        href={url('/bize-katilin')}
+        href={joinHref}
         class="mt-2 rounded-lg bg-volt-400 px-3 py-3 text-center text-[0.95rem] font-semibold text-ink-950"
       >
-        Bize Katılın
+        {t('nav.join', lang)}
       </a>
     </nav>
   </div>
@@ -231,13 +313,14 @@ const groupActive = (item: (typeof NAV)[number]) =>
   const header = document.getElementById('site-header');
   const toggle = document.getElementById('nav-toggle');
   const panel = document.getElementById('mobile-nav');
+  const openLabel = toggle?.dataset.openLabel ?? 'Menüyü aç';
+  const closeLabel = toggle?.dataset.closeLabel ?? 'Menüyü kapat';
 
   const onScroll = () => {
     if (!header) return;
     const scrolled = window.scrollY > 12;
     header.classList.toggle('bg-ink-950/85', scrolled);
     header.classList.toggle('backdrop-blur-xl', scrolled);
-
   };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -246,7 +329,7 @@ const groupActive = (item: (typeof NAV)[number]) =>
     if (!panel) return;
     const closed = panel.classList.toggle('hidden');
     toggle.setAttribute('aria-expanded', String(!closed));
-    toggle.setAttribute('aria-label', closed ? 'Menüyü aç' : 'Menüyü kapat');
+    toggle.setAttribute('aria-label', closed ? openLabel : closeLabel);
     toggle.querySelector('.nav-open-icon')?.classList.toggle('hidden', !closed);
     toggle.querySelector('.nav-close-icon')?.classList.toggle('hidden', closed);
   });
@@ -274,7 +357,7 @@ const groupActive = (item: (typeof NAV)[number]) =>
     if (panel && !panel.classList.contains('hidden')) {
       panel.classList.add('hidden');
       toggle?.setAttribute('aria-expanded', 'false');
-      toggle?.setAttribute('aria-label', 'Menüyü aç');
+      toggle?.setAttribute('aria-label', openLabel);
       toggle?.querySelector('.nav-open-icon')?.classList.remove('hidden');
       toggle?.querySelector('.nav-close-icon')?.classList.add('hidden');
       toggle?.focus();

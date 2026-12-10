@@ -2,7 +2,7 @@ import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
 /**
- * Takımlarımız — her takım src/content/teams/ altında bir .md dosyasıdır.
+ * Takımlarımız - her takım src/content/teams/ altında bir .md dosyasıdır.
  */
 const teams = defineCollection({
   loader: glob({ base: './src/content/teams', pattern: '**/*.md' }),
@@ -46,11 +46,32 @@ const teams = defineCollection({
     focus: z.array(z.string()).default([]),
     achievements: z.array(z.string()).default([]),
     summary: z.string().default(''),
+    en: z
+      .object({
+        title: z.string().default(''),
+        subtitle: z.string().default(''),
+        badge: z.string().default(''),
+        summary: z.string().default(''),
+        body: z.string().default(''),
+        focus: z.array(z.string()).default([]),
+        achievements: z.array(z.string()).default([]),
+        altTakimlar: z
+          .array(
+            z.object({
+              ad: z.string(),
+              ust: z.string().default(''),
+              aciklama: z.string().default(''),
+              basarilar: z.array(z.string()).default([]),
+            }),
+          )
+          .default([]),
+      })
+      .optional(),
   }),
 });
 
 /**
- * Faaliyetlerimiz — eğitimler, teknik geziler, etkinlikler, sosyal sorumluluk.
+ * Faaliyetlerimiz - eğitimler, teknik geziler, etkinlikler, sosyal sorumluluk.
  */
 const activities = defineCollection({
   loader: glob({ base: './src/content/activities', pattern: '**/*.md' }),
@@ -68,6 +89,15 @@ const activities = defineCollection({
       .array(z.object({ label: z.string(), value: z.string() }))
       .default([]),
     summary: z.string().default(''),
+    en: z
+      .object({
+        title: z.string().default(''),
+        type: z.string().default(''),
+        summary: z.string().default(''),
+        body: z.string().default(''),
+        stats: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
+      })
+      .optional(),
   }),
 });
 
@@ -99,6 +129,15 @@ const haberler = defineCollection({
     /** İlgili takımların dosya adları (ör. su-alti-roketi). Haberde takım sayfalarına bağlantı verir. */
     teams: z.array(z.string()).default([]),
     summary: z.string().default(''),
+    en: z
+      .object({
+        title: z.string().default(''),
+        summary: z.string().default(''),
+        body: z.string().default(''),
+        linkLabel: z.string().default(''),
+        links: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
+      })
+      .optional(),
   }),
 });
 

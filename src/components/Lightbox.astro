@@ -1,29 +1,27 @@
 ---
 /**
  * Tam ekrana yakın görsel önizleme (lightbox). BaseLayout'a bir kez eklenir.
- *
- * Kullanım: tıklanabilir görsele `data-lightbox` verilir. Görsel bir
- * `[data-lightbox-grup]` içindeyse önizlemede o gruptaki görünür görseller arasında
- * oklarla gezilir. Grubun `data-lightbox-liste` özniteliği (JSON dizi) varsa liste
- * oradan alınır; MediaGaleri kapak+galeri listesini bu yolla verir. Açıklama,
- * görselin `data-lightbox-aciklama` özniteliğinden, yoksa `alt` metninden gelir.
- *
- * Klavye: sol/sağ ok ile geçiş, Esc ile kapatma. Dokunmatikte yana kaydırma.
  */
+import { getLangFromPathname, t, type Lang } from '../i18n';
+
+interface Props {
+  lang?: Lang;
+}
+const lang: Lang = Astro.props.lang ?? getLangFromPathname(Astro.url.pathname);
 ---
 
-<dialog id="lightbox" class="lightbox" aria-label="Görsel önizleme">
+<dialog id="lightbox" class="lightbox" aria-label={t('lightbox.dialogAria', lang)}>
   <div class="lb-cerceve">
     <img id="lb-gorsel" alt="" />
     <p class="lb-alt"><span id="lb-aciklama"></span><span id="lb-sayac" class="lb-sayac"></span></p>
   </div>
-  <button type="button" class="lb-dugme lb-kapat" data-lb-kapat aria-label="Kapat">
+  <button type="button" class="lb-dugme lb-kapat" data-lb-kapat aria-label={t('lightbox.closeAria', lang)}>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
   </button>
-  <button type="button" class="lb-dugme lb-onceki" data-lb-onceki aria-label="Önceki görsel">
+  <button type="button" class="lb-dugme lb-onceki" data-lb-onceki aria-label={t('lightbox.prevAria', lang)}>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
   </button>
-  <button type="button" class="lb-dugme lb-sonraki" data-lb-sonraki aria-label="Sonraki görsel">
+  <button type="button" class="lb-dugme lb-sonraki" data-lb-sonraki aria-label={t('lightbox.nextAria', lang)}>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
   </button>
 </dialog>
@@ -67,7 +65,6 @@
     gorsel.alt = o.aciklama;
     if (aciklamaEl) aciklamaEl.textContent = o.aciklama;
     if (sayac) sayac.textContent = `${etkin + 1} / ${liste.length}`;
-    // Komşu görselleri önceden yükle.
     [etkin + 1, etkin - 1].forEach((k) => { const n = liste[(k + liste.length) % liste.length]; if (n) new Image().src = n.src; });
   }
 
@@ -76,7 +73,6 @@
     const buSrc = img.currentSrc || img.src;
     if (grup?.dataset.lightboxListe) {
       try {
-        // Liste ya yol dizisi ya da {src, aciklama} nesneleri olabilir.
         const ham = JSON.parse(grup.dataset.lightboxListe) as (string | { src: string; aciklama?: string })[];
         const l = ham.map((x) => (typeof x === 'string' ? { src: x, aciklama: img.alt } : { src: x.src, aciklama: x.aciklama ?? img.alt }))
           .map((o) => ({ src: new URL(o.src, location.href).href, aciklama: o.aciklama }));
@@ -85,7 +81,6 @@
       } catch { /* liste bozuksa aşağıdaki yola düş */ }
     }
     const kapsam = grup ?? document;
-    // Filtreyle gizlenmiş (görünmeyen) görseller atlanır.
     const imgs = Array.from(kapsam.querySelectorAll<HTMLImageElement>('img[data-lightbox]')).filter((x) => x.offsetParent !== null || x === img);
     const l = imgs.map((x) => ({ src: x.currentSrc || x.src, aciklama: x.dataset.lightboxAciklama || x.alt }));
     return { liste: l, baslangic: Math.max(0, imgs.indexOf(img)) };
@@ -105,7 +100,6 @@
   dlg?.querySelector('[data-lb-kapat]')?.addEventListener('click', () => dlg.close());
   dlg?.querySelector('[data-lb-onceki]')?.addEventListener('click', () => goster(etkin - 1));
   dlg?.querySelector('[data-lb-sonraki]')?.addEventListener('click', () => goster(etkin + 1));
-  // Görselin dışındaki boş alana tıklanınca kapanır.
   dlg?.addEventListener('click', (e) => { if (e.target === dlg || (e.target as HTMLElement).classList.contains('lb-cerceve')) dlg.close(); });
   dlg?.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight') goster(etkin + 1);

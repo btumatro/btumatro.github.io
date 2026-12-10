@@ -1,25 +1,43 @@
 ---
 /**
  * Açık başvuru formlarının butonları.
- *
- * Formlar `src/data/join.json` → `applications` alanından okunur; panelden
- * eklenen her form otomatik olarak buraya da yansır. Form listesi boşsa
- * bileşen hiçbir şey basmaz, sayfa düzeni bozulmaz.
- *
- *   variant="satir"  → yan yana butonlar (sayfa altı çağrıları için)
- *   variant="kart"   → açıklamalı kartlar (Bize Katılın sayfası için)
  */
 import join from '../data/join.json';
+import { getLangFromPathname, pickText, t, type Lang } from '../i18n';
 
 interface Props {
   variant?: 'satir' | 'kart';
   class?: string;
   align?: 'left' | 'center';
+  lang?: Lang;
 }
-const { variant = 'satir', class: className = '', align = 'left' } = Astro.props;
+const { variant = 'satir', class: className = '', align = 'left', lang: propLang } = Astro.props;
+const lang: Lang = propLang ?? getLangFromPathname(Astro.url.pathname);
 
-const applications = (join.applications ?? []).filter((a) => a.url?.trim());
-const period = join.applicationPeriod?.trim();
+type ApplicationItem = {
+  anchor: string;
+  title: string;
+  title_en?: string;
+  description?: string;
+  description_en?: string;
+  url: string;
+  buttonLabel?: string;
+  buttonLabel_en?: string;
+};
+const joinData = join as typeof join & {
+  applicationPeriod_en?: string;
+  applications?: ApplicationItem[];
+};
+
+const applications = (joinData.applications ?? [])
+  .filter((a) => a.url?.trim())
+  .map((a) => ({
+    ...a,
+    displayTitle: pickText(a.title, a.title_en, lang),
+    displayDesc: pickText(a.description, a.description_en, lang),
+    displayBtn: pickText(a.buttonLabel, a.buttonLabel_en, lang),
+  }));
+const period = pickText(joinData.applicationPeriod, joinData.applicationPeriod_en, lang)?.trim();
 ---
 
 {
@@ -27,8 +45,6 @@ const period = join.applicationPeriod?.trim();
     (variant === 'kart' ? (
       <div class:list={['grid gap-4 md:grid-cols-3', className]}>
         {applications.map((a, i) => {
-          // İlk kart (topluluk kaydı) herkes için zorunlu adım; diğer iki başvurudan
-          // ayrışsın diye koyu mavi zeminle öne çıkarılır ve sonraki adımlara yönlendirir.
           const ilk = i === 0;
           const sonraki = applications.slice(1);
           return (
@@ -38,10 +54,10 @@ const period = join.applicationPeriod?.trim();
               data-delay={i * 60}
             >
               <span class="font-mono text-[0.62rem] tracking-[0.2em] text-mist-500 uppercase">
-                {String(i + 1).padStart(2, '0')} {ilk ? '· Herkes için ilk adım' : '· Kayıttan sonra, isteğe bağlı'}
+                {String(i + 1).padStart(2, '0')} {ilk ? t('joinPage.firstStepBadge', lang) : t('joinPage.optionalStepBadge', lang)}
               </span>
-              <h3 class="mt-2 text-base font-bold text-mist-100">{a.title}</h3>
-              <p class="mt-2 flex-1 text-sm leading-relaxed text-mist-500">{a.description}</p>
+              <h3 class="mt-2 text-base font-bold text-mist-100">{a.displayTitle}</h3>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-mist-500">{a.displayDesc}</p>
               <a
                 href={a.url}
                 target="_blank"
@@ -53,15 +69,15 @@ const period = join.applicationPeriod?.trim();
                     : 'border border-white/15 text-mist-100 hover:border-volt-400/50 hover:text-volt-300',
                 ]}
               >
-                {a.buttonLabel}
+                {a.displayBtn}
               </a>
               {ilk && sonraki.length > 0 && (
                 <p class="mt-4 text-xs leading-relaxed text-mist-500">
-                  Kaydını yaptın mı? Sırada:{' '}
+                  {t('joinPage.registeredNextLabel', lang)}{' '}
                   {sonraki.map((s, j) => (
                     <>
-                      {j > 0 && ' veya '}
-                      <a href={`#${s.anchor}`} class="text-volt-300 underline-offset-2 hover:underline">{s.title}</a>
+                      {j > 0 && t('joinPage.orConnector', lang)}
+                      <a href={`#${s.anchor}`} class="text-volt-300 underline-offset-2 hover:underline">{s.displayTitle}</a>
                     </>
                   ))}
                 </p>
@@ -96,7 +112,7 @@ const period = join.applicationPeriod?.trim();
               rel="noopener noreferrer"
               class="rounded-xl border border-white/15 px-4 py-2.5 text-sm font-semibold text-mist-100 transition-colors hover:border-volt-400/50 hover:text-volt-300"
             >
-              {a.title}
+              {a.displayTitle}
             </a>
           ))}
         </div>
