@@ -177,3 +177,4 @@ ASHİNA, başarının yalnızca bugünkü projelerle değil, oluşturulan mühen
 - **Sosyal sorumluluk:** Nilüfer Anadolu İmam Hatip Lisesi gibi okullara teknik mentorluk verilir. Bursa başta olmak üzere üniversite ve lise takımlarıyla bilgi paylaşılır.
 
 > "Bilgi paylaşıldıkça çoğalır; hedefimiz sadece proje üreten bir takım değil, geleceğin mühendislik dünyasına yön veren bir takım olmaktır."
+

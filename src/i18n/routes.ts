@@ -139,3 +139,4 @@ export function getAlternateLinks(pathname: string, siteOrigin = 'https://btumat
     xDefault: trUrl,
   };
 }
+

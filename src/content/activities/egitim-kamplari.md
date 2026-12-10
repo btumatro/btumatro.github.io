@@ -142,3 +142,4 @@ Kampın hedefi, üyelerin proje süreçlerine hazır hâle gelmesi ve ileri sevi
 - **Model uçak ve model roket eğitimleri**
 - **Lise öğrencilerine Arduino eğitimi:** Uluslararası Murat Hüdavendigar Lisesi öğrencilerine giriş seviyesinde devre ve algoritma eğitimi verdik, ardından öğrencileri atölyemizde ağırladık.
 - **BEBKA TEKNOFEST eğitmenliği**
+

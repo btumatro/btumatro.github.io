@@ -142,3 +142,4 @@ const haberler = defineCollection({
 });
 
 export const collections = { teams, activities, haberler };
+

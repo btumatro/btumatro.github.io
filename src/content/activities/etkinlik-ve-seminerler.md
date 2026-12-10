@@ -90,3 +90,4 @@ Alanında çalışan mühendislerle yürüttüğümüz "Mühendis Olmak" serisi:
 - Model Uçak ve Model Roket Eğitimleri
 - ROBTÜ Robot Yarışmaları
 - Milli Teknoloji Semineri
+

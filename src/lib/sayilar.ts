@@ -97,3 +97,4 @@ export function sayaclar(anahtarlar: string[], lang: Lang = 'tr') {
       };
     });
 }
+

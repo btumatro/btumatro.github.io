@@ -63,3 +63,4 @@ en:
 ## Başarı
 
 2024 TEKNOFEST Kablosuz Haberleşme Yarışması'nda karıştırma etkisi altındaki frekanslardan dinamiği yöneterek kaçmayı başaran takım, veriyi eksiksiz ileterek 400'ü aşkın başvuru arasından finale kalan 16 takım içinde **Türkiye 6.sı** oldu.
+

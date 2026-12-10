@@ -248,3 +248,4 @@ export function takimSirala<T extends { data: { category: string; order: number 
   };
   return k(a.data.category) - k(b.data.category) || a.data.order - b.data.order;
 }
+

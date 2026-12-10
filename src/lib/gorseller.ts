@@ -34,3 +34,4 @@ export function gorselAciklama(yol?: string | null, yedek = '', lang: Lang = 'tr
   }
   return aciklamalarTr.get(key) ?? yedek;
 }
+

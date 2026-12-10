@@ -28,3 +28,4 @@ Teknolojiye erişimi kısıtlı okullardaki öğrencilerin robotik ve mühendisl
 ## Sağlanan destek
 
 Proje kapsamında **75.000 TL'yi aşan** değerde eğitim ve malzeme desteği verilmiştir.
+

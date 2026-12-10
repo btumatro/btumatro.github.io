@@ -69,3 +69,4 @@ Topluluğumuz kuruluşundan bu yana savunma, havacılık ve makine sektörünün
 ## Fuardan çıkan başarı
 
 **Future Flight Design (FFD'13)** yarışmasında **LAGARİ** adlı insansız hava aracımızla **Dünya 2.si** olduk.
+

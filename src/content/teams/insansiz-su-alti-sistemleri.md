@@ -112,3 +112,4 @@ Takım, **Singapur SAUVC (Singapore AUV Challenge) 2022**'de dünya finalisti ol
 ## Yerli çözümler
 
 Aracın otonom kontrol kartı, batarya sistemi ve kontrol yazılımı takım tarafından geliştirilmektedir.
+

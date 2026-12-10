@@ -204,3 +204,4 @@ En fazla 15 kişilik kadro üç alt ekipte çalışır:
 - **Yazılım:** Otonom sürüş algoritmaları, görüntü işleme tabanlı hedefleme, engel tespiti ve seyrüsefer
 - **Elektronik:** Batarya ve güç dağıtımı, motor sürücülerinin kontrolü, sensör ve haberleşme sistemleri
 - **Mekanik:** Şasi tasarımı ve üretimi, süspansiyon sistemi, sızdırmazlık çözümleri
+

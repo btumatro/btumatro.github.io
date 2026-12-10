@@ -94,3 +94,4 @@ en:
 - Gövde tasarımı ve kompozit üretim
 
 Aylar süren emeğimizin sonunda ortaya çıkan LODOS ile ülkemizin Mavi Vatan stratejisine ve Milli Teknoloji Hamlesi'ne katkı sağlamaktan onur duyuyoruz.
+

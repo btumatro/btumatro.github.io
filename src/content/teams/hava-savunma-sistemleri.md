@@ -77,3 +77,4 @@ Hava savunma sistemlerinde tespit, teşhis, takip ve bertaraf zincirinin her hal
 ## Başarı
 
 Takım, **TEKNOFEST 2025 ASELSAN Hava Savunma Sistemleri Yarışması**'nda rapor değerlendirmesinde **Türkiye 3.sü** olmuştur. Bu başarı **GÖKSAV (ASHİNA-H)** adıyla kayda geçmiştir.
+

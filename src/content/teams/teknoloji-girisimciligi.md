@@ -93,3 +93,4 @@ Girişimcilik ve İnovasyon grubu, topluluk bünyesinde ortaya çıkan teknoloji
 - **GDG Yapay Zekâ Hackathonu:** Türkiye 1.si
 - **NASA Space Apps Challenge:** Bölge 1.si
 - **TEB İcat Çıkart Yarışması:** Türkiye 3.sü
+

@@ -42,3 +42,4 @@ ASHİNA İNOVASYON, tarım sektörünün gerçek saha ihtiyaçlarına yönelik y
 ## Faaliyet alanı
 
 Takım, **Araştırma Proje Yarışması Tarım Kategorisi** kapsamında çalışmalarını sürdürmektedir. Literatür taraması, saha analizi ve prototipleme aşamalarını birlikte yürüten yapısıyla, akademik araştırma ile uygulamalı mühendisliği bir araya getiriyor.
+

@@ -934,3 +934,4 @@ content:
             options:
               values: [Instagram, LinkedIn, YouTube, Facebook, X, GitHub]
           - { name: url, label: Bağlantı, type: string }
+

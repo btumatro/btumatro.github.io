@@ -111,3 +111,4 @@ HAVELSAN yürütücülüğündeki TEKNOFEST Sürü İHA Yarışması'nda takıml
 - **Yazılım:** Otonom uçuş, görüntü işleme, haberleşme
 
 Ekip İHA'ları yarışma alanında monte edip birden fazla araçla saha hazırlığı yaptı.
+

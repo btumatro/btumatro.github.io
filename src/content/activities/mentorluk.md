@@ -49,3 +49,4 @@ MATRO üyeleri, ortaokul ve lise düzeyindeki öğrencilere teknoloji mentörlü
 - **Tekirdağ Veliköy OSB Mesleki ve Teknik Anadolu Lisesi**: Özdemir Bayraktar TEKNOFEST Atölyesi ziyareti
 - **Tugay Ciner İlköğretim Okulu**: öğrencilerin erken yaşta teknoloji ve mühendislikle tanıştığı atölye gezisi
 - **Armutlu Avukat Necati Toker İlkokulu**: Yerli Malı Haftası kapsamında milli teknoloji hamlesini ve otonom araçlarımızı tanıttığımız program
+

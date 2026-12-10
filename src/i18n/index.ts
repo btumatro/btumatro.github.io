@@ -75,3 +75,4 @@ export function dateFormatter(lang: Lang): Intl.DateTimeFormat {
     year: 'numeric',
   });
 }
+

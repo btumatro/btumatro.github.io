@@ -82,3 +82,4 @@ TEKNOFEST 2024 BAYKAR - Cezeri Uçan Araba Simülasyon Yarışması'nda **1.547 
 ## Güncel durum
 
 Takım 2025 yılında Uçan Araba Simülasyon Yarışması'nda yarışmaya devam etmektedir.
+

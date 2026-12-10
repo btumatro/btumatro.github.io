@@ -84,3 +84,4 @@ Takım bu sezon **TEKNOFEST Nükleer Enerji Teknolojileri Tasarım Yarışması*
 - **Simüle et:** COMSOL, çoklu fizik, doğrulama
 
 Bir mühendislik problemini araştırmadan başlayıp analiz ve simülasyona kadar birlikte geliştiriyoruz. Nükleer enerji bizim için yalnızca bir yarışma değil, uzun vadeli bir uzmanlık alanı.
+

@@ -106,3 +106,4 @@ Atölyede gövde ve elektronik sistemler hazırlandı. İlk dalma denemeleri hav
 ## SARA
 
 Aynı ekip, farklı bir yarışma kategorisi için SARA aracını da geliştirdi. SARA, ZEMHERİ su altı roketinin prototipi değildir; iki araç ayrı çalışmalar olarak ele alınır.
+
